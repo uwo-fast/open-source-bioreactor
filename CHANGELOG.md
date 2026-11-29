@@ -12,6 +12,15 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The Zenodo concept DOI, 10.5281/zenodo.24642395, in `CITATION.cff` and as a README badge.
   v0.2.0 is the first archived release
 
+### Changed
+
+- turbidity-sensor is pinned to `v0.6.0`, which pins syringe-actuator `v0.1.2`. The sampler case holds
+  the actuator to its face with M3 square nuts (DIN 562), which cannot turn as the screws are driven from
+  below, and can draw the foot's two o-rings. The purchase list's sampler nut is now the DIN 562 square
+  nut, with no supplier or price yet. The sampler's printed base and top export the same CSG as on
+  `v0.3.0`, and its riser cut (200.748 mm on `jar_10L`), clear tube cut and every echo transcript are
+  unchanged.
+
 ### Fixed
 
 - Two assert messages in `head()` named only the `bioreactor.scad` parameters, `lid_center_name`
