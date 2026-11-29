@@ -21,6 +21,9 @@ include <../purchased/set_screws.scad>;
 
 // The end plug is one number, the radius a screw self-taps into; the caller chooses the screw.
 
+// Hidden to the end of the file: a preview setting and the example's values. Nothing here is a
+// parameter to set; the module takes its geometry as arguments.
+/* [Hidden] */
 z_fight = $preview ? 0.05 : 0;
 $fn = $preview ? 48 : 96;
 

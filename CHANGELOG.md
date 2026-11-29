@@ -18,6 +18,13 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   and `plug_oring_name`. They now also name `head_lid_center` and `lid_plug_oring`, which set the
   same choices when `head.scad` is rendered on its own. The geometry and every echo transcript are
   unchanged.
+- `spacer_z_allow` in `frame.scad` showed the Customizer description of `spacer_dia_allow`. It now
+  says that it is the height taken off each end of the rod spacer.
+- `sparger.scad` and `sparge_puck.scad` failed `scripts/check_customizer.py`: the sparger offered
+  `z_fight` and its example's `_ex_*` values with no description, and the puck had a `[Hidden]`
+  marker with no comment. The sparger now hides everything, since its module takes its geometry as
+  arguments, and the puck's marker says what it hides. Neither file is in `ENTRY_CUSTOMIZED`, so
+  `just check` does not run the check on them.
 
 ## [0.2.0] - 2026-11-28
 

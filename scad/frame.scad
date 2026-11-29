@@ -230,7 +230,7 @@ carrier_key_allow = 0.4;
 rod_spacer_thickness = 2;
 // allowance for the rod spacer to fit on the rod
 spacer_dia_allow = 0.2;
-// allowance for the rod spacer to fit on the rod
+// height taken off each end of the rod spacer, so it fits its slot in the stack
 spacer_z_allow = 0.4;
 
 /* [Color Parameters] */
