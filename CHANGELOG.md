@@ -7,8 +7,12 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-28
+
 ### Added
 
+- `CITATION.cff` gives an abstract, keywords and the version, which Zenodo reads for the
+  archived releases, and the author as Cameron K. Brooks
 - `dev/decisions.md` records under Settled that the gas line and the electronics in
   `purchased-parts.csv` are not modelled in the CAD, because neither has geometry to check against
   the vessel, head or frame. The gas line is bought parts joined by tubing routed at the bench, and
@@ -30,6 +34,8 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The README's library table gave turbidity-sensor and syringe-actuator at `v0.1.0`. `scadman.lock`
+  pins them at `v0.3.0` and `v0.1.1`.
 - `docs/ports-layout.md` said the lid carries twelve bayonet locks. That is true of the twelve-port
   lid only. A jar whose mouth is under the 142 mm that lid needs (`jar_1p5L`, `jar_1gal_155` and
   `jar_6p5gal`, at 88.4, 95.8 and 137 mm) takes the six-port lid, with six locks 60° apart.
