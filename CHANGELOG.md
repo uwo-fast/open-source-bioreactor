@@ -7,8 +7,12 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-28
+
 ### Added
 
+- `CITATION.cff` gives an abstract, keywords and the version, which Zenodo reads for the
+  archived releases, and the author as Cameron K. Brooks
 - `dev/decisions.md` records under Settled that the gas line and the electronics in
   `purchased-parts.csv` are not modelled in the CAD, because neither has geometry to check against
   the vessel, head or frame. The gas line is bought parts joined by tubing routed at the bench, and
