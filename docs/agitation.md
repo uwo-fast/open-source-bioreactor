@@ -181,9 +181,9 @@ it.
 ### The twisted paddle
 
 `impeller_twisted_paddle_4` is a constant-pitch helicoid, so the blade angle beta from the plane of
-rotation varies with radius as `tan(beta) = P/(2 pi r)`, from 83 deg at the hub to 53 deg at the
+rotation varies with radius as `tan(beta) = P/(2 pi r)`, from 81 deg at the hub to 53 deg at the
 tip. No correlation covers it. Medek's envelope stops at 60 deg, and the twist papers tested at most
-20 deg of twist, where this blade has 30 deg
+20 deg of twist, where this blade has 28 deg
 ([References](references.md#blade-twist---measured-in-the-literature-but-out-of-this-blades-range)).
 The blade is steeper than 45 deg everywhere, so it is a twisted paddle biased toward radial pumping,
 not the axial impeller the D/T guidance is written for. Its blade height has no source either. The
@@ -279,7 +279,7 @@ of preference. Three of the five swept vessels have no baffles, **for two differ
 
 | vessel               | mouth | bore  | mouth/T   | baffles | why not                                   |
 | -------------------- | ----- | ----- | --------- | ------- | ----------------------------------------- |
-| `jar_1gal_180x197`   | 148   | 170   | 0.871     | 4       | -                                         |
+| `jar_1gal_180x197`   | 148   | 170   | 0.871     | 3       | -                                         |
 | `jar_10L_220x305`    | 142.2 | 210   | 0.677     | 4       | -                                         |
 | `jar_6p5gal_305x470` | 137   | 280.8 | **0.488** | 0       | the port circle falls inside the impeller |
 | `jar_1gal_155x251`   | 95.8  | 149.3 | 0.642     | 0       | mouth below the flange floor              |

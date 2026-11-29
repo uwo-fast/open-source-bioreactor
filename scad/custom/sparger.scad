@@ -21,6 +21,9 @@ include <../purchased/set_screws.scad>;
 
 // The end plug is one number, the radius a screw self-taps into; the caller chooses the screw.
 
+// Hidden to the end of the file: a preview setting and the example's values. Nothing here is a
+// parameter to set; the module takes its geometry as arguments.
+/* [Hidden] */
 z_fight = $preview ? 0.05 : 0;
 $fn = $preview ? 48 : 96;
 
@@ -1017,7 +1020,7 @@ sparger(
   bore = 4,
   spoke_angles = [90, 270],
   feed_angle = 240,
-  feed_radius = 56.9,
+  feed_radius = 56.5,
   support_angles = [0],
   split_angle = 14,
   plug_tap_radius = 1.65, // an M4 tap

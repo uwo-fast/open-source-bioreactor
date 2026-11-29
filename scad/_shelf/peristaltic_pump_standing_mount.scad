@@ -1,5 +1,5 @@
 /**
- * @file peristaltic_pump_mount.scad
+ * @file peristaltic_pump_standing_mount.scad
  * @brief Peristaltic pump mount
  * @author Cameron K. Brooks
  * @copyright 2026
@@ -24,8 +24,8 @@ $fn = $preview ? 64 : 128;
  * @param pump_mount_scale The scale of the pump mount taper.
  * @param mount_width The width of the mounting bars.
  * @param base_bore_distance The distance between the screw holes on the base of the pump.
- * @param pump_thread_diameter The diameter of the screw thread on the base of the pump.
- * @param pump_bore_diatance The distance between the screw holes on the faceplate of the pump.
+ * @param pump_thread_diameter The diameter of the screw thread on the faceplate of the pump.
+ * @param pump_bore_distance The distance between the screw holes on the faceplate of the pump.
  * @param base_thread_diameter The diameter of the screw thread on the base of the pump.
  * @param base_head_diameter The diameter of the screw head on the base of the pump.
  * @param body_opening The opening of the body.
@@ -41,7 +41,7 @@ module peri_pump_stand_mount(
   mount_width,
   base_bore_distance,
   pump_thread_diameter,
-  pump_bore_diatance,
+  pump_bore_distance,
   base_thread_diameter,
   base_head_diameter,
   body_opening = undef
@@ -55,7 +55,7 @@ module peri_pump_stand_mount(
       // pump mounts
       translate([0, 0, body_height]) rotate([0, 180, 0])
           mounts(
-            pump_mount_height, pump_thread_diameter, pump_thread_diameter, pump_bore_diatance, mount_width,
+            pump_mount_height, pump_thread_diameter, pump_thread_diameter, pump_bore_distance, mount_width,
             pump_mount_scale
           );
       // base mounts

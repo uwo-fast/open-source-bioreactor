@@ -57,7 +57,7 @@ peri_pump_head(peri_pump_head_generic);
 
 /**
  * @brief Create a peristaltic pump from a registered type
- * @param type Registered parameter set (see peri_pumps.scad)
+ * @param type Registered parameter set (see peri_pump_heads above)
  *
  * Everything except the motor: the cassette, the roller subassembly and the cover.
  */

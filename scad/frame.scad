@@ -230,7 +230,7 @@ carrier_key_allow = 0.4;
 rod_spacer_thickness = 2;
 // allowance for the rod spacer to fit on the rod
 spacer_dia_allow = 0.2;
-// allowance for the rod spacer to fit on the rod
+// height taken off each end of the rod spacer, so it fits its slot in the stack
 spacer_z_allow = 0.4;
 
 /* [Color Parameters] */
@@ -745,12 +745,12 @@ module frame(vessel, light, wall_thickness, lid_flange_height, n_rods, bolt_pts,
       )
     );
 
-    // Setting the magnets at their clearance can lower the carrier below the height the fan needs.
     assert(
       carrier_fan_seat < fan_depth(_fan),
       str("The pocket's seat is ", carrier_fan_seat, " mm of a ", fan_depth(_fan), " mm pocket, so the lead's relief cuts nothing.")
     );
 
+    // Setting the magnets at their clearance can lower the carrier below the height the fan needs.
     assert(
       _carrier_height - carrier_lip - carrier_fan_recess >= fan_depth(_fan),
       str(

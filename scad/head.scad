@@ -747,12 +747,12 @@ function head_print_parts(vessel, lid_flange_height, drive = "shaft", sparger = 
       ]
     );
 
-// The name a per-part export uses for a port: its function, or baffle_<index>.
 // The interfaces a port table uses, each once, in the order they first appear.
 function head_port_interface_names(ports) =
   let (_n = [for (p = ports) bayonet_name(head_port_interface(p))])
     [for (i = [0:len(_n) - 1]) if (i == 0 || len([for (j = [0:1:i - 1]) if (_n[j] == _n[i]) j]) == 0) _n[i]];
 
+// The name a per-part export uses for a port: its function, or baffle_<index> or blank_<index>.
 function head_port_export_name(ports, i) =
   head_port_function(ports[i]) == "baffle" ? str("baffle_", i)
   : head_port_function(ports[i]) == "blank" ? str("blank_", i)
@@ -4183,7 +4183,7 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
       " mm across and the port flanges reach in to r ",
       port_circle_radius - bayonet_flange_radius(head_widest_interface(_ports)), ", leaving ", _mount_to_ports,
       " mm between them; ", lid_holes_offset, " mm is the least this lid keeps.",
-      _shaft_drive ? "" : " A plain lid (lid_center_name) has no blank."
+      _shaft_drive ? "" : " A plain lid (lid_center_name in bioreactor.scad, head_lid_center in head.scad) has no blank."
     )
   );
 
@@ -4308,7 +4308,7 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
     is_undef(_plug_ring) || (_plug_stretch >= 0 && _plug_stretch <= 0.05),
     str(
       "The plug o-ring ", oring_name(_plug_ring), " sits at ", _plug_stretch * 100,
-      "% stretch on this mouth; the band is 0 to 5. Leave plug_oring_name at \"auto\" to pick one inside it."
+      "% stretch on this mouth; the band is 0 to 5. Leave plug_oring_name at \"auto\" (lid_plug_oring at undef in head.scad) to pick one inside it."
     )
   );
 

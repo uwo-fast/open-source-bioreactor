@@ -99,7 +99,7 @@ condenser_coil_socket_depth = 6; // depth the former spigot enters the panel
 // pushes out (see the assert). It also limits the spigot diameter, because the bottom-end bore is
 // the closer of the two to the axis.
 condenser_coil_bore_lead = 0.4;
-condenser_coil_screw_clear = 1.7; // M3 clearance; the head countersinks into the coupling
+condenser_coil_screw_clear = 1.7; // M3 clearance; the head sits in a counterbore in the coupling
 condenser_coil_screw_pilot = 1.25; // pilot hole for the screw in the spigot
 condenser_coil_screw_head = 3.0; // counterbore that buries an M3 cap head
 condenser_coil_screw_head_depth = 3.5;
@@ -488,7 +488,7 @@ module condenser_coil_panel(
     bayonet_port(type=head_type, part="pin", panel_thickness=rim, catch_pockets=false);
 
     // Socket for the former spigot, and the screw that holds it. The screw enters from outside at
-    // the height where the coupling face is widest, so the countersink has a known surface to sit
+    // the height where the coupling face is widest, so the counterbore has a known surface to sit
     // in and the head ends up below that surface. The body bore has only 2.5 mm clearance, so a
     // proud head would catch on the way in. The screw crosses the wall, the socket and the spigot,
     // and stops in a blind relief instead of breaking out the far side.
@@ -605,7 +605,6 @@ module condenser_coil_tubing(
   }
 }
 
-// Body, head and tubing as assembled, in the lid datum.
 // One part in its print orientation, or the formed tube in the head datum (rim top face at
 // z = 0), which is purchased, not printed.
 module condenser_coil_part(part, type, tube_od, ring, head_type = bayonet_xl) {
@@ -630,6 +629,7 @@ module condenser_coil_part(part, type, tube_od, ring, head_type = bayonet_xl) {
     assert(false, str("condenser_coil_part: no part \"", part, "\""));
 }
 
+// Body, head and tubing as assembled, in the lid datum.
 module condenser_coil_assembly(
   type, tube_od, ring, head_type = bayonet_xl, rim = condenser_coil_rim, top_gap = condenser_coil_top_gap,
   turns = condenser_coil_turns, pitch = condenser_coil_pitch, former_radius = condenser_coil_former_radius,

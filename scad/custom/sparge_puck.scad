@@ -73,6 +73,8 @@ bench_flow = 4;
 // Water depth over the outlet face, in mm; the jar_10L arm is 186.503 deep (head.scad report)
 bench_depth = 190;
 
+// Hidden to the end of the file: the check-holes probe flag, the socket values sparger.scad sets,
+// and fixed design constants.
 /* [Hidden] */
 
 // Emit the breakthrough probes that check-holes tests. Off for a normal render.

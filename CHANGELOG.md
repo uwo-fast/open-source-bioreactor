@@ -12,6 +12,47 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The Zenodo concept DOI, 10.5281/zenodo.24642395, in `CITATION.cff` and as a README badge.
   v0.2.0 is the first archived release
 
+### Fixed
+
+- Two assert messages in `head()` named only the `bioreactor.scad` parameters, `lid_center_name`
+  and `plug_oring_name`. They now also name `head_lid_center` and `lid_plug_oring`, which set the
+  same choices when `head.scad` is rendered on its own. The geometry and every echo transcript are
+  unchanged.
+- `spacer_z_allow` in `frame.scad` showed the Customizer description of `spacer_dia_allow`. It now
+  says that it is the height taken off each end of the rod spacer.
+- `sparger.scad` and `sparge_puck.scad` failed `scripts/check_customizer.py`: the sparger offered
+  `z_fight` and its example's `_ex_*` values with no description, and the puck had a `[Hidden]`
+  marker with no comment. The sparger now hides everything, since its module takes its geometry as
+  arguments, and the puck's marker says what it hides. Neither file is in `ENTRY_CUSTOMIZED`, so
+  `just check` does not run the check on them.
+- The section 5 table in `docs/agitation.md` gave `jar_1gal_180x197` 4 baffles. It hangs 3, as
+  `head()` echoes.
+- `docs/build.md` said the sparge ring rests on six tubes. It rests on one in each socket, five on
+  the full lid and three on the six-port jars. The bearing fit now states the 7.993-8 mm bore that
+  its 0.007 mm interference comes from.
+- `docs/references.md` placed Birch & Ahmed and Rewatkar & Joshi above the Oldshue entry; they are
+  below it. The Davis entry said Oldshue's handbook had never been opened, although it has been
+  read; it now says which of Davis's numbers are in neither source. The Van't Riet entry says that
+  Cabaret's 0.01-0.06 1/s is relayed by Scargiali, as the Cabaret entry does.
+- The example ring in `sparger.scad` was fed from r 56.9, the port circle before it moved to
+  r 56.5, while its comment and the loop and arm beside it use r 56.5 as `head()` does. It now
+  hangs from r 56.5. Only that example's geometry changes.
+- The twisted paddle's blade angle was quoted for the 7.5 mm hub it had before the hub grew to
+  10 mm. On a 94.5 mm impeller it runs from 81 deg at the hub, not 83, to 53 deg at the tip, a
+  28 deg twist by the twist papers' definition, not 30. `docs/references.md` puts that at 1.4x the
+  largest twist tested and 21 deg steeper than the steepest blade tested, not 1.5x and 23 deg.
+  `impellers.scad` and `docs/agitation.md` are corrected to match.
+- `docs/procurement.md` and the set screw row of `purchased-parts.csv` said the cup tip bites a
+  shaft soft enough to take a dimple. The screw, at Rockwell B80, is the softer of the two against
+  the B83 shaft. The cup grips by its rim under the clamp load, and how well it holds is a bench
+  question. `docs/build.md` no longer says the screws bite the shaft.
+- `docs/ports-layout.md` said six flanges do not fit a dia 58 port circle, where two probes and
+  three baffles are five, and no jar has a 58 mm circle. It now says those five, with the tube
+  ports of the full table, do not fit the 59.2 mm circle of `jar_1p5L_112x215` or the 66.6 mm
+  circle of `jar_1gal_155x251`, and that `head()` puts the full set at a mouth of 142.025 mm.
+- `docs/design-conventions.md` said 1.5 % on diameter is 7 % on power. It is about 8 %
+  (1.015^5 = 1.077).
+
 ## [0.2.0] - 2026-11-28
 
 ### Added

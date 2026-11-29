@@ -280,11 +280,11 @@ counterbore, not by hand.
 Most of the fits in this reactor come with purchased parts. These are the ones you make at the
 bench, and each depends on a number.
 
-**The bearing is a press fit: heat the race and chill the shaft.** The shaft is 7.995-8 mm in an
-8 mm bore, so the fit ranges from 0.007 mm interference to 0.005 mm clearance. The pocket in the lid
-is 22.2 mm for a 22 mm outside diameter. The joint should feel tight on assembly. **Keep the bearing
-out of the bleach step for the vessel**: its 440C and Buna-N are the weak point against the
-sterilant ([why](procurement.md#bearing)).
+**The bearing is a press fit: heat the race and chill the shaft.** The shaft is 7.995-8 mm and the
+bearing bore is 7.993-8 mm, so the fit ranges from 0.007 mm interference to 0.005 mm clearance. The
+pocket in the lid is 22.2 mm for a 22 mm outside diameter. The joint should feel tight on assembly.
+**Keep the bearing out of the bleach step for the vessel**: its 440C and Buna-N are the weak point
+against the sterilant ([why](procurement.md#bearing)).
 
 **Heat-set the four M4 inserts into the lid from the mount face.** Each insert is 4.7 mm long and
 goes into a 5.6 mm hole, with 13.25 mm of lid below it. The inserts go in once and stay. The M4 x 8
@@ -301,8 +301,8 @@ with a reamer or a drill. `head()` reports the clearance it was designed for.
 thread is modelled. Printed holes come out undersize, so expect to open one. A split impeller has no
 collar: each half takes two screws in its hub, between the blades at 30 and 150 deg, so there are four
 per impeller. An impeller printed whole takes two at 0 and 120 deg, through the 8 mm collar above the
-blades. Either way there is 5.8 mm of thread. The screws are cup-point on purpose. They bite the
-shaft rather than relying on friction, because once the bore slides they are all that holds the
+blades. Either way there is 5.8 mm of thread. The screws are cup-point on purpose. They grip the
+shaft by the rim of the cup rather than relying on friction, because once the bore slides they are all that holds the
 impeller.
 
 **The o-rings are seated in four different ways, and only one is stretched.**
@@ -520,12 +520,13 @@ bottom. The supports lengthen to match; on `jar_1p5L` that changes their stock f
 a 1000 mm one.
 
 **How the riser is held.** The ring sockets are bored 0.2 mm over the 4 mm tube and are 12 mm deep.
-This is a slip fit, because a printed bore at the nominal tube size is a press fit and the five blind
-sockets of the ring cannot take one. The ring rests on its six tubes and needs nothing else. The arm
-and the loop hang on one tube, so their socket has a boss. The same M4x6 316 set screw that plugs the
-ends of the ring self-taps into a pilot hole in that boss and bites 3 mm into the tube: seat the arm,
-point it at the shaft, and drive the screw. The end of the arm is open through a pilot hole like the
-ring's, so a brush can pass, and a second set screw plugs it.
+This is a slip fit, because a printed bore at the nominal tube size is a press fit and the five
+blind sockets of the ring cannot take one. The ring rests on the tubes in its sockets, five on the
+full lid and three on the six-port jars, and needs nothing else. The arm and the loop hang on one
+tube, so their socket has a boss. The same M4x6 316 set screw that plugs the ends of the ring
+self-taps into a pilot hole in that boss and bites 3 mm into the tube: seat the arm, point it at the
+shaft, and drive the screw. The end of the arm is open through a pilot hole like the ring's, so a
+brush can pass, and a second set screw plugs it.
 
 **The socket of the arm and the loop seals with a press fit.** The gas leaves the riser at the bottom
 of the socket. With a slip fit, it climbs the annulus around the riser and escapes through the pilot

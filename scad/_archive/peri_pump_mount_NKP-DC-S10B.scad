@@ -39,6 +39,6 @@ peri_pump_stand_mount(
   base_mount_scale=peri_base_mount_taper_scale, pump_mount_height=peri_faceplate_mount_height,
   pump_mount_scale=peri_faceplate_mount_taper_scale, mount_width=peri_mounts_width,
   base_bore_distance=peri_base_screw_distance, pump_thread_diameter=peri_faceplate_thread_diameter,
-  pump_bore_diatance=peri_faceplate_screw_distance, base_thread_diameter=peri_base_thread_diameter,
+  pump_bore_distance=peri_faceplate_screw_distance, base_thread_diameter=peri_base_thread_diameter,
   base_head_diameter=peri_base_screwhead_diameter, body_opening=peri_mount_body_opening
 );

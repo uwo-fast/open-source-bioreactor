@@ -270,8 +270,8 @@ Every one of these defects was found by a check, not by re-reading:
 - Medek's four-baffle condition was evaluated against `len(undef)`, because `_baffle_at` was assigned
   230 lines below its first use. It therefore reported a departure on a lid that has four baffles.
 - A pitched blade that extends to `radius` sweeps **past** the diameter its power number is defined
-  on, because the outermost points of a tilted rectangle are its corners. 1.5 % on diameter is 7 % on
-  power.
+  on, because the outermost points of a tilted rectangle are its corners. 1.5 % on diameter is about 8 % on
+  power (1.015^5 = 1.077).
 - A round feed boss on the sparge ring was wider than the ring section, and fouled both the baffles
   and the jar mouth, at 0.29 and 0.26 mm.
 
