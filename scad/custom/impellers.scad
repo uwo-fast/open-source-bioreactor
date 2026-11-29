@@ -42,8 +42,8 @@ impeller_folded_axial_4    = ["folded_axial_4",   [4,        undef,       0.2,  
 impeller_folded_axial_6    = ["folded_axial_6",   [6,        undef,       0.2,         undef], "axial",  [1.34, undef ], 16, [undef, undef], undef, undef];
 
 // Printed helicoid designed for this project, extruded with 55 degrees of twist over its height,
-// so the blade angle runs from 83 degrees at the hub to 53 at the tip. Po is uncharacterised: it
-// has not been measured, and Medek's range ends at 60 degrees.
+// so the blade angle runs from 81 degrees at the 10 mm hub of a 94.5 mm impeller to 53 at the tip.
+// Po is uncharacterised: it has not been measured, and Medek's range ends at 60 degrees.
 impeller_twisted_paddle_4  = ["twisted_paddle_4", [4,        undef,       0.634921,    55   ], "axial",  [undef, undef], 16, [undef, undef], undef, undef];
 
 impellers = [impeller_rushton_6, impeller_pbt_45_4,

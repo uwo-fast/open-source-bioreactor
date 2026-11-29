@@ -301,9 +301,9 @@ The effect of twist _is_ characterised, and its direction is consistent. The pub
 cover the twisted paddle's range.
 
 Both papers define **blade twist as the hub angle minus the tip angle**. By that definition the
-twisted paddle has a **30 deg twist**, from 83 deg at the hub to 53 deg at the tip
-([Agitation](agitation.md#the-twisted-paddle)). That is 1.5x the largest twist either paper tested,
-at a hub angle 23 deg steeper than either explored. `impeller_twist_ang` and `impeller_height`
+twisted paddle has a **28 deg twist**, from 81 deg at the hub to 53 deg at the tip
+([Agitation](agitation.md#the-twisted-paddle)). That is 1.4x the largest twist either paper tested,
+at a hub angle 21 deg steeper than either explored. `impeller_twist_ang` and `impeller_height`
 therefore remain **uncharacterised design parameters**. They are documented by derivation in
 `scad/head.scad`, not by citation.
 
@@ -320,7 +320,7 @@ therefore remain **uncharacterised design parameters**. They are documented by d
 **Consequence for the model.** Two independent studies agree that twist _reduces_ the power number.
 The Po = 0.99 of an **untwisted** 4-blade folded axial impeller is therefore most likely an
 over-estimate for the twisted paddle, and anything derived from it errs on the safe side. Neither
-paper reaches a 30 deg twist at an 83 deg hub angle, so this gives the direction of the effect, not
+paper reaches a 28 deg twist at an 81 deg hub angle, so this gives the direction of the effect, not
 a correction factor.
 
 - **Lightnin / General Signal patents** - <https://patents.google.com/patent/US5158434A/en>,

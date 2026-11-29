@@ -181,9 +181,9 @@ it.
 ### The twisted paddle
 
 `impeller_twisted_paddle_4` is a constant-pitch helicoid, so the blade angle beta from the plane of
-rotation varies with radius as `tan(beta) = P/(2 pi r)`, from 83 deg at the hub to 53 deg at the
+rotation varies with radius as `tan(beta) = P/(2 pi r)`, from 81 deg at the hub to 53 deg at the
 tip. No correlation covers it. Medek's envelope stops at 60 deg, and the twist papers tested at most
-20 deg of twist, where this blade has 30 deg
+20 deg of twist, where this blade has 28 deg
 ([References](references.md#blade-twist---measured-in-the-literature-but-out-of-this-blades-range)).
 The blade is steeper than 45 deg everywhere, so it is a twisted paddle biased toward radial pumping,
 not the axial impeller the D/T guidance is written for. Its blade height has no source either. The

@@ -37,6 +37,11 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The example ring in `sparger.scad` was fed from r 56.9, the port circle before it moved to
   r 56.5, while its comment and the loop and arm beside it use r 56.5 as `head()` does. It now
   hangs from r 56.5. Only that example's geometry changes.
+- The twisted paddle's blade angle was quoted for the 7.5 mm hub it had before the hub grew to
+  10 mm. On a 94.5 mm impeller it runs from 81 deg at the hub, not 83, to 53 deg at the tip, a
+  28 deg twist by the twist papers' definition, not 30. `docs/references.md` puts that at 1.4x the
+  largest twist tested and 21 deg steeper than the steepest blade tested, not 1.5x and 23 deg.
+  `impellers.scad` and `docs/agitation.md` are corrected to match.
 
 ## [0.2.0] - 2026-11-28
 
