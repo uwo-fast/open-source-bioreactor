@@ -30,6 +30,8 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The README's library table gave turbidity-sensor and syringe-actuator at `v0.1.0`. `scadman.lock`
+  pins them at `v0.3.0` and `v0.1.1`.
 - `docs/ports-layout.md` said the lid carries twelve bayonet locks. That is true of the twelve-port
   lid only. A jar whose mouth is under the 142 mm that lid needs (`jar_1p5L`, `jar_1gal_155` and
   `jar_6p5gal`, at 88.4, 95.8 and 137 mm) takes the six-port lid, with six locks 60° apart.

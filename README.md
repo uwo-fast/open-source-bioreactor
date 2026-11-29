@@ -93,5 +93,5 @@ folder with the name shown, at the pinned revision, and add that folder to `OPEN
 | `FunctionalOpenSCAD` | [thehans/FunctionalOpenSCAD](https://github.com/thehans/FunctionalOpenSCAD)                 | `51588ff`  | this repository                                           |
 | `threads-scad`       | [rcolyer/threads-scad](https://github.com/rcolyer/threads-scad)                             | `4ae9aeb`  | this repository, and bayonet-port-scad at the same commit |
 | `din168-thread-scad` | [CameronBrooks11/din168-thread-scad](https://github.com/CameronBrooks11/din168-thread-scad) | `v0.1.0`   | this repository                                           |
-| `turbidity-sensor`   | [uwo-fast/turbidity-sensor](https://github.com/uwo-fast/turbidity-sensor)                   | `v0.1.0`   | this repository                                           |
-| `syringe-actuator`   | [uwo-fast/syringe-actuator](https://github.com/uwo-fast/syringe-actuator)                   | `v0.1.0`   | turbidity-sensor                                          |
+| `turbidity-sensor`   | [uwo-fast/turbidity-sensor](https://github.com/uwo-fast/turbidity-sensor)                   | `v0.3.0`   | this repository                                           |
+| `syringe-actuator`   | [uwo-fast/syringe-actuator](https://github.com/uwo-fast/syringe-actuator)                   | `v0.1.1`   | turbidity-sensor                                          |
