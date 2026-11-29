@@ -301,8 +301,8 @@ with a reamer or a drill. `head()` reports the clearance it was designed for.
 thread is modelled. Printed holes come out undersize, so expect to open one. A split impeller has no
 collar: each half takes two screws in its hub, between the blades at 30 and 150 deg, so there are four
 per impeller. An impeller printed whole takes two at 0 and 120 deg, through the 8 mm collar above the
-blades. Either way there is 5.8 mm of thread. The screws are cup-point on purpose. They bite the
-shaft rather than relying on friction, because once the bore slides they are all that holds the
+blades. Either way there is 5.8 mm of thread. The screws are cup-point on purpose. They grip the
+shaft by the rim of the cup rather than relying on friction, because once the bore slides they are all that holds the
 impeller.
 
 **The o-rings are seated in four different ways, and only one is stretched.**

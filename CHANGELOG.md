@@ -42,6 +42,10 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   28 deg twist by the twist papers' definition, not 30. `docs/references.md` puts that at 1.4x the
   largest twist tested and 21 deg steeper than the steepest blade tested, not 1.5x and 23 deg.
   `impellers.scad` and `docs/agitation.md` are corrected to match.
+- `docs/procurement.md` and the set screw row of `purchased-parts.csv` said the cup tip bites a
+  shaft soft enough to take a dimple. The screw, at Rockwell B80, is the softer of the two against
+  the B83 shaft. The cup grips by its rim under the clamp load, and how well it holds is a bench
+  question. `docs/build.md` no longer says the screws bite the shaft.
 
 ## [0.2.0] - 2026-11-28
 

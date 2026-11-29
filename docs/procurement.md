@@ -75,10 +75,11 @@ their own repositories.
   for weeks will creep and relax. A printed 8 mm bore is not repeatable to 0.02 mm. A fit tight
   enough to hold also cannot be taken apart for cleaning or to swap impeller types, which is the
   purpose of the typed registry.
-- **Cup tip, not flat or cone.** The tip has to bite into the shaft, which at Rockwell B83 is soft
-  enough to take a dimple. A cone tip would need a matching feature on the shaft and would fix the
-  impeller height to it. A cup tip makes its own dimple and lets the impeller sit anywhere on the
-  shaft.
+- **Cup tip, not flat or cone.** The screw, at Rockwell B80, is slightly softer than the B83 shaft,
+  so the cup does not cut a dimple as a hardened screw would. It grips by its rim under the clamp
+  load on a shaft of similar hardness, and how well it holds is a bench question. A cone tip would
+  need a matching feature on the shaft and would fix the impeller height to it. A cup tip needs no
+  feature and lets the impeller sit anywhere on the shaft.
 - **316 rather than 18-8.** These screws are wetted, and the reactor is chemically sterilised rather
   than autoclaved. The heat-set inserts in the lid are 18-8, but they stay dry. A wetted 18-8 insert
   would repeat the problem recorded for the 440C bearing above. Tapping the PETG directly keeps every
