@@ -6,7 +6,7 @@
  *
  * For standard cylindrical electric motors with a circular faceplate, 4 screws in a square
  * pattern and a central shaft. It is built as two identical male end caps joined by a female
- * middle tube, so one parameter sets the standoff height. part_to_render selects one part for
+ * middle tube, so one parameter sets the standoff height. part_render selects one part for
  * printing, or "all" for the assembled view.
  */
 

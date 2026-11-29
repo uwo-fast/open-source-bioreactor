@@ -12,6 +12,13 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The Zenodo concept DOI, 10.5281/zenodo.24642395, in `CITATION.cff` and as a README badge.
   v0.2.0 is the first archived release
 
+### Fixed
+
+- Two assert messages in `head()` named only the `bioreactor.scad` parameters, `lid_center_name`
+  and `plug_oring_name`. They now also name `head_lid_center` and `lid_plug_oring`, which set the
+  same choices when `head.scad` is rendered on its own. The geometry and every echo transcript are
+  unchanged.
+
 ## [0.2.0] - 2026-11-28
 
 ### Added

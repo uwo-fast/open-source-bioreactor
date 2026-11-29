@@ -64,11 +64,11 @@ gasket_cutter(inner_diameter=145, outer_diameter=151, thickness=1.5875);
  * @param clamp_inner_travel Half the slot length on that circle. It is shorter than the outer one
  *                       because the gap it sits in is only 17.6 mm wide
  * @param platen_height  Base thickness; the blade goes through the rubber into it
- * @param platen_bore    Hole through the middle of the base. Nothing is cut inside the smallest
- *                       inner diameter, so the platen only has to be continuous under the two cut
- *                       circles, and the middle is carried on spokes. The default clears the
- *                       smallest ring of any registered vessel, which is cut at r 43.75. A base
- *                       for a single jar can use a much larger bore
+ * @param platen_bore    Radius of the hole through the middle of the base. Nothing is cut inside
+ *                       the smallest inner diameter, so the platen only has to be continuous under
+ *                       the two cut circles, and the middle is carried on spokes. The default
+ *                       clears the smallest ring of any registered vessel, which is cut at r 43.75.
+ *                       A base for a single jar can use a much larger bore
  * @param hub_radius     Material around the central nut of the base, where stage 1 screws down
  * @param spoke_width    Width of the three ribs that carry that hub
  * @param nut_across_flats Clamp nut, across the flats

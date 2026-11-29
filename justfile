@@ -20,8 +20,10 @@ FORMATTED := "$(git ls-files '*.md' '*.json' '*.jsonc' '*.yml' '*.yaml')"
 # Files check-mesh skips by default, each for its own reason. head.scad and equipment_cart.scad
 # are not 2-manifold as previewed, because the vitamins (seals, probes, bearing) break the union;
 # those are on the not_printed list in check-parts. frame.scad is clean but takes 141 s.
-# bioreactor.scad does not finish. `just export-parts` checks the reactor parts one at a time
-# instead.
+# bioreactor.scad is the assembled reactor, nothing is printed from it, and its build does not
+# finish. The preview of condenser_coil.scad stands the coil on its former, so the two touch, and
+# the preview of sampler.scad carries its screws, inserts and nuts; both build their parts with
+# part=. `just export-parts` checks the reactor parts one at a time instead.
 export MESH_SKIP := "scad/bioreactor.scad scad/support/equipment_cart.scad scad/frame.scad scad/head.scad scad/custom/condenser_coil.scad scad/custom/sampler.scad"
 
 ENTRY_CUSTOMIZED := "scad/bioreactor.scad scad/head.scad scad/frame.scad"

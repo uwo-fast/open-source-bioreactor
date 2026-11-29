@@ -745,12 +745,12 @@ module frame(vessel, light, wall_thickness, lid_flange_height, n_rods, bolt_pts,
       )
     );
 
-    // Setting the magnets at their clearance can lower the carrier below the height the fan needs.
     assert(
       carrier_fan_seat < fan_depth(_fan),
       str("The pocket's seat is ", carrier_fan_seat, " mm of a ", fan_depth(_fan), " mm pocket, so the lead's relief cuts nothing.")
     );
 
+    // Setting the magnets at their clearance can lower the carrier below the height the fan needs.
     assert(
       _carrier_height - carrier_lip - carrier_fan_recess >= fan_depth(_fan),
       str(
