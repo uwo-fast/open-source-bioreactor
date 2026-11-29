@@ -21,6 +21,9 @@ authors:
     given-names: "Cameron K."
 version: "0.2.0"
 date-released: "2026-11-28"
+# The concept DOI, which resolves to the newest archived release. Each release also gets its own
+# version DOI on Zenodo.
+doi: "10.5281/zenodo.24642395"
 url: "https://github.com/uwo-fast/open-source-bioreactor"
 repository-code: "https://github.com/uwo-fast/open-source-bioreactor"
 # Only the software licence goes here. In CFF, a list of licences means "either
