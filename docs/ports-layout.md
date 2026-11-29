@@ -189,9 +189,11 @@ modelling.
 ## One table does not serve the family
 
 The layout above is for a 142.2 mm mouth. It does not fit the two narrow jars, and no rearrangement
-makes it fit. Two dia 16 Atlas probe bodies require 14.1 mm flanges, three baffles require three more
-of the same size, and six flanges of that size do not fit on a dia 58 port circle in any order. That
-is a geometric limit, not a tuning problem.
+makes it fit. Two dia 16 Atlas probe bodies require 14.1 mm flanges, and three baffles require three
+more of the same size. Those five flanges, with the tube ports of the full table, do not fit in any
+order on the port circle of either narrow jar: 59.2 mm on `jar_1p5L_112x215` and 66.6 mm on
+`jar_1gal_155x251`. `head()` reports that the full set needs a mouth of at least 142.025 mm. That is
+a geometric limit, not a tuning problem.
 
 The limit is set by the **worst adjacent pair**, not by the number of ports:
 

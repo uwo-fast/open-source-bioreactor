@@ -46,6 +46,12 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   shaft soft enough to take a dimple. The screw, at Rockwell B80, is the softer of the two against
   the B83 shaft. The cup grips by its rim under the clamp load, and how well it holds is a bench
   question. `docs/build.md` no longer says the screws bite the shaft.
+- `docs/ports-layout.md` said six flanges do not fit a dia 58 port circle, where two probes and
+  three baffles are five, and no jar has a 58 mm circle. It now says those five, with the tube
+  ports of the full table, do not fit the 59.2 mm circle of `jar_1p5L_112x215` or the 66.6 mm
+  circle of `jar_1gal_155x251`, and that `head()` puts the full set at a mouth of 142.025 mm.
+- `docs/design-conventions.md` said 1.5 % on diameter is 7 % on power. It is about 8 %
+  (1.015^5 = 1.077).
 
 ## [0.2.0] - 2026-11-28
 
