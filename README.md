@@ -1,5 +1,6 @@
 # open-source-bioreactor
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24642395.svg)](https://doi.org/10.5281/zenodo.24642395)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](LICENSE)
 
 A parametric OpenSCAD bioreactor built on glass jars from 1.5 L to 6.5 gal. It is agitated by a
