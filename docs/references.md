@@ -190,8 +190,8 @@ sources have been read, and **four of the five claims appear in neither of them.
 **Treat this entry as unreliable for numbers.** Cite Oldshue directly for the off-bottom clearance
 and the baffles.
 
-The spacing band, the 1.0 d off-bottom clearance, the 80 % penalty and the baffle geometry
-therefore all trace back, through a thesis, to a handbook nobody here has opened. Treat them as
+The spacing band, the 80 % penalty and the submergence depth are in neither source, and the
+off-bottom clearance and the baffle geometry are there only in part. Treat Davis's numbers as
 leads, not as design targets. The **read** status on the thesis confirms only that Davis states
 them.
 
@@ -230,7 +230,7 @@ The primary source for the numbers that `Davis (2010)` relays. What it says:
 - **Sparger, p. 214.** _"A sparge ring about 80 % of the impeller diameter is more effective than
   an open pipe beneath the impeller or sparge rings larger than the impeller... the desired entry
   point for the gas is where it can pass initially through the high shear zone around the
-  impeller."_ Two experimental studies, Birch & Ahmed 1997 and Rewatkar & Joshi 1993 (both above),
+  impeller."_ Two experimental studies, Birch & Ahmed 1997 and Rewatkar & Joshi 1993 (both below),
   find the opposite. Both recommend rings _larger_ than the impeller, and the model follows them.
   The second half of the quote still holds: gas should enter where the impeller acts on it
   immediately. This agrees with Nienow 2006.
@@ -735,7 +735,8 @@ The standard first estimate for kLa. It has two forms, because coalescence sets 
 and therefore the interfacial area: `0.026 (P/V)^0.4 us^0.5` for coalescing media and
 `0.002 (P/V)^0.7 us^0.2` for non-coalescing media. Miracle-Gro at 0.2 g/L is dilute enough to count
 as coalescing, which gives 0.0081 1/s at the rated 320 rpm. That is just below the 0.01-0.06 1/s
-Cabaret measured for sparged unbaffled tanks, the only independent check available here.
+that Scargiali reports Cabaret measured for sparged unbaffled tanks, the only independent check
+available here.
 It is cited second-hand and used outside its range. The correlation was fitted over
 500-10000 W/m3, and this vessel runs at 130. It was also fitted on air-water. The model echoes both
 caveats alongside the number rather than presenting the number alone.

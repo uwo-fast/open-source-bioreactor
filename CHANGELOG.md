@@ -25,6 +25,15 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   marker with no comment. The sparger now hides everything, since its module takes its geometry as
   arguments, and the puck's marker says what it hides. Neither file is in `ENTRY_CUSTOMIZED`, so
   `just check` does not run the check on them.
+- The section 5 table in `docs/agitation.md` gave `jar_1gal_180x197` 4 baffles. It hangs 3, as
+  `head()` echoes.
+- `docs/build.md` said the sparge ring rests on six tubes. It rests on one in each socket, five on
+  the full lid and three on the six-port jars. The bearing fit now states the 7.993-8 mm bore that
+  its 0.007 mm interference comes from.
+- `docs/references.md` placed Birch & Ahmed and Rewatkar & Joshi above the Oldshue entry; they are
+  below it. The Davis entry said Oldshue's handbook had never been opened, although it has been
+  read; it now says which of Davis's numbers are in neither source. The Van't Riet entry says that
+  Cabaret's 0.01-0.06 1/s is relayed by Scargiali, as the Cabaret entry does.
 
 ## [0.2.0] - 2026-11-28
 

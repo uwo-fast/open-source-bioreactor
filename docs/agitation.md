@@ -279,7 +279,7 @@ of preference. Three of the five swept vessels have no baffles, **for two differ
 
 | vessel               | mouth | bore  | mouth/T   | baffles | why not                                   |
 | -------------------- | ----- | ----- | --------- | ------- | ----------------------------------------- |
-| `jar_1gal_180x197`   | 148   | 170   | 0.871     | 4       | -                                         |
+| `jar_1gal_180x197`   | 148   | 170   | 0.871     | 3       | -                                         |
 | `jar_10L_220x305`    | 142.2 | 210   | 0.677     | 4       | -                                         |
 | `jar_6p5gal_305x470` | 137   | 280.8 | **0.488** | 0       | the port circle falls inside the impeller |
 | `jar_1gal_155x251`   | 95.8  | 149.3 | 0.642     | 0       | mouth below the flange floor              |
