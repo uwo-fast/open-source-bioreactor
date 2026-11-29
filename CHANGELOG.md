@@ -34,6 +34,9 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   below it. The Davis entry said Oldshue's handbook had never been opened, although it has been
   read; it now says which of Davis's numbers are in neither source. The Van't Riet entry says that
   Cabaret's 0.01-0.06 1/s is relayed by Scargiali, as the Cabaret entry does.
+- The example ring in `sparger.scad` was fed from r 56.9, the port circle before it moved to
+  r 56.5, while its comment and the loop and arm beside it use r 56.5 as `head()` does. It now
+  hangs from r 56.5. Only that example's geometry changes.
 
 ## [0.2.0] - 2026-11-28
 

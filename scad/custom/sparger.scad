@@ -1020,7 +1020,7 @@ sparger(
   bore = 4,
   spoke_angles = [90, 270],
   feed_angle = 240,
-  feed_radius = 56.9,
+  feed_radius = 56.5,
   support_angles = [0],
   split_angle = 14,
   plug_tap_radius = 1.65, // an M4 tap
