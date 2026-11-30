@@ -17,14 +17,16 @@ This reactor has not been printed or assembled. Every number below is derived fr
 no physical part has yet been checked against the model. Expect the first build to correct this
 document.
 
-Three figures in particular are ranges rather than measurements, and all three need a bench test
-(see [What to record](commissioning.md#what-to-record)):
+Two figures in particular are ranges rather than measurements, and both need a bench test (see
+[What to record](commissioning.md#what-to-record)):
 
-- the **sterile filter pressure drop**, extrapolated from a comparable disc. It is the largest single
-  term in the gas budget.
 - the **jar rim profile**, which every seal is measured against and which nobody has measured with
   calipers
 - the **baffle lean under load**, which the model reports as a worst case and states is a worst case
+
+The **sterile filter pressure drop**, the largest single term in the gas budget, comes from the
+bench. It is an upper bound, fitted to a rotameter reading on the pump (see
+[The gas line](#the-gas-line)).
 
 Not every vessel takes every drive. `jar_1p5L_112x215` and `jar_1gal_155x251` cannot carry a
 top-entry drive on the lid at any mount size. On the first, the mount overlaps the port flanges. On
@@ -326,13 +328,14 @@ There is one per tube port: five on the full lid, three on the six-port jars. Fo
 groove, then work it around and seat it with a small flat screwdriver.
 
 **The silicone tubing fits differently at every joint, and the risky joints are all downstream.** One
-tubing size, 3/16 in ID, runs from the meter to the ring. It fits **at its native size** on the check
-valve barb, is **stretched 33 %** onto the 1/4 in step of the sterile filter, and is **0.76 mm loose**
-over the 4 mm riser, where a worm clamp closes it. Watch the filter joints: silicone creeps, and that
-joint is the sterile barrier. A leak upstream of the rotameter only loses flow, which you then dial
-back in. A leak downstream means the vessel gets less gas than the meter shows, and every vvm figure
-in [Agitation](agitation.md) is wrong by that amount. All four risky joints (two at the check valve,
-two at the filter) are downstream.
+tubing size, 3/16 in ID, runs from the reducer after the meter to the riser. It is **stretched 33 %**
+onto the 1/4 in end of the reducer, fits **at its native size** on the check valve barb, is
+**stretched 33 %** again onto the 1/4 in step of the sterile filter, and is **0.76 mm loose** over
+the 4 mm humidifier tubes and the riser, where a worm clamp closes it. Watch the filter joints:
+silicone creeps, and that joint is the sterile barrier. A leak upstream of the meter only loses
+flow, which you then dial back in. A leak downstream means the vessel gets less gas than the meter
+shows, and every vvm figure in [Agitation](agitation.md) is wrong by that amount. All five risky
+joints (one at the reducer, two at the check valve, two at the filter) are downstream.
 
 ---
 
@@ -684,23 +687,23 @@ port. The model calculates its pressure cost rather than only stating that it is
 `jar_1gal_155x251`:
 
 ```
-gas exhaust slot: a slot of the tube's own 7.06858 mm2 bore costs 25.9379 Pa at
-1.67312 L/min, and the tube above it 9.63158-20.6526 Pa over the 37.9375-81.3477 mm
-drilling window, together 0.207856-0.272259% of the 17112.5 Pa the exhaust has to
-spend; file past 0.275196 mm2 (a 0.591938 mm round hole), which the bore clears
-25.6856x over
+gas exhaust slot: a slot of the tube's own 7.06858 mm2 bore costs 103.752 Pa at
+3.34624 L/min, and the tube above it 19.2632-41.3052 Pa over the 37.9375-81.3477 mm
+drilling window, together 0.764316-0.901267% of the 16094.7 Pa the exhaust has to
+spend; file past 0.567528 mm2 (a 0.850059 mm round hole), which the bore clears
+12.455x over
 ```
 
-**On this jar the minimum is about 0.28 mm^2, which is a dia 0.59 mm hole.** A normal file cut
+**On this jar the minimum is about 0.57 mm^2, which is a dia 0.85 mm hole.** A normal file cut
 exceeds it many times over. A shallow pass that only just breaks through the 0.5 mm wall is the only
 way to get close to it. Cut the hole, then hold the tube up to the light and look through the hole
 before fitting the tube.
 
 **Read the minimum from your own render, not from this page.** It changes with the jar, because it
-depends on the headroom left in that jar's gas line: 0.275 mm^2 here against 0.108 mm^2 on
+depends on the headroom left in that jar's gas line: 0.568 mm^2 here against 0.218 mm^2 on
 `jar_1p5L_112x215`.
 
-That 17112.5 Pa is the same pressure the throttle currently drops, and the same headroom an outlet
+That 16094.7 Pa is the same pressure the throttle currently drops, and the same headroom an outlet
 filter would have to fit within, so whatever the slot uses comes off both. The slot and the tube are
 already included in the gas line the pump is sized against, at the long end of the drilling window.
 An outlet filter, once one is specified, will be added there too. The three dosing holes meter
@@ -809,22 +812,25 @@ gasket thickness and the thread pitch, and neither is a correlation.
 The order matters, and two of the joints are placed where they are for reasons that are not obvious.
 
 ```
-pump --3/8 in-- reducer --1/4 in-- reducer --1/8 in-- METERING VALVE --
-      rotameter --3/16 in silicone-- check valve -- STERILE FILTER -- riser
+pump --3/8 in-- [valve] METER --3/8 in-- reducer --3/16 in silicone--
+      check valve -- STERILE FILTER -- HUMIDIFIER -- riser
 ```
 
-**The metering valve goes upstream of the rotameter.** The meter is calibrated at 14.7 psia. With the
-throttle ahead of it, the meter sees only the downstream line loss, which keeps the correction at
-0.7 % instead of something significant.
+**The valve goes upstream of the meter.** The Dwyer RMB-51-SSV carries its own metering valve at its
+inlet, at the bottom, so the throttle is ahead of the float and the line needs no separate valve.
+The meter then sees only the line downstream of it. It still reads at that pressure, and a rotameter
+at line pressure reads under the standard flow.
 
-**The two rotameter adapters are deliberately different sizes**, 1/8 in in and 3/16 in out, so the
-line steps up inside the meter bore rather than through a coupler. This saves one joint.
+**Both meter adapters are 3/8 in barbs** (`5855N21`, 1/4 NPT male, into the meter's 1/4 in ports).
+The pump's 3/8 in line goes straight onto the inlet. From the outlet, a short 3/8 in run goes to the
+`5047K26` reducer, and the 3/16 in silicone goes onto its 1/4 in end, stretched 33 %, as it goes
+onto the filter. That takes one reducer, where the old line took two.
 
 **The sterile filter is the boundary.** Everything downstream of it is inside the sterile envelope
 and is platinum-cure silicone. Everything upstream can be PVC or polyurethane, and the barbed
 fittings on that side are rated for firm tubing rather than silicone.
 
-**One clamp size, `5011T141`, closes all fourteen joints**, as long as the 3/8 in tubing is bought in
+**One clamp size, `5011T141`, closes all twelve joints**, as long as the 3/8 in tubing is bought in
 1/16 or 3/32 in wall. With 1/8 in wall it sits at the last thread of the clamp. Snug each clamp with
 the 1/4 in nut driver and stop. A wrench will strip one, and these are reopened at every filter
 change. The reasons for this clamp, grade and wall are in
@@ -832,9 +838,38 @@ change. The reasons for this clamp, grade and wall are in
 
 The check valve stops culture siphoning back into the pump when the pump stops. It is required.
 
+**The humidifier is inside the sterile envelope.** It is a 500 mL GL45 lab bottle under the printed
+port cap, `custom/gl_port_cap.scad`. That file draws the cap, its two pins and its 34 x 45 mm rim
+gasket; print the cap and the pins, and cut the gasket from the EPDM sheet. The gas goes down a
+steel dip tube in one port, bubbles up through the water and leaves through a short stub in the
+other. Fill it with sterile water. `head()` sizes it from the bottle's ISO 4796-1 row and the
+cap's geometry:
+
+```
+gas humidifier: ISO 4796-1 - 500 under the GL45 port cap, between the filter and the
+riser; cut the dip tube 194.525 mm, from 14.9375 mm proud of its port to 10 mm off the
+floor, and the outlet stub 29.9375 mm, to the underside of the top; 250 mL of water
+stands 36.7077 mm over the tube's end, under 127.88 mm of gas space, so the gas pays
+359.454 Pa of water, 96 Pa to form a bubble on the 3 mm bore and 670.832 Pa along both
+tubes at 8.17035 L/min
+```
+
+**Cut the dip tube 194.5 mm and the outlet stub 29.9 mm** from the riser stock, and push each
+through its pin until it stands 14.9 mm proud for its clamp, as the risers do. The dip tube's end
+is then 10 mm off the floor and the stub ends at the underside of the cap. Both cuts are in
+`sparge tube stock:`. The 10 mm and the 250 mL are choices, not fits. The gap keeps the tube's end
+off the glass when the cut is a few millimetres out, so the gas leaves it freely, and leaves nearly
+all the water over it. Half the bottle's nominal capacity keeps the surface in the straight wall,
+well under the shoulder, with more than three times the water column of gas space above it, so
+splash falls back short of the outlet port. The model reads the depth from the drawn bottle, which
+holds 15 % more than nominal to its shoulder (iso4796-bottle-scad's `iso4796_report()`), so 250 mL
+stands a little deeper in a real bottle. The water costs the gas about 0.36 kPa, against 12.3 kPa
+for the filter.
+
 **Nothing filters the outlet, and do not fit a second inlet filter there.** The headspace vents
 through the coil condenser into the room. A second `1594522` on the outlet would hold the reactor
-under 0.5 vvm. An outlet filter has to fit within the budget `head()` reports as `gas exhaust:`. The
+under 1 vvm, so fit one there only for the reading in
+[What to record](commissioning.md#what-to-record). An outlet filter has to fit within the budget `head()` reports as `gas exhaust:`. The
 reasons are in [Procurement](procurement.md#gas-metering).
 
 ---

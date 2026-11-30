@@ -65,6 +65,17 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   reducer, whose 1/4 in end takes the 3/16 in silicone stretched 33 %. The 5047K25 reducer and the
   1/4 and 1/8 in runs are off the list, and the gas line takes 12 hose clamps, 15 with the dosing
   stubs.
+- The docs follow the gas line at 1 vvm. [Baseline](docs/baseline.md) lists the conditions of the
+  14-day run on `jar_10L`, each with its kind: 1 vvm, 23 C at the culture thermocouple from the
+  heating pads, 344 rpm, and the feed pump topping up samples and evaporation.
+  [Building it](docs/build.md#the-gas-line) has the new line, the humidifier and its cuts.
+  [Procurement](docs/procurement.md#gas-metering) gives the fitted filter, the meter and its
+  valve, and 15 hose clamps. [Commissioning](docs/commissioning.md) restates the replace-the-filter
+  signal: the filter can rise about 27 %, to 15.5 kPa, before 1 vvm is out of reach with the
+  meter's valve wide open. Its first measurement to report is now the same rotameter reading with a
+  second filter on the outlet, which the model puts on the scale at about 5.92 L/min and which
+  fixes the slope rather than bounding it. `dev/future-work.md` and the filter's row say the same.
+  [Agitation](docs/agitation.md) states that its sparger hole figures are at 0.5 vvm.
 - turbidity-sensor is pinned to `v0.6.0`, which pins syringe-actuator `v0.1.2`. The sampler case holds
   the actuator to its face with M3 square nuts (DIN 562), which cannot turn as the screws are driven from
   below, and can draw the foot's two o-rings. The purchase list's sampler nut is now the DIN 562 square

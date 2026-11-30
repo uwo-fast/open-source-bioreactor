@@ -330,10 +330,11 @@ centred does not arise, because neither can carry a shaft. Four points lead to t
   configuration.
 - **On `jar_1p5L` the gas already overwhelms the impeller at the design aeration rate.** A Rushton
   needs only 3x the power of the gas stream to hold its flow pattern, against Oldshue's 8x for an
-  axial blade. Even so, it holds 0.5 vvm there only above 399 rpm. The drive is rated at 320 rpm,
-  where the limit is **0.258 vvm**. It is the only vessel in the family that floods at rated speed.
-  The others hold 0.5 vvm down to 227-297 rpm. Under the intended conditions it is a bubble column
-  with a spinning obstruction in it.
+  axial blade. Even so, it holds 1 vvm there only above 503 rpm. The drive is rated at 320 rpm,
+  where the limit is **0.258 vvm**, a quarter of the design rate. Under the intended conditions it
+  is a bubble column with a spinning obstruction in it. At 1 vvm `jar_1gal_155` floods at rated
+  speed too: its limit there is 0.624 vvm, and it holds 1 vvm only above 374 rpm. The others hold
+  1 vvm down to 286-305 rpm.
 - **Measured on this organism at this scale.** Uyar 2024 ran _C. sorokiniana_ in 2 L
   side-illuminated columns. Raising the stirrer speed from 100 to 200 rpm changed kLa by **15 %**
   and mixing time by **18 %**, while the sparger changed kLa **five-fold**. Productivity ranked
@@ -461,6 +462,12 @@ the ring and `baffle_name` set to `lid`, because the wall cage does not accept t
 transcript holds that build. The loop's figures are from the reference build,
 `tests/echo/build__jar_10L_220x305.txt`.
 
+**The hole and bore figures below are at 0.5 vvm**, the design rate when the holes were chosen.
+`head()` now reports them at 1 vvm, the rate of the 14-day run, where every hole and bore velocity
+doubles and each pressure drop across a hole is four times as large. On the reference build the
+loop's holes run at 10.9 m/s, twice Barbosa's highest tested velocity, with 200 Pa across each
+(`sparge loop holes:`, `sparge holes:`). The hole size and count have not been reworked for 1 vvm.
+
 #### The arm
 
 - **One straight run under the lower impeller, holes facing down.** It is the ring's feed without
@@ -573,8 +580,8 @@ transcript holds that build. The loop's figures are from the reference build,
   Fig. 3 agrees at about 2x the fluid pumped per joule. With McCabe's values for the Rushton, 1.3 and
   5.75, the two come out nearly even, so the gap is as uncertain as the flow number.
 - **Gas does not limit this jar.** A radial impeller holds its flow pattern against a gas stream
-  with 3x the power of the stream (Oldshue), so the pair holds 0.5 vvm down to 242 rpm, below the
-  rated 320 rpm of the drive. At 320 rpm the limit is 1.16 vvm, and at 420 rpm it is 2.61. Gas does
+  with 3x the power of the stream (Oldshue), so the pair holds 1 vvm, the rate of the 14-day run,
+  down to 305 rpm, below the rated 320 rpm of the drive and the 344 rpm the run uses. At 320 rpm the limit is 1.16 vvm, and at 420 rpm it is 2.61. Gas does
   limit `jar_1p5L` (section 5).
 - **Effect of the drive on the culture** at the rated 320 rpm: Re 26,000, tip speed 1.17 m/s, 1.06 W
   into 8.17 L = 130 W/m^3 mean and 27.1 W/kg peak for one impeller, the pair under 0.063 N-m of a

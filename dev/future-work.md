@@ -8,12 +8,13 @@ and is removed from this file.
 ## Gas line
 
 - **A water-column manometer for the pressure drop across the sterile filter.** The model's
-  3.45 kPa per L/min is extrapolated from an equivalent 0.2 um PTFE disc. Correcting Pall's Acro 50
-  for area gives 3.02, so the model is 14 % conservative. A water manometer at 1 and 2 L/min (35 and
-  70 cm of water column) would test both the slope and its linearity. It would not work at the set
-  flow, where 14.1 kPa is 1.44 m of water. The paper's runs fit the slope to a rotameter reading
-  instead (#131), because a builder will not make or buy a manometer. A differential pressure bench
-  is a separate project.
+  1.50 kPa per L/min is an upper bound, fitted to a rotameter reading on the pump at the top of the
+  meter's scale (#131). The route the paper's runs take is the rotameter: a builder will not make or
+  buy a manometer, and a second reading with a filter on the outlet puts the flow on the scale and
+  fixes the slope ([What to record](../docs/commissioning.md#what-to-record), item 1). A water
+  manometer at 1 and 2 L/min (15 and 31 cm of water column at the bound) would also test the slope's
+  linearity. It would not work at the set flow, where 12.3 kPa is 1.25 m of water. A differential
+  pressure bench is a separate project.
 
 - **A trap or a longer exhaust tube instead of an outlet filter.** It would protect against
   splashback with no pressure drop, but it makes a different sterility claim from a filter.
@@ -152,8 +153,8 @@ and is removed from this file.
 
 - **Offer the split cold finger as an alternative to the coil in `head()`.** The coil is already
   placed: its body is the `air_out` pin, the port carries no tube, and the gas line includes its
-  4.5 mm outlet, at 30.5 Pa at 4.09 L/min on `jar_10L`, compared with 178-209 for the slot and
-  tube. `just check-clash` keeps it clear of the probes, port pins, motor, motor mount and sampler,
+  4.5 mm outlet, at 122 Pa at 8.17 L/min (1 vvm) on `jar_10L`, compared with 732-883 for the slot
+  and tube. `just check-clash` keeps it clear of the probes, port pins, motor, motor mount and sampler,
   both locked and at entry. The split cold finger would be the second `condenser_name`. The
   one-piece cold finger remains an option only inside its own file: nothing prints it, and it
   should not reach `head()` or `bioreactor.scad`.

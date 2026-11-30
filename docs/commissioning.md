@@ -3,10 +3,12 @@
 This document covers the first run after the reactor is assembled as described in
 [Building it](build.md), and the measurements from that run worth reporting back.
 
-**Set the gas rate before anything else.** 0.1-0.5 vvm on 8.17 L is **0.817-4.09 L/min**, which is
-16 % to 82 % of the registered 0-5 L/min meter. Both ends are on scale, which is the reason for that
-meter range. The pump is seven times oversized, so the whole band falls in the first part of the
-needle valve travel. That is why the valve has a 3 deg needle and not the 20 deg one.
+**Set the gas rate before anything else.** The 14-day run on `jar_10L` is at 1 vvm, 8.17 L/min on
+8.17 L, which is **17.3 SCFH** on the Dwyer RMB-51-SSV. The metering band, 0.125-1 vvm, is
+2.16-17.3 SCFH, and both ends are on the meter's 2-20 SCFH scale (`gas metering:`). Set the rate
+with the meter's own valve, at its inlet. The meter reads at line pressure, where a rotameter reads
+under the standard flow ([Procurement](procurement.md#gas-metering)), so the culture gets somewhat
+more than the scale shows.
 
 **Watch the DO trace on the first run.** On a shaft-drive build with the loop or ring sparger, where
 the flow number of the upper impeller is known, `head()` reports the position of the DO probe face
@@ -24,20 +26,27 @@ outboard of the ring radius at the limit, crosses it near 4.25 deg, and clears t
 0 deg, 9.89 mm inboard. The sparger height moves the gas up or down under the face. After either
 change, the echo output gives the new face position.
 
-**Know when to replace the filter.** The sterile filter pressure drop can rise by about **50 %**,
-from 14.1 kPa to roughly 21.1 kPa, before 0.5 vvm becomes unreachable with the valve fully open. A
-_valve fully open and still below the set rate_ therefore means the filter needs replacing. It does
-not indicate a pump problem.
+**Know when to replace the filter.** On `jar_10L` at 1 vvm the sterile filter drops 12.3 kPa, and
+the meter's valve has 3.26 kPa left to drop. The filter can therefore rise by about **27 %**, to
+roughly 15.5 kPa, before 1 vvm becomes unreachable with the valve fully open (`gas exhaust:` puts
+the budget at 0.266 of the inlet filter). The 12.3 kPa is the upper bound fitted to the bench
+reading, so a new filter starts with more headroom than that. A _valve fully open and still below
+the set rate_ therefore means the filter needs replacing. It does not indicate a pump problem.
 
 ---
 
 ## What to record
 
-The model depends on four measurements that have not been made yet. If you build this reactor,
+The model depends on four measurements that have not been made yet, or have been made only as a
+bound. If you build this reactor,
 these are the numbers worth reporting back:
 
-1. **Sterile filter Delta P** at the set flow, measured with a water manometer across the filter.
-   It is the largest term in the gas budget and the only one that is extrapolated.
+1. **The rotameter reading with two sterile filters.** The filter slope is the largest term in the
+   gas budget, and the model carries an upper bound: one ReSun on the full line, with the meter's
+   valve wide open and one `1594522`, held the meter at the top of its scale
+   (`scad/purchased/gas_filters.scad`). A reading at the top of the scale only bounds the slope.
+   Take the same reading with a second `1594522` on the outlet. The model then puts the pump at
+   about 5.92 L/min (12.6 SCFH), on the scale, and the reading fixes the slope.
 2. **Jar rim dimensions**, measured with calipers: the land width on top of the glass, the wall, and
    the mouth. Three registered numbers disagree on two vessels, and a caliper measurement shows
    which is wrong.

@@ -155,17 +155,31 @@ A corrected figure is replaced where it appears and recorded here
   (its own value) unless the `-D` is given, and then 0. So on CI's 2021.01 the `-D` pass is the only
   way to render what a current OpenSCAD renders by default, which is what the comment on the pass
   said all along.
+- **The sterile filter costs 3.45 kPa per L/min.** That was extrapolated from a comparable 0.2 um
+  PTFE disc, because Cole-Parmer publish no curve, and it made the filter 14.1 of the line's
+  18.3 kPa at 0.5 vvm. It also said two filters could not hold 0.5 vvm. One ReSun on the full line,
+  humidifier included, held the meter at the top of its 20 SCFH scale on 2026-11-29. The model
+  settles the pump there with the filter at 1.509, so 1.509 is an upper bound on its slope, and
+  the row carries 1.50. The comparable disc was more than twice the part.
+- **A meter downstream of the throttle needs only a 0.7 % correction.** The meter sees the whole
+  line downstream of it, 18.3 kPa at 0.5 vvm then and 20.3 kPa at 1 vvm now, not a small loss. If
+  it is calibrated at 14.7 psia, the square-root density correction at 20.3 kPa is about 9 %. The
+  meter reads under the standard flow by that much, which is why the bench reading bounds the
+  filter's slope rather than fixing it.
 
 ## Settled - do not re-open without new evidence
 
 - **The gas line and the electronics are deliberately left out of the CAD.** The assembly includes
   parts whose geometry must be checked against the vessel, the head and the frame. These two groups
   have none:
-  - **The gas line:** the air pump, the sterile inline filter, the rotameter and its adapters, the
-    metering, check and needle valves, the reducers, the tubing and the hose clamps. These are
-    purchased parts joined by tubing, and the tubing is routed at the bench. The design needs
-    figures from the gas line, not shapes: `head()` echoes the losses of the filter, the check valve
-    and the riser against the vessel back-pressure, and `purchased-parts.csv` lists the parts.
+  - **The gas line:** the air pump, the rotameter with its own metering valve and its adapters,
+    the reducer, the check valve, the sterile inline filter, the humidifier, the tubing and the hose
+    clamps. These are purchased parts joined by tubing, and the tubing is routed at the bench. The
+    design needs figures from the gas line, not shapes: `head()` echoes the losses of the filter,
+    the check valve, the humidifier and the riser against the vessel back-pressure, cuts the
+    humidifier's tubes and sets its fill, and `purchased-parts.csv` lists the parts. The
+    humidifier's cap is printed from its own file, `custom/gl_port_cap.scad`, and is not drawn in
+    the assembly.
   - **The electronics:** the power supply, the Raspberry Pi 4B, the Slice_DCMT, Slice_RLHT and
     Slice_PHDO boards, the EZO pH and DO circuits, and the e-stop. They connect to the reactor by
     cable, no drawn part mounts them, and their position is decided at the bench.
@@ -423,8 +437,10 @@ where it is needed beyond the commit, in the other documents here.
   per pair, the manifest lists two, the reference build physically exists, and the standard
   configuration the paper runs is two Rushtons.
 - **The pump, the inlet filter and the other gas-line hardware are assigned in `head.scad`, not
-  designated.** `head_air_pump`, `sparge_inlet_filter`, `sparge_check_valve`, the clamp and the
-  inserts are set directly, and no parameter set can change them. The pump and the filter drive the
+  designated.** `head_air_pump`, `sparge_inlet_filter`, `sparge_check_valve`, `sparge_flow_meter`,
+  the humidifier (`sparge_humidifier` and its bottle), the clamp and the inserts are set directly,
+  and no parameter set can change them. Every registered build therefore has the reference build's
+  gas line, humidifier included. The pump and the filter drive the
   gas budget, so they will be the first to get a `_name` designation when a build needs a different
   one. Until then a designation would be a parameter with one value.
 - **Registry rows stay positional, checked by a signature per field.** `registry_by_name` checks
