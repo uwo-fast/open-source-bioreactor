@@ -1058,10 +1058,14 @@ sparge_humidifier_fill = 250;
 // the gas leaves it freely, and little enough that nearly all the water stands over it.
 // Gap between the end of the humidifier's dip tube and the bottle floor, in mm
 sparge_humidifier_tube_clearance = 10;
+// A choice: 1 vvm, the rate set for the 14-day run on jar_10L. The holes, the line and the pump are
+// reported against it.
 // Aeration rate the holes are reported against, in volumes of gas per volume of liquid per minute
-sparge_design_vvm = 0.5;
+sparge_design_vvm = 1;
+// A choice: from the design rate down to an eighth of it, the round fraction nearest the bottom of
+// the meter's scale on jar_10L (2 SCFH is 0.116 vvm there).
 // Range the gas metering has to cover, in vvm
-sparge_vvm_band = [0.1, 0.5];
+sparge_vvm_band = [0.125, 1];
 // The air pump
 head_air_pump = air_pump_resun_35w;
 // The dosing pump; the model only uses the tube it pumps through

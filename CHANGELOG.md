@@ -28,6 +28,14 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The gas line is reported at 1 vvm, the rate set for the 14-day run on `jar_10L`
+  (`sparge_design_vvm`, which was 0.5). That is 8.17 L/min on `jar_10L`. The metering band is
+  0.125-1 vvm (`sparge_vvm_band`, which was 0.1-0.5), and 0.125 is the round fraction nearest the
+  bottom of the meter's scale. Every vvm-dependent echo moves with it: the hole and bore velocities,
+  superficial gas and kLa, the line losses, the throttle and the outlet filter budget. The Rushton
+  pair on `jar_10L` holds 1 vvm down to 304.9 rpm, so the 344 rpm the run uses keeps its flow
+  pattern. On `jar_1gal_155x251` and `jar_1p5L_112x215` with a shaft drive, the pair needs 374.5 and
+  502.7 rpm, above the drive's rated 320, and `head()` warns.
 - turbidity-sensor is pinned to `v0.6.0`, which pins syringe-actuator `v0.1.2`. The sampler case holds
   the actuator to its face with M3 square nuts (DIN 562), which cannot turn as the screws are driven from
   below, and can draw the foot's two o-rings. The purchase list's sampler nut is now the DIN 562 square
