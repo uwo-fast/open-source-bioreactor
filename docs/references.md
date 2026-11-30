@@ -226,7 +226,7 @@ The primary source for the numbers that `Davis (2010)` relays. What it says:
   the radial rule for the two Rushtons at each drive speed and reports it as
   `gas against the lower impeller:`. The results are in [Agitation](agitation.md#impeller). At the
   rated 320 rpm, the alternative 94.5 mm pitched pair (D/T 0.45) keeps its axial flow pattern up to
-  0.70 vvm, compared with the design value of 0.5 vvm.
+  0.70 vvm, compared with the 1 vvm design rate.
 - **Sparger, p. 214.** _"A sparge ring about 80 % of the impeller diameter is more effective than
   an open pipe beneath the impeller or sparge rings larger than the impeller... the desired entry
   point for the gas is where it can pass initially through the high shear zone around the

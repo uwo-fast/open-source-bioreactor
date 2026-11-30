@@ -25,6 +25,8 @@ use <custom/draft_tube.scad>;
 use <custom/baffle_cage.scad>;
 use <custom/condenser_coil.scad>;
 use <custom/sampler.scad>;
+use <custom/gl_port_cap.scad>;
+use <iso4796-bottle-scad/iso4796.scad>;
 
 include <purchased/dc_motors.scad>;
 include <purchased/gearboxes.scad>;
@@ -43,6 +45,7 @@ include <purchased/printers.scad>;
 include <purchased/hose_clamps.scad>;
 include <purchased/gas_filters.scad>;
 include <purchased/check_valves.scad>;
+include <purchased/gas_meters.scad>;
 
 include <bayonet-port-scad/custom/bayonet_interfaces.scad>;
 include <custom/impellers.scad>;
@@ -600,11 +603,47 @@ function head_gas_exhaust_pressure(flow, vent_length, condenser = "none") =
     )
     + (is_undef(sparge_outlet_filter) ? 0 : gas_filter_pressure_drop(flow, gas_filter_drop_slope(sparge_outlet_filter)));
 
+// ----- the inlet humidifier -----
+//
+// Heights in mm on the cap's datum: z = 0 at its seal plane (custom/gl_port_cap.scad), with the
+// bottle rim a gasket below it. Both tubes stand sparge_riser_proud above their ports for a clamp,
+// as the risers do on the lid.
+function head_humidifier_base_z() =
+  -gasket_sheet_thickness(sparge_humidifier_gasket) - iso4796_height(sparge_humidifier_bottle);
+function head_humidifier_tube_top_z() = gl_port_cap_port_top() + sparge_riser_proud;
+function head_humidifier_tube_end_z() =
+  head_humidifier_base_z() + iso4796_base_thickness(sparge_humidifier_bottle) + sparge_humidifier_tube_clearance;
+function head_humidifier_dip_length() = head_humidifier_tube_top_z() - head_humidifier_tube_end_z();
+// The outlet stub ends at the underside of the top, as far from the water as it can.
+function head_humidifier_outlet_length() = head_humidifier_tube_top_z();
+
+// Height of the water's surface over the bottle's outside base: the height below which the drawn
+// bottle holds the fill, by bisection.
+function head_humidifier_level(lo = 0, hi = undef, n = 30) =
+  let (_hi = is_undef(hi) ? iso4796_height(sparge_humidifier_bottle) : hi, _mid = (lo + _hi) / 2)
+    n == 0 ? _mid
+    : iso4796_volume_below(sparge_humidifier_bottle, _mid) < sparge_humidifier_fill
+      ? head_humidifier_level(_mid, _hi, n - 1)
+      : head_humidifier_level(lo, _mid, n - 1);
+// Water over the end of the dip tube, in mm.
+function head_humidifier_depth() =
+  head_humidifier_base_z() + head_humidifier_level() - head_humidifier_tube_end_z();
+
+// The humidifier's cost to the gas at a given flow, in Pa: the water over the dip tube's end, the
+// capillary pressure to form a bubble on its bore, and the flow along both tubes. 0 without one.
+function head_gas_humidifier_pressure(flow) =
+  !sparge_humidifier ? 0
+  : let (_bore = steel_tube_id(sparge_riser_tube))
+    max(0, head_humidifier_depth()) / 1000 * stirred_tank_medium_density() * 9.81
+    + stirred_tank_capillary_pressure(_bore)
+    + gas_tube_pressure_drop(flow, _bore, head_humidifier_dip_length() + head_humidifier_outlet_length());
+
 // Gas line pressure at a given flow, in Pa, including the vessel and the exhaust. It is a function
 // of flow because the filter drop is linear in flow and dominates.
 function head_gas_line_pressure(flow, vessel_pressure, riser_length, vent_length, condenser = "none") =
   vessel_pressure
   + gas_filter_pressure_drop(flow, gas_filter_drop_slope(sparge_inlet_filter))
+  + head_gas_humidifier_pressure(flow)
   + gas_tube_pressure_drop(flow, steel_tube_id(sparge_riser_tube), riser_length)
   + check_valve_cracking(sparge_check_valve)
   + gas_valve_pressure_drop(flow, check_valve_cv(sparge_check_valve), vessel_pressure)
@@ -985,7 +1024,7 @@ sparge_riser_clamp_lead_in = 3.5;
 // How far a tube protrudes above the top of its port, from the registered clamp. Flexible tubing
 // needs a few diameters of engagement, and this is 3.7.
 sparge_riser_proud = hose_clamp_band_width(sparge_riser_clamp) + 2 * sparge_riser_clamp_lead_in;
-// The sterile inlet filter; its pressure drop slope is extrapolated, see the registry
+// The sterile inlet filter; its pressure drop slope is an upper bound from the bench, see the registry
 sparge_inlet_filter = gas_filter_cp_1594522;
 // Exhaust filter. undef matches this build: the headspace vents into the room through a support
 // tube. If set, head() calculates the exhaust drop; if not, head() reports the pressure budget.
@@ -1000,12 +1039,37 @@ function head_condenser_selected(condenser, sparger) =
 // The coil tubing, and the rod seal on each of its two ends where they pass through the panel
 condenser_coil_tube = aluminum_tube_by_name("3/16x0.028");
 condenser_coil_end_seal = oring_4p5x1p5_epdm;
+// The flow meter. Its scale and accuracy come from its row, and so does whether it carries the
+// valve that throttles the pump.
+sparge_flow_meter = gas_meter_dwyer_rmb_51_ssv;
 // The check valve; cracking pressure and Cv both come from its row
 sparge_check_valve = check_valve_cp_5011521;
+// The inlet humidifier, between the sterile filter and the riser: a lab bottle of water under the
+// GL port cap (custom/gl_port_cap.scad). The gas goes down a steel dip tube in one port, bubbles up
+// through the water and leaves through a stub in the other. false takes it out of the line.
+sparge_humidifier = true;
+// The humidifier's bottle, from the ISO 4796-1 registry
+sparge_humidifier_bottle = iso4796_by_capacity(500);
+// The sheet the cap's rim gasket is cut from. The cap is screwed down by hand, so its squeeze is
+// not set, and the bottle rim is taken a full sheet below the cap's seal plane.
+sparge_humidifier_gasket = sheet_epdm_1p6_60a;
+// Reasoned, not cited: half the bottle's nominal capacity. The surface stays in the straight wall,
+// well under the shoulder, and the gas space over it is more than three times the column the
+// bubbles rise through, so splash falls back short of the outlet port.
+// Water in the humidifier, in mL
+sparge_humidifier_fill = 250;
+// Reasoned, not cited: enough that the end stays off the glass when the cut is a few mm out, so
+// the gas leaves it freely, and little enough that nearly all the water stands over it.
+// Gap between the end of the humidifier's dip tube and the bottle floor, in mm
+sparge_humidifier_tube_clearance = 10;
+// A choice: 1 vvm, the rate set for the 14-day run on jar_10L. The holes, the line and the pump are
+// reported against it.
 // Aeration rate the holes are reported against, in volumes of gas per volume of liquid per minute
-sparge_design_vvm = 0.5;
+sparge_design_vvm = 1;
+// A choice: from the design rate down to an eighth of it, the round fraction nearest the bottom of
+// the meter's scale on jar_10L (2 SCFH is 0.116 vvm there).
 // Range the gas metering has to cover, in vvm
-sparge_vvm_band = [0.1, 0.5];
+sparge_vvm_band = [0.125, 1];
 // The air pump
 head_air_pump = air_pump_resun_35w;
 // The dosing pump; the model only uses the tube it pumps through
@@ -2508,8 +2572,9 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
   _sampler_riser_cut = !_sampler ? 0 : sampler_riser_top_z() - (_liquid_surface_z - _liquid_height / 2);
 
   // Bought as stock and cut to length, so the purchase list needs the stock length and cut list.
+  _humidifier_cut = sparge_humidifier ? head_humidifier_dip_length() + head_humidifier_outlet_length() : 0;
   _riser_total = _sparge_feed_length + _dose_open_n * _dose_length
-  + (len(_sparge_others) - _dose_open_n) * _sparge_riser_length + _sampler_riser_cut;
+  + (len(_sparge_others) - _dose_open_n) * _sparge_riser_length + _sampler_riser_cut + _humidifier_cut;
   _riser_stock = steel_tube_stock_for(_riser_total, 1);
 
   // ----- gas supply -----
@@ -2527,6 +2592,8 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
 
   _gas_check_valve_drop = check_valve_cracking(sparge_check_valve)
     + gas_valve_pressure_drop(_gas_band[1], check_valve_cv(sparge_check_valve), _gas_vessel_pressure);
+
+  _gas_humidifier_drop = head_gas_humidifier_pressure(_gas_band[1]);
 
   // The vent slot is hand-cut anywhere between the underside of the lid and the liquid surface, so
   // the tube drop above it is calculated for the longest case.
@@ -3986,7 +4053,11 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
     " mm",
     _dose_open_n > 0 ? str(" and ", _dose_open_n, " x ", _dose_length, " mm") : "",
     len(_sparge_others) > _dose_open_n ? str(" and ", len(_sparge_others) - _dose_open_n, " x ", _sparge_riser_length, " mm") : "",
-    _sampler ? str(" and 1 x ", _sampler_riser_cut, " mm for the sampler") : "", " = ", _riser_total, " mm",
+    _sampler ? str(" and 1 x ", _sampler_riser_cut, " mm for the sampler") : "",
+    sparge_humidifier
+      ? str(" and 1 x ", head_humidifier_dip_length(), " and 1 x ", head_humidifier_outlet_length(), " mm for the humidifier")
+      : "",
+    " = ", _riser_total, " mm",
     is_undef(_riser_stock)
       ? ", longer than any stock length"
       : str(" from a ", _riser_stock, " mm length, leaving ", _riser_stock - _riser_total, " mm spare")
@@ -4001,9 +4072,47 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
     " Pa the gas supply has to beat before anything bubbles"
   ));
 
+  if (sparge_humidifier) {
+    _hum = sparge_humidifier_bottle;
+    _hum_neck = iso4796_finish_bore(iso4796_finish(_hum));
+    _hum_brim = iso4796_volume_below(_hum, iso4796_height(_hum));
+    _hum_bore = steel_tube_id(sparge_riser_tube);
+    assert(
+      gl_port_cap_port_offset() + steel_tube_od(sparge_riser_tube) / 2 <= _hum_neck / 2,
+      str(
+        "gas humidifier: the cap's ports are ", gl_port_cap_port_offset(), " mm off the axis, so a ",
+        steel_tube_od(sparge_riser_tube), " mm dip tube cannot pass the ", _hum_neck, " mm neck of ", iso4796_name(_hum)
+      )
+    );
+    assert(
+      sparge_humidifier_fill <= _hum_brim,
+      str("gas humidifier: ", sparge_humidifier_fill, " mL of water is more than ", iso4796_name(_hum), " holds to its rim, ", _hum_brim, " mL")
+    );
+    echo(str(
+      "gas humidifier: ", iso4796_name(_hum), " under the ", iso4796_finish_name(iso4796_finish(_hum)),
+      " port cap, between the filter and the riser; cut the dip tube ", head_humidifier_dip_length(),
+      " mm, from ", sparge_riser_proud, " mm proud of its port to ", sparge_humidifier_tube_clearance,
+      " mm off the floor, and the outlet stub ", head_humidifier_outlet_length(), " mm, to the underside of the top; ",
+      sparge_humidifier_fill, " mL of water stands ", head_humidifier_depth(), " mm over the tube's end, under ",
+      -(head_humidifier_base_z() + head_humidifier_level()), " mm of gas space, so the gas pays ",
+      max(0, head_humidifier_depth()) / 1000 * stirred_tank_medium_density() * 9.81, " Pa of water, ",
+      stirred_tank_capillary_pressure(_hum_bore), " Pa to form a bubble on the ", _hum_bore, " mm bore and ",
+      gas_tube_pressure_drop(_gas_band[1], _hum_bore, head_humidifier_dip_length() + head_humidifier_outlet_length()),
+      " Pa along both tubes at ", _gas_band[1], " L/min"
+    ));
+    if (head_humidifier_depth() <= 0)
+      echo(str(
+        "WARNING gas humidifier: ", sparge_humidifier_fill, " mL does not reach the dip tube's end, so the gas passes over the water"
+      ));
+  } else {
+    echo("gas humidifier: none; the filter feeds the riser");
+  }
+
   echo(str(
-    "gas line losses: filter ", _gas_filter_drop, " Pa (extrapolated), check valve ", _gas_check_valve_drop,
-    " Pa (", check_valve_cracking(sparge_check_valve), " to crack) and riser ", _gas_riser_drop,
+    "gas line losses: filter ", _gas_filter_drop, " Pa (", gas_filter_drop_slope(sparge_inlet_filter),
+    " kPa per L/min, an upper bound from the bench), check valve ", _gas_check_valve_drop,
+    " Pa (", check_valve_cracking(sparge_check_valve), " to crack), ",
+    sparge_humidifier ? str("humidifier ", _gas_humidifier_drop, " Pa ") : "", "and riser ", _gas_riser_drop,
     " Pa at ", _gas_band[1], " L/min, on top of the vessel's ", _gas_vessel_pressure,
     " and ", _gas_outlet_drop, " Pa on the way back out (",
     _coil ? str("the coil condenser's ", condenser_coil_outlet_bore(), " mm outlet")
@@ -4098,8 +4207,10 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
     _gas_valve_cv = gas_valve_cv(_gas_band[1], _gas_throttle_drop, _gas_back_pressure);
 
     echo(str(
-      "gas throttle: a valve of Cv ", _gas_valve_cv, " passes ", _gas_band[1],
-      " L/min at that drop; sold Cv should be 2-4x it so the setting sits mid-travel"
+      "gas throttle: a valve of Cv ", _gas_valve_cv, " passes ", _gas_band[1], " L/min at that drop; ",
+      gas_meter_has_valve(sparge_flow_meter)
+        ? str("the ", gas_meter_name(sparge_flow_meter), "'s own valve, ahead of its float, drops it")
+        : "sold Cv should be 2-4x it so the setting sits mid-travel"
     ));
   } else {
     echo(str(
@@ -4109,13 +4220,27 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
     ));
   }
 
+  // The band in the meter's unit, and its accuracy as a share of each end of the band.
+  _meter_unit = gas_meter_unit(sparge_flow_meter);
+  _meter_per = gas_meter_lpm_per_unit(sparge_flow_meter);
+  _meter_lpm = gas_meter_scale_lpm(sparge_flow_meter);
+  _meter_error = gas_meter_accuracy(sparge_flow_meter) * _meter_lpm[1];
   echo(str(
     "gas metering: ", sparge_vvm_band[0], "-", sparge_vvm_band[1], " vvm on ", _culture_volume,
-    " L is ", _gas_band[0], "-", _gas_band[1], " L/min, ",
-    is_undef(gas_meter_full_scale(_gas_band[0], _gas_band[1]))
-      ? "which no single rotameter scale covers at 10% readability"
-      : str("so a 0-", gas_meter_full_scale(_gas_band[0], _gas_band[1]), " L/min rotameter")
+    " L is ", _gas_band[0], "-", _gas_band[1], " L/min",
+    _meter_per == 1 ? "" : str(" (", _gas_band[0] / _meter_per, "-", _gas_band[1] / _meter_per, " ", _meter_unit, ")"),
+    "; the ", gas_meter_name(sparge_flow_meter), " reads ", gas_meter_scale(sparge_flow_meter)[0], "-",
+    gas_meter_scale(sparge_flow_meter)[1], " ", _meter_unit,
+    _meter_per == 1 ? "" : str(" (", _meter_lpm[0], "-", _meter_lpm[1], " L/min)"),
+    ", to +/-", gas_meter_accuracy(sparge_flow_meter) * 100, "% of its ", gas_meter_scale(sparge_flow_meter)[1], " ",
+    _meter_unit, " full scale: ", _meter_error, " L/min, ", _meter_error / _gas_band[1] * 100, "-",
+    _meter_error / _gas_band[0] * 100, "% of the band's ends"
   ));
+  if (_gas_band[0] < _meter_lpm[0] || _gas_band[1] > _meter_lpm[1])
+    echo(str(
+      "WARNING gas metering: ", _gas_band[0], "-", _gas_band[1], " L/min runs off the ",
+      gas_meter_name(sparge_flow_meter), "'s ", _meter_lpm[0], "-", _meter_lpm[1], " L/min scale"
+    ));
 
   // The pump's published figures, checked for consistency
   if (gas_pump_implied_efficiency(_gas_free_flow, _gas_dead_head, air_pump_power(head_air_pump)) > 0.5)

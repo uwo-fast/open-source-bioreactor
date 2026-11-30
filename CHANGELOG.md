@@ -11,9 +11,71 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - The Zenodo concept DOI, 10.5281/zenodo.24642395, in `CITATION.cff` and as a README badge.
   v0.2.0 is the first archived release
+- `iso4796-bottle-scad` is pinned at `v0.1.0`, for the inlet humidifier's bottle. It needs
+  `din168-thread-scad` only to draw a bottle's thread, and pins the same `v0.1.0` this repository
+  does, so `scadman.lock` holds one revision of it. Run `just setup` to install it.
+- The gas line has an inlet humidifier between the sterile filter and the riser: a 500 mL ISO
+  4796-1 bottle under the GL45 port cap (`custom/gl_port_cap.scad`), with a dip tube and an outlet
+  stub cut from the riser stock. `head()` sizes it and echoes `gas humidifier:`. The dip tube runs
+  from its clamp height over the cap's port to `sparge_humidifier_tube_clearance` (10 mm) off the
+  floor, and is cut 194.525 mm; the stub is cut 29.9375 mm. `sparge_humidifier_fill` (250 mL)
+  stands 36.7 mm over the tube's end, which the gas pays as 359 Pa of water, plus 96 Pa to form a
+  bubble on the bore and the flow along both tubes. That cost is in `gas line losses:` and in the
+  line the pump settles against. Both cuts are in `sparge tube stock:`, which leaves 745.6 mm of
+  the 2000 mm stock spare on `jar_10L`. `sparge_humidifier = false` takes the humidifier out of
+  the line. `gl_port_cap()` reads its panel thickness and port offset from two functions, so
+  `head()` reads back the same values; the cap's CSG is unchanged.
+- The purchase list carries the humidifier: a 500 mL ISO 4796-1 GL45 bottle, specified by standard
+  with DURAN and KIMAX as candidates and no price; two 13x1.5 EPDM face seals for the cap's mini
+  ports, which the reference build did not need before; and two more 4x1.5 rod seals, seven in
+  all. The riser stock row cuts seven tubes, 1254.36 mm. The pump, filter, check valve and stock
+  rows give their figures at 1 vvm on the fitted line, and the stock row's sampler cut is the
+  200.748 mm `head()` echoes, where it said 217.036.
 
 ### Changed
 
+- The gas line is reported at 1 vvm, the rate set for the 14-day run on `jar_10L`
+  (`sparge_design_vvm`, which was 0.5). That is 8.17 L/min on `jar_10L`. The metering band is
+  0.125-1 vvm (`sparge_vvm_band`, which was 0.1-0.5), and 0.125 is the round fraction nearest the
+  bottom of the meter's scale. Every vvm-dependent echo moves with it: the hole and bore velocities,
+  superficial gas and kLa, the line losses, the throttle and the outlet filter budget. The Rushton
+  pair on `jar_10L` holds 1 vvm down to 304.9 rpm, so the 344 rpm the run uses keeps its flow
+  pattern. On `jar_1gal_155x251` and `jar_1p5L_112x215` with a shaft drive, the pair needs 374.5 and
+  502.7 rpm, above the drive's rated 320, and `head()` warns.
+- The sterile filter's slope (`gas_filter_cp_1594522`) is 1.50 kPa per L/min, an upper bound
+  measured on the bench, where it was 3.45 extrapolated from a comparable disc. One ReSun 35W on the
+  full line, with the humidifier in it and `jar_10L` sealed and full, held the meter at the top of
+  its 20 SCFH scale, so it delivered at least 9.44 L/min. `head()` settles the pump there at 1.509;
+  1.50 rounds that down, and the pump settles at 9.47 L/min. On `jar_10L` at 1 vvm the filter
+  costs 12.3 kPa of the 20.3 kPa line, the throttle has 3.26 kPa to drop, and an outlet filter may
+  cost at most 0.399 kPa per L/min, 0.266 of the inlet filter. `gas line losses:` gives the slope
+  where it said "(extrapolated)". `jar_6p5gal_305x470` needs 20.4 L/min at 1 vvm, which the pump
+  cannot deliver against its line, and `head()` warns.
+- The flow meter is the Dwyer RMB-51-SSV, 2-20 SCFH (0.944-9.44 L/min) with a stainless steel
+  metering valve at its inlet, in place of the 0-5 L/min Dwyer VFA-23. It is registered in
+  `scad/purchased/gas_meters.scad`, and `gas metering:` gives the band in L/min and SCFH, the
+  meter's scale and its +/-3 % of full scale at both ends of the band. On `jar_10L` the 0.125-1 vvm
+  band is 2.16-17.3 SCFH, on the scale; on the other jars `head()` warns that the band runs off it.
+  `gas_meter_full_scale()`, which picked a scale from a list of common sizes, is removed.
+- The meter's valve is the throttle, so the Clippard MNV-3KP needle valve and its two 11792-4-BLK
+  fittings are off the purchase list. `gas throttle:` still gives the Cv the drop needs, 0.101 on
+  `jar_10L`, and says the meter's valve drops it. The meter's adapters are two McMaster 5855N21,
+  1/4 NPT x 3/8 in barb, in place of the 1/8 NPT 5121K371 and 5121K381; their page was not read and
+  they carry no price. The 3/8 in line runs from the pump to the meter and on to the 5047K26
+  reducer, whose 1/4 in end takes the 3/16 in silicone stretched 33 %. The 5047K25 reducer and the
+  1/4 and 1/8 in runs are off the list, and the gas line takes 12 hose clamps, 15 with the dosing
+  stubs.
+- The docs follow the gas line at 1 vvm. [Baseline](docs/baseline.md) lists the conditions of the
+  14-day run on `jar_10L`, each with its kind: 1 vvm, 23 C at the culture thermocouple from the
+  heating pads, 344 rpm, and the feed pump topping up samples and evaporation.
+  [Building it](docs/build.md#the-gas-line) has the new line, the humidifier and its cuts.
+  [Procurement](docs/procurement.md#gas-metering) gives the fitted filter, the meter and its
+  valve, and 15 hose clamps. [Commissioning](docs/commissioning.md) restates the replace-the-filter
+  signal: the filter can rise about 27 %, to 15.5 kPa, before 1 vvm is out of reach with the
+  meter's valve wide open. Its first measurement to report is now the same rotameter reading with a
+  second filter on the outlet, which the model puts on the scale at about 5.92 L/min and which
+  fixes the slope rather than bounding it. `dev/future-work.md` and the filter's row say the same.
+  [Agitation](docs/agitation.md) states that its sparger hole figures are at 0.5 vvm.
 - turbidity-sensor is pinned to `v0.6.0`, which pins syringe-actuator `v0.1.2`. The sampler case holds
   the actuator to its face with M3 square nuts (DIN 562), which cannot turn as the screws are driven from
   below, and can draw the foot's two o-rings. The purchase list's sampler nut is now the DIN 562 square

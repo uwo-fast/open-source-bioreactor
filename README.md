@@ -86,13 +86,14 @@ other platforms it uses the `scadman` on `PATH`. Without scadman, install each l
 folder with the name shown, at the pinned revision, and add that folder to `OPENSCADPATH`.
 [`scadman.toml`](scadman.toml) gives the reason for each pin.
 
-| Name                 | Repository                                                                                  | Pin        | Pinned by                                                 |
-| -------------------- | ------------------------------------------------------------------------------------------- | ---------- | --------------------------------------------------------- |
-| `NopSCADlib`         | [nophead/NopSCADlib](https://github.com/nophead/NopSCADlib)                                 | `v21.41.1` | this repository, and turbidity-sensor at the same tag     |
-| `bayonet-port-scad`  | [CameronBrooks11/bayonet-port-scad](https://github.com/CameronBrooks11/bayonet-port-scad)   | `v0.1.0`   | this repository                                           |
-| `bayonet-lock-scad`  | [CameronBrooks11/bayonet-lock-scad](https://github.com/CameronBrooks11/bayonet-lock-scad)   | `v0.12.0`  | bayonet-port-scad                                         |
-| `FunctionalOpenSCAD` | [thehans/FunctionalOpenSCAD](https://github.com/thehans/FunctionalOpenSCAD)                 | `51588ff`  | this repository                                           |
-| `threads-scad`       | [rcolyer/threads-scad](https://github.com/rcolyer/threads-scad)                             | `4ae9aeb`  | this repository, and bayonet-port-scad at the same commit |
-| `din168-thread-scad` | [CameronBrooks11/din168-thread-scad](https://github.com/CameronBrooks11/din168-thread-scad) | `v0.1.0`   | this repository                                           |
-| `turbidity-sensor`   | [uwo-fast/turbidity-sensor](https://github.com/uwo-fast/turbidity-sensor)                   | `v0.6.0`   | this repository                                           |
-| `syringe-actuator`   | [uwo-fast/syringe-actuator](https://github.com/uwo-fast/syringe-actuator)                   | `v0.1.2`   | turbidity-sensor                                          |
+| Name                  | Repository                                                                                    | Pin        | Pinned by                                                 |
+| --------------------- | --------------------------------------------------------------------------------------------- | ---------- | --------------------------------------------------------- |
+| `NopSCADlib`          | [nophead/NopSCADlib](https://github.com/nophead/NopSCADlib)                                   | `v21.41.1` | this repository, and turbidity-sensor at the same tag     |
+| `bayonet-port-scad`   | [CameronBrooks11/bayonet-port-scad](https://github.com/CameronBrooks11/bayonet-port-scad)     | `v0.1.0`   | this repository                                           |
+| `bayonet-lock-scad`   | [CameronBrooks11/bayonet-lock-scad](https://github.com/CameronBrooks11/bayonet-lock-scad)     | `v0.12.0`  | bayonet-port-scad                                         |
+| `FunctionalOpenSCAD`  | [thehans/FunctionalOpenSCAD](https://github.com/thehans/FunctionalOpenSCAD)                   | `51588ff`  | this repository                                           |
+| `threads-scad`        | [rcolyer/threads-scad](https://github.com/rcolyer/threads-scad)                               | `4ae9aeb`  | this repository, and bayonet-port-scad at the same commit |
+| `din168-thread-scad`  | [CameronBrooks11/din168-thread-scad](https://github.com/CameronBrooks11/din168-thread-scad)   | `v0.1.0`   | this repository                                           |
+| `iso4796-bottle-scad` | [CameronBrooks11/iso4796-bottle-scad](https://github.com/CameronBrooks11/iso4796-bottle-scad) | `v0.1.0`   | this repository                                           |
+| `turbidity-sensor`    | [uwo-fast/turbidity-sensor](https://github.com/uwo-fast/turbidity-sensor)                     | `v0.6.0`   | this repository                                           |
+| `syringe-actuator`    | [uwo-fast/syringe-actuator](https://github.com/uwo-fast/syringe-actuator)                     | `v0.1.2`   | turbidity-sensor                                          |

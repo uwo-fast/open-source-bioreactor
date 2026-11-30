@@ -100,103 +100,106 @@ their own repositories.
 
 ### Gas metering
 
-Sized by calculation from the pump specification and the vessel geometry, not by a flow test.
+Sized by calculation from the pump specification and the vessel geometry, and checked against one
+bench reading of the pump on the full line.
 
 - **The two pump figures are not simultaneous.** The ReSun is rated at ~65-70 L/min and
   ~0.027 MPa. Delivering both at once would be 30.4 W of pneumatic power from a 35 W input, or 87 %
   efficiency, which is impossible for a diaphragm pump. The two figures are the ends of its curve:
   free flow of ~67 L/min at zero back-pressure, and a dead-head pressure of 27 kPa at zero flow.
 - Assuming a linear curve between those points, and taking the static back-pressure of the system
-  as the culture head over the sparge ring plus the capillary pressure at a hole, the operating
-  point is:
+  as the culture head over the sparger plus the capillary pressure at a hole, the operating point
+  is:
 
-  | vessel             | culture  | 0.5 vvm        |
+  | vessel             | culture  | 1 vvm          |
   | ------------------ | -------- | -------------- |
-  | jar_1p5L_112x215   | 1.45 L   | 0.73 L/min     |
-  | jar_1gal_155x251   | 3.35     | 1.67           |
-  | jar_1gal_180x197   | 3.54     | 1.77           |
-  | jar_10L_220x305    | **8.17** | **4.09 L/min** |
-  | jar_6p5gal_305x470 | 20.42    | 10.21          |
+  | jar_1p5L_112x215   | 1.45 L   | 1.45 L/min     |
+  | jar_1gal_155x251   | 3.35     | 3.35           |
+  | jar_1gal_180x197   | 3.54     | 3.54           |
+  | jar_10L_220x305    | **8.17** | **8.17 L/min** |
+  | jar_6p5gal_305x470 | 20.42    | 20.42          |
 
-  The volumes are integrated over the wetted profile of each jar. The head over the ring and the
+  The volumes are integrated over the wetted profile of each jar. The head over the sparger and the
   pump delivery depend on the whole line, which is computed only for the vessel being built.
-  `head()` echoes both at render.
+  `head()` echoes both at render. 1 vvm is the rate set for the 14-day run on `jar_10L`.
 
-- **The pump is not the constraint.** Against the whole line it settles at **5.79 L/min**, where
-  4.09 is needed. It does not reach the **21.0** that a back-pressure fixed at the design point
+- **The sterile filter's slope is an upper bound from the bench.** Cole-Parmer publish no pressure
+  drop for the `1594522`. One ReSun on the full line, with the meter's valve wide open, one filter,
+  the humidifier and `jar_10L` sealed and full, held the RMB-51-SSV at the top of its 20 SCFH scale:
+  at least 9.44 L/min. `head()` settles the pump at 9.44 L/min with the filter at 1.509 kPa per
+  L/min, so the row carries 1.50. The flow was at least that, and the meter read at line pressure,
+  where it reads under the standard flow, so the filter's true slope is lower. The 3.45 that the
+  model carried before was extrapolated from a comparable disc.
+- **The pump is not the constraint.** Against the whole line it settles at **9.47 L/min**, where
+  8.17 is needed. It does not reach the **16.0** that a back-pressure fixed at the design point
   would suggest, because the filter drop is linear in flow and a higher flow raises the line
-  pressure. `head()` echoes the 5.79 figure and says so.
-- **The line, not the vessel, sets the pressure budget.** The sterile filter drops **14.1 kPa**,
-  nearly seven times the vessel, and the check valve another **1.9**, of which 1.2 is its cracking
-  pressure. The line totals **18.3 kPa** and leaves **7.0** for the valve to drop, so the valve
-  needs a Cv of **0.0349**.
+  pressure. `head()` echoes the 9.47 figure and says so.
+- **The line, not the vessel, sets the pressure budget.** At 1 vvm on `jar_10L` the sterile filter
+  drops **12.3 kPa**, six times the vessel's 2.07, the check valve **4.0**, of which 1.2 is its
+  cracking pressure, the humidifier **1.1** and the riser **0.8**. The line totals **20.3 kPa** and
+  leaves **3.26** for the meter's valve to drop, which takes a Cv of **0.101**.
 - **Nothing filters the exhaust, and a second inlet filter would not work there.** A bioreactor
   normally filters both the incoming _and_ outgoing air. This one vents the headspace through the
   coil condenser into the room. An outlet filter is not between the pump and the sparge holes, but
   it raises the headspace pressure that the holes discharge into, and the gas has to overcome that
-  too. A second identical filter adds its 14.1 kPa and brings the line to **32.4 kPa** at
-  4.09 L/min, against a pump that dead-heads at 27. The reactor would settle at **3.14 L/min**, and
-  could no longer hold 0.5 vvm. `head()` reports the budget: an outlet filter may cost at most
-  **1.719 kPa per L/min**, 0.498 of the inlet filter, so it needs roughly **twice the membrane
+  too. A second identical filter adds its 12.3 kPa and brings the line to **32.6 kPa** at
+  8.17 L/min, against a pump that dead-heads at 27. The reactor would settle at **5.92 L/min**, and
+  could no longer hold 1 vvm. `head()` reports the budget: an outlet filter may cost at most
+  **0.399 kPa per L/min**, 0.266 of the inlet filter, so it needs about **four times the membrane
   area** rather than a second `1594522`. The coil condenser outlet is already included in the line,
-  so the budget is net of it. The slope of the inlet filter is extrapolated rather than measured,
-  and the budget changes with it.
-- **Range: a rotameter reads 10-100 % of full scale**, so for 0.1-0.5 vvm:
+  so the budget is net of it. The inlet filter's slope is an upper bound, so the real budget is
+  larger.
+- **Range: the meter reads its printed scale.** The RMB-51-SSV reads 2-20 SCFH, 0.944-9.44 L/min,
+  and `head()` reads that scale from its row in `scad/purchased/gas_meters.scad`. For 0.125-1 vvm:
 
-  | vessel             | needs           | scale         |
-  | ------------------ | --------------- | ------------- |
-  | jar_1p5L_112x215   | 0.15-0.73 L/min | 0-1 L/min     |
-  | jar_1gal (both)    | 0.33-1.77       | 0-2 L/min     |
-  | jar_10L_220x305    | 0.82-4.09       | **0-5 L/min** |
-  | jar_6p5gal_305x470 | 2.04-10.21      | 0-15 L/min    |
+  | vessel             | needs           | on the RMB-51-SSV |
+  | ------------------ | --------------- | ----------------- |
+  | jar_1p5L_112x215   | 0.18-1.45 L/min | below its scale   |
+  | jar_1gal_155x251   | 0.42-3.35       | below its scale   |
+  | jar_1gal_180x197   | 0.44-3.54       | below its scale   |
+  | jar_10L_220x305    | 1.02-8.17       | **on its scale**  |
+  | jar_6p5gal_305x470 | 2.55-20.42      | over its scale    |
 
-- **Buy 0-5 L/min for the 10 L jar**, where 0.82-4.09 falls at 16.3-81.7 % of scale. No single
-  range covers every jar. This follows from the 70:1 spread between the smallest jar at 0.1 vvm and
-  the largest at 0.5, not from a poor choice of meter.
+- **The meter is sized for the 10 L jar**, where 1.02-8.17 L/min is 2.16-17.3 SCFH, 10.8-86.6 % of
+  scale. The bottom of the band is set by the bottom of the scale: 2 SCFH is 0.116 vvm on `jar_10L`,
+  and 0.125 is the round fraction above it. On every other jar `head()` warns that the band runs
+  off the scale. No single range covers every jar, because of the spread between the smallest jar
+  at the bottom of the band and the largest at the top.
+- **Accuracy is 3 % of full scale**, 0.6 SCFH or 0.283 L/min. That is 3.5 % at 1 vvm and 28 % at
+  0.125 vvm, so the bottom of the band is a setting rather than a measurement.
+- **The scale reads SCFH.** 1 SCFH is 28.3168/60 L/min, so 1 vvm on `jar_10L` is 17.3 SCFH. The
+  meter reads at the pressure of the line downstream of it, 20.3 kPa at 1 vvm, and a rotameter at
+  line pressure reads under the standard flow. If the meter is calibrated at 14.7 psia, which the
+  listing read does not say, the square-root density correction is about 9 % there.
 - Enriching with CO2 later does not invalidate the meter. A rotameter reading depends on gas
   density, and 0.5 % CO2 in air changes the density by 0.26 %.
-- The parts are listed in [`purchased-parts.csv`](../purchased-parts.csv): a Dwyer `VFA-23` bare
-  meter, a Clippard `MNV-3KP` needle valve dropping **7.0 kPa** at 4.09 L/min, and a Cole-Parmer
-  `5011521` check valve against the 1.0-1.9 kPa of culture head over the ring.
-- The valve is the 3 deg needle `MNV-3KP` rather than the 20 deg `MNV-4K2`. Both have a Cv of
-  0.094, so both operate at about 37 % of travel. The difference is that the `MNV-3KP` needs roughly
-  seven times the rotation for the same change in flow. Because the pump is seven times oversized,
-  the whole operating band falls in the first part of that travel.
-- The meter is the BARE `VFA-23`, not the `-BV` version with an integral valve. Dwyer do not
-  publish the Cv of the integral valve. Unstated specs are what ruled out the medical and welding
-  flowmeters here, so choosing a part with unstated specs for the metering row would have been
-  inconsistent with how every other part was selected.
+- The parts are listed in [`purchased-parts.csv`](../purchased-parts.csv): a Dwyer `RMB-51-SSV`
+  meter, whose own valve drops **3.26 kPa** at 8.17 L/min, and a Cole-Parmer `5011521` check
+  valve against the 2.07 kPa the vessel costs.
+- **The meter carries its own valve, so the line has no separate needle valve.** The valve is at
+  the meter's inlet, ahead of the float, which is where the throttle has to be. Dwyer's listing
+  gives no Cv for it, but the bench reading was taken through it wide open, so its open drop is
+  already inside the fitted filter slope. Whether it sets 1.02 L/min as finely as it sets 8.17 is a
+  bench question. The Clippard `MNV-3KP` needle valve, its two fittings and the 0-5 L/min Dwyer
+  `VFA-23` were the parts for the 0.5 vvm design; the VFA-23 cannot reach 8.17 L/min.
 - **Rejected candidates, and why.**
-  - _Flowmeter, 13 candidates._ The deciding factors were **scale unit and calibration pressure**,
-    not range or price. Five McMaster tubes read in **scfh**, which would add a conversion to every
-    reading in the paper. Medical flowmeters are calibrated at **50 psig** and welding flowmeters at
-    **30**, so both would read about **87 % wrong** at the pressure in this line. They were ruled
-    out on calibration, not cost. Cole-Parmer have no 5 L/min model, and their nearest tube is
-    8.5 L/min full scale. That gives **+/-10.4 %** at the design point, against +/-6.1 % for the
-    Dwyer, at 69 % higher cost. A glass LZB-4WB was the cheapest, but its listing quotes "2.5 %,
-    4 %, 6 %" across the series without saying which applies to that model.
   - _Check valve, 13 candidates._ The deciding factor was the **pressure drop while flowing at
-    4.087 L/min**, which no spec sheet gives; every listing quotes only the static cracking
-    pressure. Computing it from the published Cv changes the ranking. An Air Logic umbrella valve
-    with the same nominal cracking pressure drops about **0.9 kPa more**, because its flow capacity
-    is a quarter as large. The nylon/silicone variant `5011519` was rejected on material, because
-    nylon is hygroscopic and swells in continuously humid air. `5011521` was chosen over US Plastic
-    `22577` **for procurement reasons, not performance**. The two calculate at 1.85 and 1.78 kPa
-    (`head()` puts this valve at 1.93 in the line), a difference within the error on the filter
-    figure that dominates the budget. `5011521` also comes from the same supplier as the sterile
-    filter, so both arrive in one shipment with one customs clearance.
-  - _Metering valve._ Against the required Cv of 0.0349, the `MNV-2` (Cv 0.032) runs out of
-    valve authority, and an Ideal Valve 52-1-12 (Cv 0.019) **cannot reach the design flow at
-    all**. The `MNV-4K2` meets the Cv requirement but was rejected because of its **needle**:
-    Clippard's catalogue gives it a 20 deg taper, coarser than the `MNV-1`, which had already been
-    rejected as too coarse.
+    4.087 L/min**, the 0.5 vvm design point they were compared at, which no spec sheet gives; every
+    listing quotes only the static cracking pressure. Computing it from the published Cv changes the
+    ranking. An Air Logic umbrella valve with the same nominal cracking pressure drops about
+    **0.9 kPa more**, because its flow capacity is a quarter as large. The nylon/silicone variant
+    `5011519` was rejected on material, because nylon is hygroscopic and swells in continuously
+    humid air. `5011521` was chosen over US Plastic `22577` **for procurement reasons, not
+    performance**. The two calculate at 1.85 and 1.78 kPa at that flow, a difference within the
+    error on the filter figure that dominates the budget. `5011521` also comes from the same
+    supplier as the sterile filter, so both arrive in one shipment with one customs clearance.
 
 ### Hose clamps
 
 - McMaster-Carr 5011T141, <https://www.mcmaster.com/5011T141/>
 - worm-drive hose clamp, 316 stainless band **and** screw, 5/16 in band x 0.023 in, SAE J1508
 - SAE 4: 7/32 in to 5/8 in, i.e. **5.556 to 15.875 mm**; 1/4 in hex, 7.5 in.-lbs maximum torque
-- 17 are needed (14 on the gas line and 3 on the dosing stubs). They are sold in packs of ten, so
+- 15 are needed (12 on the gas line and 3 on the dosing stubs). They are sold in packs of ten, so
   buy 2 packs, at US$19.82 a pack.
 - **The band width sets the riser height.** The clamp is registered in
   `scad/purchased/hose_clamps.scad`, and `sparge_riser_proud` is derived from its **7.9375 mm**
@@ -205,14 +208,13 @@ Sized by calculation from the pump specification and the vessel geometry, not by
   in total.
 - **One size covers the whole line**, as a consequence of the band width. The smallest size with
   the 5/16 in band is SAE 4, at 5.556-15.875 mm, and the next size up starts at 11 mm. The gas line
-  uses four tube bores (3/8, 1/4 and 1/8 in PVC, and 3/16 in silicone), and SAE 4 covers all
-  fourteen joints with one part number.
+  uses two tube bores (3/8 in PVC and 3/16 in silicone), and SAE 4 covers all twelve joints with
+  one part number.
 - The outside diameters of those tubes depend on the WALL thickness, which is separate from the
-  bore and not fixed for a commodity tube. With a 1/16 in wall they are 12.70, 9.53, 6.35 and
-  7.94 mm, and every one is within the clamp range; the 1/8 in joints are near the bottom of it but
-  still engaged. The joint that can fall outside the range is the _largest_. A 3/8 in tube with a
-  1/8 in wall is 9.525 + 2 x 3.175 = **15.875 mm**, and the upper limit of SAE 4 is 5/8 in, which
-  is also **15.875 mm**: the clamp would be wound out to its last thread. So
+  bore and not fixed for a commodity tube. With a 1/16 in wall they are 12.70 and 7.94 mm, both
+  within the clamp range. The joint that can fall outside the range is the _largest_. A 3/8 in
+  tube with a 1/8 in wall is 9.525 + 2 x 3.175 = **15.875 mm**, and the upper limit of SAE 4 is
+  5/8 in, which is also **15.875 mm**: the clamp would be wound out to its last thread. So
   [`purchased-parts.csv`](../purchased-parts.csv) specifies that tube with a 1/16 or 3/32 in wall
   (12.70 or 14.29 mm OD), rather than adding an SAE 6 clamp for one joint.
 - **316 rather than the three cheaper versions of the same clamp.** McMaster sell it with a 301
