@@ -45,6 +45,7 @@ include <purchased/printers.scad>;
 include <purchased/hose_clamps.scad>;
 include <purchased/gas_filters.scad>;
 include <purchased/check_valves.scad>;
+include <purchased/gas_meters.scad>;
 
 include <bayonet-port-scad/custom/bayonet_interfaces.scad>;
 include <custom/impellers.scad>;
@@ -1038,6 +1039,9 @@ function head_condenser_selected(condenser, sparger) =
 // The coil tubing, and the rod seal on each of its two ends where they pass through the panel
 condenser_coil_tube = aluminum_tube_by_name("3/16x0.028");
 condenser_coil_end_seal = oring_4p5x1p5_epdm;
+// The flow meter. Its scale and accuracy come from its row, and so does whether it carries the
+// valve that throttles the pump.
+sparge_flow_meter = gas_meter_dwyer_rmb_51_ssv;
 // The check valve; cracking pressure and Cv both come from its row
 sparge_check_valve = check_valve_cp_5011521;
 // The inlet humidifier, between the sterile filter and the riser: a lab bottle of water under the
@@ -4203,8 +4207,10 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
     _gas_valve_cv = gas_valve_cv(_gas_band[1], _gas_throttle_drop, _gas_back_pressure);
 
     echo(str(
-      "gas throttle: a valve of Cv ", _gas_valve_cv, " passes ", _gas_band[1],
-      " L/min at that drop; sold Cv should be 2-4x it so the setting sits mid-travel"
+      "gas throttle: a valve of Cv ", _gas_valve_cv, " passes ", _gas_band[1], " L/min at that drop; ",
+      gas_meter_has_valve(sparge_flow_meter)
+        ? str("the ", gas_meter_name(sparge_flow_meter), "'s own valve, ahead of its float, drops it")
+        : "sold Cv should be 2-4x it so the setting sits mid-travel"
     ));
   } else {
     echo(str(
@@ -4214,13 +4220,27 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
     ));
   }
 
+  // The band in the meter's unit, and its accuracy as a share of each end of the band.
+  _meter_unit = gas_meter_unit(sparge_flow_meter);
+  _meter_per = gas_meter_lpm_per_unit(sparge_flow_meter);
+  _meter_lpm = gas_meter_scale_lpm(sparge_flow_meter);
+  _meter_error = gas_meter_accuracy(sparge_flow_meter) * _meter_lpm[1];
   echo(str(
     "gas metering: ", sparge_vvm_band[0], "-", sparge_vvm_band[1], " vvm on ", _culture_volume,
-    " L is ", _gas_band[0], "-", _gas_band[1], " L/min, ",
-    is_undef(gas_meter_full_scale(_gas_band[0], _gas_band[1]))
-      ? "which no single rotameter scale covers at 10% readability"
-      : str("so a 0-", gas_meter_full_scale(_gas_band[0], _gas_band[1]), " L/min rotameter")
+    " L is ", _gas_band[0], "-", _gas_band[1], " L/min",
+    _meter_per == 1 ? "" : str(" (", _gas_band[0] / _meter_per, "-", _gas_band[1] / _meter_per, " ", _meter_unit, ")"),
+    "; the ", gas_meter_name(sparge_flow_meter), " reads ", gas_meter_scale(sparge_flow_meter)[0], "-",
+    gas_meter_scale(sparge_flow_meter)[1], " ", _meter_unit,
+    _meter_per == 1 ? "" : str(" (", _meter_lpm[0], "-", _meter_lpm[1], " L/min)"),
+    ", to +/-", gas_meter_accuracy(sparge_flow_meter) * 100, "% of its ", gas_meter_scale(sparge_flow_meter)[1], " ",
+    _meter_unit, " full scale: ", _meter_error, " L/min, ", _meter_error / _gas_band[1] * 100, "-",
+    _meter_error / _gas_band[0] * 100, "% of the band's ends"
   ));
+  if (_gas_band[0] < _meter_lpm[0] || _gas_band[1] > _meter_lpm[1])
+    echo(str(
+      "WARNING gas metering: ", _gas_band[0], "-", _gas_band[1], " L/min runs off the ",
+      gas_meter_name(sparge_flow_meter), "'s ", _meter_lpm[0], "-", _meter_lpm[1], " L/min scale"
+    ));
 
   // The pump's published figures, checked for consistency
   if (gas_pump_implied_efficiency(_gas_free_flow, _gas_dead_head, air_pump_power(head_air_pump)) > 0.5)

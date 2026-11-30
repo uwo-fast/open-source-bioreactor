@@ -6,9 +6,10 @@
  * inside the vessel (orifice velocity, capillary pressure, ring diameter) is in stirred_tank.scad.
  * Delivering gas to that fitting at a known rate is covered here.
  *
- * None of the sources this project holds describe a diaphragm pump curve or the readable range of
- * a rotameter. Both are conventions, stated here so a reader can see and dispute them instead of
- * inferring them from a number.
+ * None of the sources this project holds describe a diaphragm pump curve. Its shape is a
+ * convention, stated here so a reader can see and dispute it instead of inferring it from a
+ * number. A flow meter's readable range is the scale printed on it, which its registry row
+ * carries (purchased/gas_meters.scad).
  */
 
 // Diaphragm pump flow, taken as linear between its two published points. Real curves sag below a
@@ -79,13 +80,5 @@ function gas_valve_cv(flow, drop, downstream) =
     _p2 = 14.7 + downstream / 6894.76
   ) _scfm / (22.67 * sqrt(_dp * _p2 / 530));
 
-// Rotameters cannot be read below 10 % of full scale, so a range [lo, hi] needs a full scale of at
-// least hi whose tenth is at most lo.
-function gas_meter_readable_fraction() = 0.1;
-function gas_meter_scales() = [1, 2, 5, 10, 15, 25, 50]; // common commercial sizes
-function gas_meter_full_scale(flow_low, flow_high) =
-  let (_fits = [
-      for (s = gas_meter_scales())
-        if (s >= flow_high && gas_meter_readable_fraction() * s <= flow_low) s
-    ])
-    len(_fits) > 0 ? _fits[0] : undef;
+// Standard flow: 1 SCFH is one standard cubic foot, 28.3168 L, per hour.
+function gas_lpm_per_scfh() = 28.3168 / 60;

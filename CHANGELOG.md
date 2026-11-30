@@ -45,6 +45,20 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   cost at most 0.399 kPa per L/min, 0.266 of the inlet filter. `gas line losses:` gives the slope
   where it said "(extrapolated)". `jar_6p5gal_305x470` needs 20.4 L/min at 1 vvm, which the pump
   cannot deliver against its line, and `head()` warns.
+- The flow meter is the Dwyer RMB-51-SSV, 2-20 SCFH (0.944-9.44 L/min) with a stainless steel
+  metering valve at its inlet, in place of the 0-5 L/min Dwyer VFA-23. It is registered in
+  `scad/purchased/gas_meters.scad`, and `gas metering:` gives the band in L/min and SCFH, the
+  meter's scale and its +/-3 % of full scale at both ends of the band. On `jar_10L` the 0.125-1 vvm
+  band is 2.16-17.3 SCFH, on the scale; on the other jars `head()` warns that the band runs off it.
+  `gas_meter_full_scale()`, which picked a scale from a list of common sizes, is removed.
+- The meter's valve is the throttle, so the Clippard MNV-3KP needle valve and its two 11792-4-BLK
+  fittings are off the purchase list. `gas throttle:` still gives the Cv the drop needs, 0.101 on
+  `jar_10L`, and says the meter's valve drops it. The meter's adapters are two McMaster 5855N21,
+  1/4 NPT x 3/8 in barb, in place of the 1/8 NPT 5121K371 and 5121K381; their page was not read and
+  they carry no price. The 3/8 in line runs from the pump to the meter and on to the 5047K26
+  reducer, whose 1/4 in end takes the 3/16 in silicone stretched 33 %. The 5047K25 reducer and the
+  1/4 and 1/8 in runs are off the list, and the gas line takes 12 hose clamps, 15 with the dosing
+  stubs.
 - turbidity-sensor is pinned to `v0.6.0`, which pins syringe-actuator `v0.1.2`. The sampler case holds
   the actuator to its face with M3 square nuts (DIN 562), which cannot turn as the screws are driven from
   below, and can draw the foot's two o-rings. The purchase list's sampler nut is now the DIN 562 square
