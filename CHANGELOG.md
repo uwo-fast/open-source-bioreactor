@@ -36,6 +36,15 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   pair on `jar_10L` holds 1 vvm down to 304.9 rpm, so the 344 rpm the run uses keeps its flow
   pattern. On `jar_1gal_155x251` and `jar_1p5L_112x215` with a shaft drive, the pair needs 374.5 and
   502.7 rpm, above the drive's rated 320, and `head()` warns.
+- The sterile filter's slope (`gas_filter_cp_1594522`) is 1.50 kPa per L/min, an upper bound
+  measured on the bench, where it was 3.45 extrapolated from a comparable disc. One ReSun 35W on the
+  full line, with the humidifier in it and `jar_10L` sealed and full, held the meter at the top of
+  its 20 SCFH scale, so it delivered at least 9.44 L/min. `head()` settles the pump there at 1.509;
+  1.50 rounds that down, and the pump settles at 9.47 L/min. On `jar_10L` at 1 vvm the filter
+  costs 12.3 kPa of the 20.3 kPa line, the throttle has 3.26 kPa to drop, and an outlet filter may
+  cost at most 0.399 kPa per L/min, 0.266 of the inlet filter. `gas line losses:` gives the slope
+  where it said "(extrapolated)". `jar_6p5gal_305x470` needs 20.4 L/min at 1 vvm, which the pump
+  cannot deliver against its line, and `head()` warns.
 - turbidity-sensor is pinned to `v0.6.0`, which pins syringe-actuator `v0.1.2`. The sampler case holds
   the actuator to its face with M3 square nuts (DIN 562), which cannot turn as the screws are driven from
   below, and can draw the foot's two o-rings. The purchase list's sampler nut is now the DIN 562 square

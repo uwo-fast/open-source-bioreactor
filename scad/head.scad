@@ -1023,7 +1023,7 @@ sparge_riser_clamp_lead_in = 3.5;
 // How far a tube protrudes above the top of its port, from the registered clamp. Flexible tubing
 // needs a few diameters of engagement, and this is 3.7.
 sparge_riser_proud = hose_clamp_band_width(sparge_riser_clamp) + 2 * sparge_riser_clamp_lead_in;
-// The sterile inlet filter; its pressure drop slope is extrapolated, see the registry
+// The sterile inlet filter; its pressure drop slope is an upper bound from the bench, see the registry
 sparge_inlet_filter = gas_filter_cp_1594522;
 // Exhaust filter. undef matches this build: the headspace vents into the room through a support
 // tube. If set, head() calculates the exhaust drop; if not, head() reports the pressure budget.
@@ -4105,7 +4105,8 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
   }
 
   echo(str(
-    "gas line losses: filter ", _gas_filter_drop, " Pa (extrapolated), check valve ", _gas_check_valve_drop,
+    "gas line losses: filter ", _gas_filter_drop, " Pa (", gas_filter_drop_slope(sparge_inlet_filter),
+    " kPa per L/min, an upper bound from the bench), check valve ", _gas_check_valve_drop,
     " Pa (", check_valve_cracking(sparge_check_valve), " to crack), ",
     sparge_humidifier ? str("humidifier ", _gas_humidifier_drop, " Pa ") : "", "and riser ", _gas_riser_drop,
     " Pa at ", _gas_band[1], " L/min, on top of the vessel's ", _gas_vessel_pressure,
