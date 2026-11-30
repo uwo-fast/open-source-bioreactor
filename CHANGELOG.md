@@ -14,6 +14,17 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `iso4796-bottle-scad` is pinned at `v0.1.0`, for the inlet humidifier's bottle. It needs
   `din168-thread-scad` only to draw a bottle's thread, and pins the same `v0.1.0` this repository
   does, so `scadman.lock` holds one revision of it. Run `just setup` to install it.
+- The gas line has an inlet humidifier between the sterile filter and the riser: a 500 mL ISO
+  4796-1 bottle under the GL45 port cap (`custom/gl_port_cap.scad`), with a dip tube and an outlet
+  stub cut from the riser stock. `head()` sizes it and echoes `gas humidifier:`. The dip tube runs
+  from its clamp height over the cap's port to `sparge_humidifier_tube_clearance` (10 mm) off the
+  floor, and is cut 194.525 mm; the stub is cut 29.9375 mm. `sparge_humidifier_fill` (250 mL)
+  stands 36.7 mm over the tube's end, which the gas pays as 359 Pa of water, plus 96 Pa to form a
+  bubble on the bore and the flow along both tubes. That cost is in `gas line losses:` and in the
+  line the pump settles against. Both cuts are in `sparge tube stock:`, which leaves 745.6 mm of
+  the 2000 mm stock spare on `jar_10L`. `sparge_humidifier = false` takes the humidifier out of
+  the line. `gl_port_cap()` reads its panel thickness and port offset from two functions, so
+  `head()` reads back the same values; the cap's CSG is unchanged.
 
 ### Changed
 

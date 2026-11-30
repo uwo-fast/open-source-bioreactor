@@ -38,6 +38,14 @@ for (i = [0:1])
     );
 translate([0, 60, 0]) sheet_gasket(inner_diameter=34, outer_diameter=45, thickness=1.6);
 
+// The top's thickness and the ports' distance from the axis, as gl_port_cap() draws them by
+// default. head() reads them back to place the humidifier's tubes.
+function gl_port_cap_panel_thickness() = 10;
+function gl_port_cap_port_offset() = 10.5;
+// Height of the top of a port above the seal plane, where a tube through it is measured from.
+function gl_port_cap_port_top(type = bayonet_mini, panel_thickness = gl_port_cap_panel_thickness()) =
+  panel_thickness + bayonet_flange_height(type);
+
 /**
  * @param size             Registered DIN 168 size, e.g. din168_by_name("GL45")
  * @param type             Registered bayonet interface for every port
@@ -54,9 +62,9 @@ translate([0, 60, 0]) sheet_gasket(inner_diameter=34, outer_diameter=45, thickne
 module gl_port_cap(
   size,
   type = bayonet_mini,
-  panel_thickness = 10,
+  panel_thickness = gl_port_cap_panel_thickness(),
   port_count = 2,
-  port_offset = 10.5,
+  port_offset = gl_port_cap_port_offset(),
   thread_length = undef,
   liner_space = 2,
   wall = 2,
