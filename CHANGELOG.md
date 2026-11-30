@@ -25,6 +25,12 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   the 2000 mm stock spare on `jar_10L`. `sparge_humidifier = false` takes the humidifier out of
   the line. `gl_port_cap()` reads its panel thickness and port offset from two functions, so
   `head()` reads back the same values; the cap's CSG is unchanged.
+- The purchase list carries the humidifier: a 500 mL ISO 4796-1 GL45 bottle, specified by standard
+  with DURAN and KIMAX as candidates and no price; two 13x1.5 EPDM face seals for the cap's mini
+  ports, which the reference build did not need before; and two more 4x1.5 rod seals, seven in
+  all. The riser stock row cuts seven tubes, 1254.36 mm. The pump, filter, check valve and stock
+  rows give their figures at 1 vvm on the fitted line, and the stock row's sampler cut is the
+  200.748 mm `head()` echoes, where it said 217.036.
 
 ### Changed
 
