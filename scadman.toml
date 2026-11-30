@@ -43,6 +43,13 @@ rev = "4ae9aeb3b136f9858200f77a304b909a000ce3b4"
 git = "https://github.com/CameronBrooks11/din168-thread-scad"
 tag = "v0.1.0"
 
+# The inlet humidifier's bottle: head() sizes the dip tube and the fill from the 500 mL GL45 row
+# of the ISO 4796 registry. The library needs din168-thread-scad only to draw the bottle's
+# thread, and pins it at v0.1.0 in its own scadman.toml, the tag pinned above.
+[dependencies.iso4796-bottle-scad]
+git = "https://github.com/CameronBrooks11/iso4796-bottle-scad"
+tag = "v0.1.0"
+
 # scad/custom/sampler.scad stands turbidity-sensor's sampler case (hardware/sampler-case/) on
 # this lid's bayonet pin. turbidity-sensor pins the syringe-actuator layout the case reads
 # (v0.1.2, 5ml-gnr2), NopSCADlib and bayonet-port-scad in its own scadman.toml, at the same
