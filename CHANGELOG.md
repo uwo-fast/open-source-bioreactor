@@ -82,6 +82,8 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   nut, with no supplier or price yet. The sampler's printed base and top export the same CSG as on
   `v0.3.0`, and its riser cut (200.748 mm on `jar_10L`), clear tube cut and every echo transcript are
   unchanged.
+- `just setup` installs scadman v0.1.0-alpha.11 instead of alpha.9, the version CI's setup action
+  now installs.
 
 ### Fixed
 
