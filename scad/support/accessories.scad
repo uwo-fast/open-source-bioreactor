@@ -17,4 +17,6 @@ function accessory_print_parts() = [
   ["scad/support/estop_box.scad", "estop_box_lid", 1, "-D part=\"lid\""],
   // the stand's 3D corner, printed in place of NopSCADlib's bought bracket
   ["scad/support/electronics_stand.scad", "stand_corner", 1, "-D print_corner=true"],
+  // holds the gas line's meter upright on the bench
+  ["scad/support/rotameter_stand.scad", "rotameter_stand", 1, ""],
 ];

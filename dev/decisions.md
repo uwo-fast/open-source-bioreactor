@@ -179,7 +179,8 @@ A corrected figure is replaced where it appears and recorded here
     the check valve, the humidifier and the riser against the vessel back-pressure, cuts the
     humidifier's tubes and sets its fill, and `purchased-parts.csv` lists the parts. The
     humidifier's cap is printed from its own file, `custom/gl_port_cap.scad`, and is not drawn in
-    the assembly.
+    the assembly. The rotameter's lower end is drawn (`purchased/gas_meter.scad`) only to cut its
+    bench stand, `support/rotameter_stand.scad`, and the assembly does not draw it either.
   - **The electronics:** the power supply, the Raspberry Pi 4B, the Slice_DCMT, Slice_RLHT and
     Slice_PHDO boards, the EZO pH and DO circuits, and the e-stop. They connect to the reactor by
     cable, no drawn part mounts them, and their position is decided at the bench.

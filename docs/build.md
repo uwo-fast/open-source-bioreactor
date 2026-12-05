@@ -211,8 +211,8 @@ one job per build, and attaches the STLs and the print list to the run as a down
 
 Not everything printed for this repository is listed above. The bench around the reactor has its own
 list: `just export-accessories` writes three **bottle holders** (one per dosing bottle, sized for the
-86.1 mm round bottle), the base and lid of the **e-stop box**, and the printed corner of the
-**electronics stand** to `output/accessories/`, from `accessory_print_parts()` in
+86.1 mm round bottle), the base and lid of the **e-stop box**, the printed corner of the
+**electronics stand** and the **rotameter stand** to `output/accessories/`, from `accessory_print_parts()` in
 `scad/support/accessories.scad`. The cart has no printed parts and was never built
 ([future work](../dev/future-work.md#bench)).
 
@@ -825,6 +825,12 @@ at line pressure reads under the standard flow.
 The pump's 3/8 in line goes straight onto the inlet. From the outlet, a short 3/8 in run goes to the
 `5047K26` reducer, and the 3/16 in silicone goes onto its 1/4 in end, stretched 33 %, as it goes
 onto the filter. That takes one reducer, where the old line took two.
+
+**The meter stands in a printed stand**, `support/rotameter_stand.scad`, on the accessories list.
+Fit the inlet adapter and its clamp first, then lower the meter in from above. The valve knob and
+the inlet hose leave through the sides of the stand, and the knob stays free to turn. The stand
+reads the meter's measured dimensions from its registry row, and supplies the face depth, the knob,
+the inlet hex length and the inlet's height itself; rendering names those.
 
 **The sterile filter is the boundary.** Everything downstream of it is inside the sterile envelope
 and is platinum-cure silicone. Everything upstream can be PVC or polyurethane, and the barbed
