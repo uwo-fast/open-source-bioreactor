@@ -212,7 +212,8 @@ one job per build, and attaches the STLs and the print list to the run as a down
 Not everything printed for this repository is listed above. The bench around the reactor has its own
 list: `just export-accessories` writes three **bottle holders** (one per dosing bottle, sized for the
 86.1 mm round bottle), the base and lid of the **e-stop box**, the printed corner of the
-**electronics stand** and the **rotameter stand** to `output/accessories/`, from `accessory_print_parts()` in
+**electronics stand**, the **rotameter stand** and two **tube racks** with their keys to
+`output/accessories/`, from `accessory_print_parts()` in
 `scad/support/accessories.scad`. The cart has no printed parts and was never built
 ([future work](../dev/future-work.md#bench)).
 
@@ -988,6 +989,31 @@ e-stop nut clamps.
 **Fit the e-stop to the lid, then close the box.** The four lid screws are M3 self-tapping screws,
 into pilot holes in the corner posts of the base. For heat-set inserts, set `screw_pilot_diameter` to
 the insert hole size. Fit a grommet or gland in the wire hole before the wires go through it.
+
+## The tube racks
+
+Racks for 15 and 50 mL conical tubes, from `support/tube_rack.scad`. A rack is a block of cells on
+one plate, and blocks key together edge to edge, so a bench rack can grow and change. The plate is
+on a 24 mm grid: a 15 mL cell takes one unit and a 50 mL cell two by two.
+
+**Name the tube you have.** Brands differ by a millimetre or two in diameter and by several in
+the cone, so each is a row in `purchased/conical_tubes.scad`, and the rack is cut from the row:
+the tube rests on its own cone, its tip clear of the floor over a drain, and the bore follows the
+taper of the wall. A row missing a dimension fails the render, naming it. Rendering reports how far
+the tube settles onto its cone and how tall the holder is.
+
+**Print the fit gauge first** (`part = "fit_gauge"`): three short bores 0.2 mm under, at and over
+the cell's bore. If the tube is loose in the middle one or will not enter it, change `clearance`
+before printing a rack.
+
+**Join blocks from underneath.** The key slots are in the underside of the plate. Set a key
+(`part = "key"`) on the bench, and lower the two blocks onto it side by side.
+
+**Keeping contents dark.** Print the sock (`part = "sock"`) in an opaque filament, at least two
+perimeters thick, and slide the tube into it. It covers the tube to just under the cap, and stays
+on the tube on the bench. A rack printed with `sleeved = true` takes tubes in their socks, on a flat
+floor, with no window. The sock stops `sock_below_rim` (12 mm) under the rim until the cap's skirt
+is measured and registered.
 
 ## The sparge test pucks
 

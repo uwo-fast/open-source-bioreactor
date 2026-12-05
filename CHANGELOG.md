@@ -37,6 +37,13 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   the face depth, the knob, the inlet hex length and the inlet's height, which the stand supplies
   and names when it renders. `purchased/gas_meter.scad` draws the lower end from the row and cuts
   the stand. The stand's CSG matches the printed stand's primitive for primitive.
+- Tube racks for 15 and 50 mL conical tubes, `support/tube_rack.scad`, on the accessories list
+  (#177). Blocks of cells stand on plates on a 24 mm grid (`custom/bench_tile.scad`) and key
+  together from underneath. Each cell holds the tube on its own cone over a drain, follows the
+  wall's taper, and has a window open at the top for the label and graduations. A fit gauge and a
+  light sock print from the same file. `purchased/conical_tubes.scad` registers the VWR 15 and 50
+  mL tubes as measured, and Corning's 352096 and 352070 with only what Corning publishes, so a rack
+  for those fails naming what to measure.
 
 ### Changed
 
