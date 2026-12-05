@@ -31,6 +31,12 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   all. The riser stock row cuts seven tubes, 1254.36 mm. The pump, filter, check valve and stock
   rows give their figures at 1 vvm on the fitted line, and the stock row's sampler cut is the
   200.748 mm `head()` echoes, where it said 217.036.
+- A bench stand for the rotameter, `support/rotameter_stand.scad`, on the accessories list (#176).
+  The meter drops in from above, and its valve knob and inlet hose leave through the sides. The
+  `gas_meters` row carries the RMB-51-SSV's lower end as measured with calipers, with undef for
+  the face depth, the knob, the inlet hex length and the inlet's height, which the stand supplies
+  and names when it renders. `purchased/gas_meter.scad` draws the lower end from the row and cuts
+  the stand. The stand's CSG matches the printed stand's primitive for primitive.
 
 ### Changed
 
