@@ -19,15 +19,14 @@ function accessory_print_parts() = [
   ["scad/support/electronics_stand.scad", "stand_corner", 1, "-D print_corner=true"],
   // holds the gas line's meter upright on the bench
   ["scad/support/rotameter_stand.scad", "rotameter_stand", 1, ""],
-  // tube racks for sampling: a block of two 50 mL cells and one of six 15 mL, keyed together. The
-  // exporter splits flags on spaces, so the tube is named through its row rather than as a string.
-  ["scad/support/tube_rack.scad", "tube_rack_50ml_2x1", 1, "-D tube_name=conical_tube_name(conical_tube_vwr_50) -D columns=2 -D rows=1"],
-  ["scad/support/tube_rack.scad", "tube_rack_15ml_3x2", 1, "-D tube_name=conical_tube_name(conical_tube_vwr_15) -D columns=3 -D rows=2"],
+  // tube racks for sampling: a block of two 50 mL cells and one of six 15 mL, keyed together
+  ["scad/support/tube_rack.scad", "tube_rack_50ml_2x1", 1, "-D tube_name=\"VWR 50 mL\" -D columns=2 -D rows=1"],
+  ["scad/support/tube_rack.scad", "tube_rack_15ml_3x2", 1, "-D tube_name=\"VWR 15 mL\" -D columns=3 -D rows=2"],
   ["scad/support/tube_rack.scad", "tube_rack_key", 2, "-D part=\"key\""],
   // leans a cuvette beside the tube rack, to pipette into it
   ["scad/support/cuvette_holder.scad", "cuvette_holder", 1, ""],
   // tube clamps: a slide clamp for the sampler's and the sterile side's 1/16 in wall silicone,
   // and the ratchet clamp at its drawn size
-  ["scad/support/slide_clamp.scad", "slide_clamp_5-8.5mm", 1, "-D class_name=pinch_class_name(pinch_class_small)"],
+  ["scad/support/slide_clamp.scad", "slide_clamp_5-8.5mm", 1, "-D class_name=\"5-8.5 mm 1/16 wall\""],
   ["scad/support/ratchet_clamp.scad", "ratchet_clamp", 1, ""],
 ];

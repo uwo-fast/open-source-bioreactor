@@ -43,6 +43,11 @@ while IFS='|' read -r _ name qty _; do
     parts=$((parts + 1))
     pieces=$((pieces + qty))
     export_judge "$name" "$qty" "$dir/$name.stl" "$tmp/rows.md" "$tmp/sizes" "$tmp/$name.err"
+    # undef reaching arithmetic, or a -D naming what a file does not have, is reported only as a
+    # warning, so fail on one as check-scad does
+    if grep -q '^WARNING' "$tmp/$name.err"; then
+        echo "FAIL  $name  warns"; grep -m1 '^WARNING' "$tmp/$name.err" | sed 's/^/        /'; failed=1
+    fi
 done <<< "$rows"
 
 allfit=$(export_fits "$tmp/sizes" "" "$tmp/nofit")
