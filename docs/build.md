@@ -212,7 +212,7 @@ one job per build, and attaches the STLs and the print list to the run as a down
 Not everything printed for this repository is listed above. The bench around the reactor has its own
 list: `just export-accessories` writes three **bottle holders** (one per dosing bottle, sized for the
 86.1 mm round bottle), the base and lid of the **e-stop box**, the printed corner of the
-**electronics stand**, the **rotameter stand**, two **tube racks** with their keys and the **cuvette holder** to
+**electronics stand**, the **rotameter stand**, two **tube racks** with their keys, the **cuvette holder** and a **slide** and a **ratchet tube clamp** to
 `output/accessories/`, from `accessory_print_parts()` in
 `scad/support/accessories.scad`. The cart has no printed parts and was never built
 ([future work](../dev/future-work.md#bench)).
@@ -1019,6 +1019,25 @@ is measured and registered.
 beside a tube block. It leans a 12.5 mm cuvette at 45 deg, mouth toward the front, so a sample
 pipetted from a tube runs down the cuvette's wall. The window in the front wall shows the bottom of
 the cuvette as it fills.
+
+## Tube clamps
+
+Two printed clamps close flexible tubing, as an alternative to bought ones. Each is sized by a
+class in `custom/tube_pinch.scad`: a range of outside diameters and a range of walls, 1/16 or
+3/32 in. A tube is taken as closed when its two walls are squeezed to 0.8 of their thickness, a
+figure reasoned rather than cited. Rendering names the line's tubes a class takes; between them the
+four classes take the sampler's silicone, the sterile side's silicone at either wall and the air
+line at either wall.
+
+**The slide clamp** (`support/slide_clamp.scad`) is a plate with a keyhole slot. Thread the tube
+through the round end, then slide the plate along so the tube runs into the narrow end, whose width
+closes the class's thinnest wall. Its closure is set by the print alone.
+
+**The ratchet clamp** (`support/ratchet_clamp.scad`) closes jaws on the tube with an arm that
+latches on a post's teeth: from the class's thickest walls just touching, through closing them, to
+1 mm past the thinnest wall's gap. Its geometry treats the spring loop as a pivot, so print one and
+find the tooth that seals before relying on it. Print it flat, in PETG; its loop is sized to bend at
+2.5 % strain, which a PLA loop does not survive for long.
 
 ## The sparge test pucks
 
