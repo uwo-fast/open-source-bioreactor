@@ -49,6 +49,13 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   beside a tube rack. It is drawn from named walls around a pocket sized from the cuvette's
   registry row (`purchased/cuvettes.scad`, the standard 12.5 mm macro cuvette), and keeps the
   pocket, angle and window of the holder printed for the bench cuvettes.
+- Printed tube clamps, on the accessories list (#179): a slide clamp, `support/slide_clamp.scad`,
+  whose narrow slot sets the closing gap, and a ratchet clamp, `support/ratchet_clamp.scad`, whose
+  arm latches on teeth from just touching to 1 mm past closing. Both are sized by tube classes in
+  `custom/tube_pinch.scad`, a range of outside diameters and of walls, and report which of the
+  line's tubes a class takes; the four classes take all five on the purchase list. The ratchet
+  clamp's loop is sized to bend at 2.5 % strain, and its geometry treats the loop as a pivot, so a
+  test print sets which tooth seals.
 
 ### Changed
 
