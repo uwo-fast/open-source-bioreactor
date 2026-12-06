@@ -103,6 +103,8 @@ not_exported=(
     scad/support/estop_box.scad                 # "estop_box_base" and "estop_box_lid" on the
                                                 # accessories list
     scad/support/rotameter_stand.scad           # "rotameter_stand" on the accessories list
+    scad/support/tube_rack.scad                 # "tube_rack_*" on the accessories list; its
+                                                # fit gauge and light sock print on demand
     scad/custom/peri_pump_head.scad             # a stretch goal rather than part of this build
     scad/custom/gl_port_cap.scad                # the inlet humidifier cap: for a bottle, not the
                                                 # reactor, so no reactor manifest includes it
