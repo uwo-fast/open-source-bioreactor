@@ -107,7 +107,7 @@ not_exported=(
                                                 # fit gauge and light sock print on demand
     scad/support/cuvette_holder.scad            # "cuvette_holder" on the accessories list
     scad/support/slide_clamp.scad               # "slide_clamp_*" on the accessories list
-    scad/support/ratchet_clamp.scad             # "ratchet_clamp_*" on the accessories list
+    scad/support/ratchet_clamp.scad             # "ratchet_clamp" on the accessories list
     scad/custom/peri_pump_head.scad             # a stretch goal rather than part of this build
     scad/custom/gl_port_cap.scad                # the inlet humidifier cap: for a bottle, not the
                                                 # reactor, so no reactor manifest includes it

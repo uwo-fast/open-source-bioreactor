@@ -1022,22 +1022,21 @@ the cuvette as it fills.
 
 ## Tube clamps
 
-Two printed clamps close flexible tubing, as an alternative to bought ones. Each is sized by a
-class in `custom/tube_pinch.scad`: a range of outside diameters and a range of walls, 1/16 or
-3/32 in. A tube is taken as closed when its two walls are squeezed to 0.8 of their thickness, a
-figure reasoned rather than cited. Rendering names the line's tubes a class takes; between them the
-four classes take the sampler's silicone, the sterile side's silicone at either wall and the air
-line at either wall.
+Two printed clamps close flexible tubing, as an alternative to bought ones.
 
 **The slide clamp** (`support/slide_clamp.scad`) is a plate with a keyhole slot. Thread the tube
 through the round end, then slide the plate along so the tube runs into the narrow end, whose width
-closes the class's thinnest wall. Its closure is set by the print alone.
+closes the tube. It is sized by a class in `custom/tube_pinch.scad`: a range of outside diameters
+and a range of walls, 1/16 or 3/32 in. A tube is taken as closed when its two walls are squeezed to
+0.8 of their thickness, a figure reasoned rather than cited. Rendering names the line's tubes a
+class takes; between them the four classes take the sampler's silicone, the sterile side's silicone
+at either wall and the air line at either wall.
 
-**The ratchet clamp** (`support/ratchet_clamp.scad`) closes jaws on the tube with an arm that
-latches on a post's teeth: from the class's thickest walls just touching, through closing them, to
-1 mm past the thinnest wall's gap. Its geometry treats the spring loop as a pivot, so print one and
-find the tooth that seals before relying on it. Print it flat, in PETG; its loop is sized to bend at
-2.5 % strain, which a PLA loop does not survive for long.
+**The ratchet clamp** (`support/ratchet_clamp.scad`) is a spring loop, a finger under the arm's
+root that presses the tube into a groove in the base, and a hook whose teeth catch the arm's tip.
+The tube runs along it, in through the loop's wall and out through the hook. Every dimension of the
+profile is a parameter, and `size` scales the whole clamp evenly for a larger or smaller tube.
+Print it on its side, in PETG or another tough filament.
 
 ## The sparge test pucks
 

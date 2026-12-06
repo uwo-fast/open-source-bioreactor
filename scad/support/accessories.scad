@@ -26,7 +26,8 @@ function accessory_print_parts() = [
   ["scad/support/tube_rack.scad", "tube_rack_key", 2, "-D part=\"key\""],
   // leans a cuvette beside the tube rack, to pipette into it
   ["scad/support/cuvette_holder.scad", "cuvette_holder", 1, ""],
-  // tube clamps for the sampler's and the sterile side's 1/16 in wall silicone, one of each kind
+  // tube clamps: a slide clamp for the sampler's and the sterile side's 1/16 in wall silicone,
+  // and the ratchet clamp at its drawn size
   ["scad/support/slide_clamp.scad", "slide_clamp_5-8.5mm", 1, "-D class_name=pinch_class_name(pinch_class_small)"],
-  ["scad/support/ratchet_clamp.scad", "ratchet_clamp_5-8.5mm", 1, "-D class_name=pinch_class_name(pinch_class_small)"],
+  ["scad/support/ratchet_clamp.scad", "ratchet_clamp", 1, ""],
 ];
