@@ -212,7 +212,7 @@ one job per build, and attaches the STLs and the print list to the run as a down
 Not everything printed for this repository is listed above. The bench around the reactor has its own
 list: `just export-accessories` writes three **bottle holders** (one per dosing bottle, sized for the
 86.1 mm round bottle), the base and lid of the **e-stop box**, the printed corner of the
-**electronics stand**, the **rotameter stand** and two **tube racks** with their keys to
+**electronics stand**, the **rotameter stand**, two **tube racks** with their keys and the **cuvette holder** to
 `output/accessories/`, from `accessory_print_parts()` in
 `scad/support/accessories.scad`. The cart has no printed parts and was never built
 ([future work](../dev/future-work.md#bench)).
@@ -1014,6 +1014,11 @@ perimeters thick, and slide the tube into it. It covers the tube to just under t
 on the tube on the bench. A rack printed with `sleeved = true` takes tubes in their socks, on a flat
 floor, with no window. The sock stops `sock_below_rim` (12 mm) under the rim until the cap's skirt
 is measured and registered.
+
+**The cuvette holder**, `support/cuvette_holder.scad`, stands on a 1 x 2 unit plate and keys
+beside a tube block. It leans a 12.5 mm cuvette at 45 deg, mouth toward the front, so a sample
+pipetted from a tube runs down the cuvette's wall. The window in the front wall shows the bottom of
+the cuvette as it fills.
 
 ## The sparge test pucks
 

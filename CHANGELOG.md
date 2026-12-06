@@ -44,6 +44,11 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   light sock print from the same file. `purchased/conical_tubes.scad` registers the VWR 15 and 50
   mL tubes as measured, and Corning's 352096 and 352070 with only what Corning publishes, so a rack
   for those fails naming what to measure.
+- A cuvette holder, `support/cuvette_holder.scad`, on the accessories list (#178). It leans a
+  cuvette at 45 deg so a sample runs down its wall, and stands on a 1 x 2 unit plate that keys
+  beside a tube rack. It is drawn from named walls around a pocket sized from the cuvette's
+  registry row (`purchased/cuvettes.scad`, the standard 12.5 mm macro cuvette), and keeps the
+  pocket, angle and window of the holder printed for the bench cuvettes.
 
 ### Changed
 
