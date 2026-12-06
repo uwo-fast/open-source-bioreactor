@@ -24,4 +24,6 @@ function accessory_print_parts() = [
   ["scad/support/tube_rack.scad", "tube_rack_50ml_2x1", 1, "-D tube_name=conical_tube_name(conical_tube_vwr_50) -D columns=2 -D rows=1"],
   ["scad/support/tube_rack.scad", "tube_rack_15ml_3x2", 1, "-D tube_name=conical_tube_name(conical_tube_vwr_15) -D columns=3 -D rows=2"],
   ["scad/support/tube_rack.scad", "tube_rack_key", 2, "-D part=\"key\""],
+  // leans a cuvette beside the tube rack, to pipette into it
+  ["scad/support/cuvette_holder.scad", "cuvette_holder", 1, ""],
 ];
