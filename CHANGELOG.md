@@ -112,6 +112,10 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- `just export-accessories` keeps a quoted flag value with spaces as one argument, and fails on a
+  `WARNING` as `check-scad` does (#185). The accessories list had named its tubes and the slide
+  clamp's class through their rows to avoid the split, and each of those exports warned that the
+  files they use have no such function. They are named as strings again, and export clean.
 - Two assert messages in `head()` named only the `bioreactor.scad` parameters, `lid_center_name`
   and `plug_oring_name`. They now also name `head_lid_center` and `lid_plug_oring`, which set the
   same choices when `head.scad` is rendered on its own. The geometry and every echo transcript are

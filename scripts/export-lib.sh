@@ -70,10 +70,15 @@ export_half_flags() {
 export_render_one() {
     local sel file flags out err half
     IFS='|' read -r sel file flags out err <<< "$1"
-    # an accessory is a part in its own file, with no build parameters, so it renders from that file
+    # an accessory is a part in its own file, with no build parameters, so it renders from that file.
+    # Its flags split on spaces outside double quotes, and keep the quotes, so -D name="two words"
+    # stays one argument and still reaches OpenSCAD as a string.
     if [[ "$file" == scad/support/* ]]; then
+        local args=()
+        [ -n "$flags" ] && mapfile -t args < <(/usr/bin/python3 -c 'import re, sys
+print("\n".join(re.findall(r"(?:[^\s\"]+|\"[^\"]*\")+", sys.argv[1])))' "$flags")
         # shellcheck disable=SC2086
-        "$OPENSCAD" $EXPORT_BACKEND $flags -o "$out" "$file" 2>"$err" >/dev/null
+        "$OPENSCAD" $EXPORT_BACKEND "${args[@]}" -o "$out" "$file" 2>"$err" >/dev/null
         return
     fi
     if ! half=$(export_half_flags "$file"); then
