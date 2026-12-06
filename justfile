@@ -31,7 +31,7 @@ ENTRY_CUSTOMIZED := "scad/bioreactor.scad scad/head.scad scad/frame.scad"
 # Files that render on their own. check-scad asserts that every other file emits no geometry, so
 # a new entry file fails until it is added here.
 export ENTRY := "scad/bioreactor.scad scad/support/bottle_holder.scad scad/support/equipment_cart.scad scad/support/electronics_stand.scad \
-scad/support/estop_box.scad scad/support/rotameter_stand.scad scad/support/tube_rack.scad \
+scad/support/estop_box.scad scad/support/rotameter_stand.scad scad/support/tube_rack.scad scad/support/cuvette_holder.scad \
 scad/frame.scad scad/head.scad \
 scad/custom/gasket_cutter.scad scad/custom/gl_port_cap.scad \
 scad/custom/condenser_cold_finger.scad scad/custom/condenser_coil.scad \
