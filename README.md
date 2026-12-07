@@ -1,7 +1,7 @@
 # open-source-bioreactor
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24642395.svg)](https://doi.org/10.5281/zenodo.24642395)
-[![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](LICENSE)
+[![Licensing](https://img.shields.io/badge/Licensing-by_component-lightgrey.svg)](LICENSING.md)
 
 A parametric OpenSCAD bioreactor built on glass jars from 1.5 L to 6.5 gal. It is agitated by a
 shaft drive or a magnetic drive, or runs as an airlift. A 3D-printed lid holds the drive, sparger,
@@ -66,11 +66,11 @@ Copyright (c) 2024-2026 Cameron Brooks.
 This project is free software: you may redistribute it and/or modify it under the
 terms of the GNU General Public License as published by the Free Software
 Foundation, either version 3 of the License, or (at your option) any later version.
-This includes the hardware design. Its source includes GPL-licensed libraries, so it cannot also be
-licensed under CERN-OHL-S. The measurement data under `analysis/` and its plots are licensed under
-[CC-BY-4.0](LICENSES/CC-BY-4.0.txt) instead. See [`LICENSING.md`](LICENSING.md) for which licence
-applies where, and the organization
-[licensing policy](https://github.com/uwo-fast/.github/blob/main/LICENSING.md) for the reasons.
+The parametric CAD source (`.scad`) is also licensed under
+[CERN-OHL-S-2.0](LICENSES/CERN-OHL-S-2.0.txt), and the geometry, drawings and bills of materials
+generated from it under CERN-OHL-S-2.0 alone. The measurement data under `analysis/` and its plots
+are licensed under [CC-BY-4.0](LICENSES/CC-BY-4.0.txt). See [`LICENSING.md`](LICENSING.md) for which
+licence applies where.
 
 ## OpenSCAD Libraries
 
