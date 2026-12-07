@@ -41,9 +41,10 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   (#177). Blocks of cells stand on plates on a 24 mm grid (`custom/bench_tile.scad`) and key
   together from underneath. Each cell holds the tube on its own cone over a drain, follows the
   wall's taper, and has a window open at the top for the label and graduations. A fit gauge and a
-  light sock print from the same file. `purchased/conical_tubes.scad` registers the VWR 15 and 50
-  mL tubes as measured, and Corning's 352096 and 352070 with only what Corning publishes, so a rack
-  for those fails naming what to measure.
+  light sock print from the same file. The sock stops 1 mm under the cap's skirt, which is the
+  cap's own height less the height it stands above the rim. `purchased/conical_tubes.scad`
+  registers the VWR 15 and 50 mL tubes as measured, caps included, and Corning's 352096 and 352070
+  with only what Corning publishes, so a rack for those fails naming what to measure.
 - A cuvette holder, `support/cuvette_holder.scad`, on the accessories list (#178). It leans a
   cuvette at 45 deg so a sample runs down its wall, and stands on a 1 x 2 unit plate that keys
   beside a tube rack. It is drawn from named walls around a pocket sized from the cuvette's
