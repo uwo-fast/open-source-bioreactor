@@ -27,15 +27,16 @@ picture.
 | `analysis/runs/*/figures/`, `analysis/methods/*/figures/` — plots of that data                        | `CC-BY-4.0`        |
 | `scripts/`, `tests/`, `justfile`, `scadman.toml`, `scadman.lock`, `.github/`, and other build tooling | `GPL-3.0-or-later` |
 | `docs/`, including the drawing `docs/ports_layout.drawio`                                             | `GPL-3.0-or-later` |
-| `README.md`                                                                                           | `GPL-3.0-or-later` |
+| `dev/` — design notes and decision records                                                            | `GPL-3.0-or-later` |
+| `README.md`, `CHANGELOG.md`, `CITATION.cff`, `AGENTS.md`, `LICENSING.md`                              | `GPL-3.0-or-later` |
 
 Add a row to the table above for each new top-level directory.
 
 **Why the hardware is GPL, not CERN-OHL-S.** The
 [organization policy](https://github.com/uwo-fast/.github/blob/main/LICENSING.md)
 licenses hardware design files under `CERN-OHL-S-2.0` where possible. That is not
-possible here. The parametric source includes GPL-licensed libraries: NopSCADlib and,
-through the sampler, the sampler case and probe library from turbidity-sensor. GPL-3.0
+possible here. The parametric source includes GPL-licensed libraries: NopSCADlib,
+bayonet-port-scad and, through the sampler, the sampler case from turbidity-sensor. GPL-3.0
 is not a Compatible Licence under CERN-OHL-S-2.0 §1.2, so the whole-work licensing
 required by its §3.3(d) cannot be granted for source combined with them. The whole
 design chain is therefore `GPL-3.0-or-later`, including the source, geometry, drawings
@@ -52,15 +53,18 @@ Each included component keeps its own licence, which this document does not chan
 None of them is vendored. `just setup` fetches each one at the revision pinned in
 `scadman.lock`.
 
-| Component                                                                                      | Licence                                                                     |
-| ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| [NopSCADlib](https://github.com/nophead/NopSCADlib)                                            | `GPL-3.0-or-later`                                                          |
-| [bayonet-lock-scad](https://github.com/CameronBrooks11/bayonet-lock-scad)                      | `MIT`                                                                       |
-| [FunctionalOpenSCAD](https://github.com/thehans/FunctionalOpenSCAD)                            | `MIT`                                                                       |
-| [threads-scad](https://github.com/rcolyer/threads-scad)                                        | `CC0-1.0`                                                                   |
-| [din168-thread-scad](https://github.com/CameronBrooks11/din168-thread-scad)                    | `MIT`                                                                       |
-| [turbidity-sensor](https://github.com/uwo-fast/turbidity-sensor) — `hardware/probe/probe.scad` | `GPL-3.0-or-later` and `CERN-OHL-S-2.0`, used here under `GPL-3.0-or-later` |
-| [syringe-actuator](https://github.com/uwo-fast/syringe-actuator) — `cad/main.scad`             | `GPL-3.0-or-later` and `CERN-OHL-S-2.0`, used here under `GPL-3.0-or-later` |
+| Component                                                                                      | Used through                          | Licence                                                                     |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------- | --------------------------------------------------------------------------- |
+| [NopSCADlib](https://github.com/nophead/NopSCADlib)                                            | this repository                       | `GPL-3.0-or-later`                                                          |
+| [bayonet-port-scad](https://github.com/CameronBrooks11/bayonet-port-scad)                      | this repository                       | `GPL-3.0-or-later`                                                          |
+| [bayonet-lock-scad](https://github.com/CameronBrooks11/bayonet-lock-scad)                      | bayonet-port-scad                     | `MIT`                                                                       |
+| [FunctionalOpenSCAD](https://github.com/thehans/FunctionalOpenSCAD)                            | this repository                       | `MIT`                                                                       |
+| [threads-scad](https://github.com/rcolyer/threads-scad)                                        | this repository and bayonet-port-scad | `CC0-1.0`                                                                   |
+| [din168-thread-scad](https://github.com/CameronBrooks11/din168-thread-scad)                    | this repository                       | `MIT`                                                                       |
+| [iso4796-bottle-scad](https://github.com/CameronBrooks11/iso4796-bottle-scad)                  | this repository                       | `MIT`                                                                       |
+| [turbidity-sensor](https://github.com/uwo-fast/turbidity-sensor) — `hardware/sampler-case/`    | this repository                       | `GPL-3.0-or-later`                                                          |
+| [turbidity-sensor](https://github.com/uwo-fast/turbidity-sensor) — `hardware/probe/probe.scad` | the sampler case                      | `GPL-3.0-or-later` and `CERN-OHL-S-2.0`, used here under `GPL-3.0-or-later` |
+| [syringe-actuator](https://github.com/uwo-fast/syringe-actuator) — `cad/main.scad`             | the sampler case                      | `GPL-3.0-or-later` and `CERN-OHL-S-2.0`, used here under `GPL-3.0-or-later` |
 
 ## Contributions
 
