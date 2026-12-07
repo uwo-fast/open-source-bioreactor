@@ -1012,8 +1012,8 @@ before printing a rack.
 **Keeping contents dark.** Print the sock (`part = "sock"`) in an opaque filament, at least two
 perimeters thick, and slide the tube into it. It covers the tube to just under the cap, and stays
 on the tube on the bench. A rack printed with `sleeved = true` takes tubes in their socks, on a flat
-floor, with no window. The sock stops `sock_below_rim` (12 mm) under the rim until the cap's skirt
-is measured and registered.
+floor, with no window. The sock stops 1 mm under the cap's skirt: the cap's own height less the
+height it stands above the rim, from the tube's row. Rendering reports where.
 
 **The cuvette holder**, `support/cuvette_holder.scad`, stands on a 1 x 2 unit plate and keys
 beside a tube block. It leans a 12.5 mm cuvette at 45 deg, mouth toward the front, so a sample
