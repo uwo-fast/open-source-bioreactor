@@ -113,6 +113,10 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- `LICENSING.md` lists every included library: bayonet-port-scad (`GPL-3.0-or-later`),
+  iso4796-bottle-scad (`MIT`) and turbidity-sensor's sampler case (`GPL-3.0-or-later`) were
+  missing, and the table now says which come in through another library. The scope table covers
+  `dev/` and the root documents.
 - `just export-accessories` keeps a quoted flag value with spaces as one argument, and fails on a
   `WARNING` as `check-scad` does (#185). The accessories list had named its tubes and the slide
   clamp's class through their rows to avoid the split, and each of those exports warned that the
