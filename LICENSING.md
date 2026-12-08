@@ -22,17 +22,18 @@ picture.
 
 ## What applies where
 
-| Path                                                                                        | Licence                                     |
-| ------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| `scad/` — parametric CAD source (`.scad`)                                                   | `GPL-3.0-or-later` **and** `CERN-OHL-S-2.0` |
-| `printing/` — geometry (3MF) generated from that source                                     | `CERN-OHL-S-2.0`                            |
-| `purchased-parts.csv`, `purchased-parts_1p5L_legacy.csv` — bills of materials               | `CERN-OHL-S-2.0`                            |
-| `docs/ports_layout.drawio` — drawing                                                        | `CERN-OHL-S-2.0`                            |
-| `analysis/` — the pipelines, `pyproject.toml` and the READMEs                               | `GPL-3.0-or-later`                          |
-| `analysis/runs/*/raw/`, `analysis/methods/*/raw/` — measurement data                        | `CC-BY-4.0`                                 |
-| `analysis/runs/*/figures/`, `analysis/methods/*/figures/` — plots of that data              | `CC-BY-4.0`                                 |
-| `scripts/`, `tests/`, `justfile`, `scadman.toml`, `scadman.lock`, `.github/`, other tooling | `GPL-3.0-or-later`                          |
-| `docs/`, `dev/`, `README.md` and the other root documents                                   | see [Documentation](#documentation)         |
+| Path                                                                                        | Licence                                                              |
+| ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `scad/` — parametric CAD source (`.scad`), except the files listed below                    | `GPL-3.0-or-later` **and** `CERN-OHL-S-2.0`                          |
+| `scad/` — the files listed under [GPL-only source](#gpl-only-source)                        | `GPL-3.0-or-later`                                                   |
+| Geometry (STL, 3MF) generated from `scad/`, including `printing/`                           | `CERN-OHL-S-2.0`, or `GPL-3.0-or-later` where its source is GPL-only |
+| `purchased-parts.csv`, `purchased-parts_1p5L_legacy.csv` — bills of materials               | `CERN-OHL-S-2.0`                                                     |
+| `docs/ports_layout.drawio` — drawing                                                        | `CERN-OHL-S-2.0`                                                     |
+| `analysis/` — the pipelines, `pyproject.toml` and the READMEs                               | `GPL-3.0-or-later`                                                   |
+| `analysis/runs/*/raw/`, `analysis/methods/*/raw/` — measurement data                        | `CC-BY-4.0`                                                          |
+| `analysis/runs/*/figures/`, `analysis/methods/*/figures/` — plots of that data              | `CC-BY-4.0`                                                          |
+| `scripts/`, `tests/`, `justfile`, `scadman.toml`, `scadman.lock`, `.github/`, other tooling | `GPL-3.0-or-later`                                                   |
+| `docs/`, `dev/`, `README.md` and the other root documents                                   | see [Documentation](#documentation)                                  |
 
 Add a row to the table above for each new top-level directory.
 
@@ -40,6 +41,43 @@ Parametric CAD source is granted under both licences so that a licensee who Make
 Product from the geometry can satisfy CERN-OHL-S-2.0 §4, which requires the Complete
 Source: the design in its preferred form for modification, meaning the source, not
 the mesh.
+
+### GPL-only source
+
+CERN-OHL-S-2.0 §3.3(d) requires modified source to be licensed as a whole under it,
+and GPL-3.0 is not a Compatible Licence (§1.2). A `.scad` file whose source includes
+a library licensed only under `GPL-3.0-or-later` therefore cannot also be granted
+under CERN-OHL-S-2.0. The files below include one, directly or through another file,
+so they and the geometry generated from them are `GPL-3.0-or-later` only. A file added
+to `scad/` that includes one of these libraries belongs on this list.
+
+| File                                         | GPL-only library it includes                |
+| -------------------------------------------- | ------------------------------------------- |
+| `scad/_archive/motor_mount_old.scad`         | bayonet-port-scad                           |
+| `scad/_archive/shaftcoupler_test.scad`       | NopSCADlib                                  |
+| `scad/_shelf/nopscadlib_m8_rod_and_nut.scad` | NopSCADlib                                  |
+| `scad/bioreactor.scad`                       | NopSCADlib, bayonet-port-scad, sampler case |
+| `scad/custom/condenser_body.scad`            | bayonet-port-scad                           |
+| `scad/custom/condenser_coil.scad`            | bayonet-port-scad                           |
+| `scad/custom/condenser_cold_finger.scad`     | bayonet-port-scad                           |
+| `scad/custom/gl_port_cap.scad`               | bayonet-port-scad                           |
+| `scad/custom/magnet_hub_cap.scad`            | NopSCADlib                                  |
+| `scad/custom/sampler.scad`                   | NopSCADlib, bayonet-port-scad, sampler case |
+| `scad/custom/sparge_puck.scad`               | NopSCADlib                                  |
+| `scad/custom/sparger.scad`                   | NopSCADlib                                  |
+| `scad/frame.scad`                            | NopSCADlib                                  |
+| `scad/head.scad`                             | NopSCADlib, bayonet-port-scad, sampler case |
+| `scad/purchased/fans.scad`                   | NopSCADlib                                  |
+| `scad/purchased/magnets.scad`                | NopSCADlib                                  |
+| `scad/purchased/set_screws.scad`             | NopSCADlib                                  |
+| `scad/purchased/shaft_couplings.scad`        | NopSCADlib                                  |
+| `scad/purchased/shafts.scad`                 | NopSCADlib                                  |
+| `scad/purchased/thermocouple_probe.scad`     | bayonet-port-scad                           |
+| `scad/purchased/thermocouple_probes.scad`    | bayonet-port-scad                           |
+| `scad/support/bottle_holder.scad`            | bayonet-port-scad                           |
+| `scad/support/electronics_stand.scad`        | NopSCADlib                                  |
+| `scad/support/equipment_cart.scad`           | NopSCADlib, bayonet-port-scad, sampler case |
+| `scad/utils/bolt_pattern.scad`               | NopSCADlib                                  |
 
 ### Documentation
 

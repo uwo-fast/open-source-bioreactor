@@ -62,7 +62,9 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - The hardware is licensed under `CERN-OHL-S-2.0`, as in syringe-actuator and turbidity-sensor: the
   `.scad` source under `GPL-3.0-or-later` and `CERN-OHL-S-2.0`, and the geometry, drawings and bills
-  of materials generated from it under `CERN-OHL-S-2.0`. Software stays `GPL-3.0-or-later` and the
+  of materials generated from it under `CERN-OHL-S-2.0`. The 25 `.scad` files that include a
+  GPL-only library (NopSCADlib, bayonet-port-scad or turbidity-sensor's sampler case), listed in
+  `LICENSING.md`, stay `GPL-3.0-or-later` only, with their geometry. Software stays `GPL-3.0-or-later` and the
   measurement data `CC-BY-4.0`. `LICENSES/CERN-OHL-S-2.0.txt` is added.
 - The gas line is reported at 1 vvm, the rate set for the 14-day run on `jar_10L`
   (`sparge_design_vvm`, which was 0.5). That is 8.17 L/min on `jar_10L`. The metering band is

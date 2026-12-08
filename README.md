@@ -68,7 +68,8 @@ terms of the GNU General Public License as published by the Free Software
 Foundation, either version 3 of the License, or (at your option) any later version.
 The parametric CAD source (`.scad`) is also licensed under
 [CERN-OHL-S-2.0](LICENSES/CERN-OHL-S-2.0.txt), and the geometry, drawings and bills of materials
-generated from it under CERN-OHL-S-2.0 alone. The measurement data under `analysis/` and its plots
+generated from it under CERN-OHL-S-2.0 alone, except for the files that include a GPL-only library
+such as NopSCADlib, which `LICENSING.md` lists and which stay GPL-3.0-or-later only. The measurement data under `analysis/` and its plots
 are licensed under [CC-BY-4.0](LICENSES/CC-BY-4.0.txt). See [`LICENSING.md`](LICENSING.md) for which
 licence applies where.
 
