@@ -50,20 +50,20 @@ On `jar_10L_220x305` (bore T = 210 mm, culture H/T 1.09).
 | impeller count    | 2 at H/T 1.09                                                                                    | the microalgae researcher advising the project; McCabe 1993 p. 241 keeps one impeller to a depth equal to or somewhat over T and adds more for deeper       | chosen to be standard; Rutherford's pairs ran at H = T | a single Rushton                                                                                 |
 | baffles           | four at T/12 on the wall, T/72 off the glass, floor to surface: 1.00 of Oldshue's reference area | McCabe 1993 p. 240 and p. 243, four at T/12; the Handbook gives T/12 to T/10; the gap is Dynamix's J/6                                                      | borrowed                                               | T/10 blades; lid plates, which other builds hang                                                 |
 
-**What the baseline costs.** The motor was chosen when the impeller was 94.5 mm, so that it could
-reach both ends of the speed band that [Agitation](agitation.md#the-operating-point) derives from
-Leupold et al. 2012. With the 70 mm impeller, its 320-420 rpm gives a tip speed of 1.17-1.54 m/s.
-The _Chlorella_ optimum of 1.26 m/s falls at about 344 rpm, inside the band, and the 2.03 m/s
-break-even is out of reach. That band rests on a stated assumption: that the rim speed of a
-plate-and-skirt rig transfers to the tip speed of an impeller.
+**What the baseline costs.** The drive is the motor on the v2 build, the 36PG-3429-19-EN. Its
+265-385 rpm, rated to no-load, gives a tip speed of 0.97-1.41 m/s on the 70 mm impeller. The
+_Chlorella_ optimum that [Agitation](agitation.md#the-operating-point) derives from Leupold et al.
+2012, 1.26 m/s, falls at about 344 rpm, inside that range, and the 2.03 m/s break-even is out of
+reach. That optimum rests on a stated assumption: that the rim speed of a plate-and-skirt rig
+transfers to the tip speed of an impeller.
 
-**Effect on jar_10L at the rated 320 rpm.** Power is 1.06 W, with 130 W/m^3 mean and 27.1 W/kg
-peak. The impeller pair needs under 0.063 N-m of the 0.490 N-m rating. The pair holds its flow
-pattern against 1 vvm of gas down to 305 rpm.
+**Effect on jar_10L at the rated 265 rpm.** Power is 0.60 W, with 73.8 W/m^3 mean and 15.4 W/kg
+peak. The impeller pair needs under 0.043 N-m of the 0.235 N-m rating. The pair holds its flow
+pattern against 0.8 vvm of gas only down to 283 rpm.
 
 **Other jars.** The standard layout is written for H = T. `jar_1gal_180x197`, at H/T 0.90, still
-leaves 0.73 D above the upper impeller. `jar_1p5L_112x215` holds 1 vvm only above 503 rpm, beyond
-the drive's 420 rpm no-load speed, and the model echoes a warning for this.
+leaves 0.73 D above the upper impeller. `jar_1p5L_112x215` holds 0.8 vvm only above 467 rpm, beyond
+the drive's 385 rpm no-load speed, and the model echoes a warning for this.
 
 ---
 
@@ -71,16 +71,18 @@ the drive's 420 rpm no-load speed, and the model echoes a warning for this.
 
 The conditions the run is held at. They are settings, not results.
 
-| parameter           | setting                                                                                   | source                                                                                                 | kind                               |
-| ------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ---------------------------------- |
-| aeration            | 1 vvm: 8.17 L/min on 8.17 L, 17.3 SCFH on the meter                                       | set for the run by the project supervisor; `sparge_design_vvm` in `head.scad`                          | chosen for the run                 |
-| culture temperature | 23 C at the culture thermocouple, held by the heating pads in a closed loop, heating only | the run's setpoint                                                                                     | chosen for the run                 |
-| impeller speed      | 344 rpm, a tip speed of 1.26 m/s on the 70 mm Rushtons                                    | the _Chlorella_ optimum from Leupold et al. 2012, through the tip-speed assumption above               | borrowed                           |
-| culture volume      | held at 8.17 L: the feed pump tops up what the reference samples take and what evaporates | the run's procedure                                                                                    | chosen for the run                 |
-| gas line            | one ReSun 35W, the RMB-51-SSV meter, one `1594522` filter and the 500 mL humidifier       | [Building it](build.md#the-gas-line); the pump delivered at least 9.44 L/min on this line on the bench | measured, as a lower bound on flow |
+| parameter           | setting                                                                                       | source                                                                                                                               | kind                               |
+| ------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------- |
+| aeration            | 0.8 vvm: 6.54 L/min on 8.17 L, 13.85 SCFH on the meter                                        | set at 1 vvm by the project supervisor, turned down because bubbles filled the turbidity sampler; `sparge_design_vvm` in `head.scad` | chosen for the run                 |
+| culture temperature | 23 C at the culture thermocouple, held by the heating pads in a closed loop, heating only     | the run's setpoint                                                                                                                   | chosen for the run                 |
+| impeller speed      | 190 rpm in closed loop under a 200 rpm ceiling, a tip speed of 0.70 m/s on the 70 mm Rushtons | 344 rpm, the _Chlorella_ optimum from Leupold et al. 2012, was visibly too fast in the vessel; `head_run_rpm` in `head.scad`         | chosen for the run                 |
+| culture volume      | held at 8.17 L: the feed pump tops up what the reference samples take and what evaporates     | the run's procedure                                                                                                                  | chosen for the run                 |
+| gas line            | one ReSun 35W, the RMB-51-SSV meter, one `1594522` filter and the 500 mL humidifier           | [Building it](build.md#the-gas-line); the pump delivered at least 9.44 L/min on this line on the bench                               | measured, as a lower bound on flow |
 
-At 1 vvm and 344 rpm the Rushtons keep their flow pattern: `head()` puts the floor at 305 rpm.
-Against the line, the pump settles at 9.47 L/min, so the meter's valve has 3.26 kPa to drop
+At 0.8 vvm and 190 rpm the Rushtons do not keep their flow pattern on their own: `head()` puts the
+floor at 283 rpm, so the gas and the turbines share the mixing (`gas at the run point:`).
+Against the line, the pump settles at 9.47 L/min, so at the 1 vvm top of the metering band the
+meter's valve has 3.26 kPa to drop, and more at the run's 0.8 vvm
 ([Procurement](procurement.md#gas-metering)).
 
 ---

@@ -133,7 +133,7 @@ shaft_name = "auto"; // [auto, 8x200_316, 8x400_316, 8x600_316, 8x800_316]
 // The o-ring centring the lid plug; auto selects one that stretches onto this mouth
 plug_oring_name = "auto"; // [auto, 4x1.5 EPDM, 11x1.5 EPDM, 12x1.5 EPDM, 13x1.5 EPDM, 14x1.5 EPDM, 15x1.5 EPDM, 16x1.5 EPDM, 17x1.5 EPDM, 18x1.5 EPDM, 20x1.5 EPDM, 22x1.5 EPDM, 23x1.5 EPDM, 24x1.5 EPDM, 25x1.5 EPDM, 28x1.5 EPDM, 30x1.5 EPDM, AS568-150, AS568-151, AS568-152, AS568-153, AS568-154, AS568-155, AS568-156, AS568-157, AS568-158, AS568-159, AS568-160, AS568-161, AS568-162, AS568-163, AS568-164, AS568-165, AS568-166, AS568-167, AS568-168, AS568-169, AS568-170, AS568-171]
 // The drive motor; auto uses the head default
-motor_name = "auto"; // [auto, 36GP-3530-5.18, 36PG-3429-5.2, 36PG-555PM-14-EN, 12v_5w]
+motor_name = "auto"; // [auto, 36GP-3530-5.18, 36PG-3429-5.2, 36PG-3429-19-EN, 12v_5w]
 // The lid rim gasket stock; auto uses the head default sheet
 gasket_sheet_name = "auto"; // [auto, EPDM 1/16 60A]
 // Either port accepts any registered Atlas row, including EC and ORP. The fit checks run on the

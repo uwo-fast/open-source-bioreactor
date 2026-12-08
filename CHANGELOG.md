@@ -60,6 +60,17 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The build motor is the E-S Motor 36PG-3429-19-EN (RobotShop RM-ESMO-09N), the drive on the v2
+  build, in place of the 36PG-555PM-14-EN, which was registered but never fitted. Its speeds are the
+  E-S table at 19:1, 385 rpm no-load and 265 rpm rated at 0.235 N-m; RobotShop's 490 rpm does not
+  fit that table, and the bench gave 326-337 rpm at full drive. The faceplate is M3, not M4, and the
+  encoder gives 912 counts per output turn by arithmetic, 848 measured.
+- The model reports the 14-day run's point: 0.8 vvm (`sparge_design_vvm`, was 1) and 190 rpm (new
+  `head_run_rpm`). `head()` echoes the drive and transfer figures at the run speed, and says that at
+  190 rpm the turbines hold 0.8 vvm only above 283 rpm, so gas and turbines share the mixing. The
+  baseline, agitation, procurement and commissioning docs follow.
+- `head()` warns when the impeller pair may need more than the motor's rated torque at a reported
+  speed. On `jar_6p5gal` it needs up to 0.39 N-m at no-load.
 - The gas line is reported at 1 vvm, the rate set for the 14-day run on `jar_10L`
   (`sparge_design_vvm`, which was 0.5). That is 8.17 L/min on `jar_10L`. The metering band is
   0.125-1 vvm (`sparge_vvm_band`, which was 0.1-0.5), and 0.125 is the round fraction nearest the

@@ -224,9 +224,9 @@ The primary source for the numbers that `Davis (2010)` relays. What it says:
   fully effective. On the other hand, the axial flow impeller must have **eight to ten times** more
   power than in the gas stream for it to establish the axial flow pattern."_ `head()` evaluates
   the radial rule for the two Rushtons at each drive speed and reports it as
-  `gas against the lower impeller:`. The results are in [Agitation](agitation.md#impeller). At the
-  rated 320 rpm, the alternative 94.5 mm pitched pair (D/T 0.45) keeps its axial flow pattern up to
-  0.70 vvm, compared with the 1 vvm design rate.
+  `gas against the lower impeller:`. The results are in [Agitation](agitation.md#impeller). At
+  320 rpm, the rated speed of the earlier 14:1 drive, the alternative 94.5 mm pitched pair
+  (D/T 0.45) keeps its axial flow pattern up to 0.70 vvm, against the 1 vvm rate then set.
 - **Sparger, p. 214.** _"A sparge ring about 80 % of the impeller diameter is more effective than
   an open pipe beneath the impeller or sparge rings larger than the impeller... the desired entry
   point for the gas is where it can pass initially through the high shear zone around the
@@ -707,8 +707,9 @@ are _Chlorella vulgaris_ and _Scenedesmus dimorphus_, and it concludes that "**C
 appear to be weaker than S. dimorphus cells**".
 A centrifugal pump damaged _C. vulgaris_, at 262 W/kg and 18e3 Pa s of accumulated stress per hour
 of operation. An air-lift at **31 W/kg** and 90-450 Pa s/h did **not** damage it. This design's
-peak dissipation is **27.1 W/kg at its rated 320 rpm and 61.2 W/kg at no-load 420 rpm**. The rated
-figure is just below the non-damaging air-lift and roughly 10x below the damaging pump.
+peak dissipation is **5.67 W/kg at the run's 190 rpm, 15.4 W/kg at its rated 265 rpm and 47.1 W/kg
+at no-load 385 rpm**. The run and rated figures are below the non-damaging air-lift and roughly 17x
+to 46x below the damaging pump.
 The paper also carries a caution. It shows that the **Kolmogorov criterion mispredicted its own
 results** (both rigs had eddies larger than the cells, yet only one caused damage), and that
 accumulated stress in Pa s was the better descriptor. The model does not compute accumulated
@@ -734,7 +735,8 @@ Transfer in Stirred Vessels." _Industrial & Engineering Chemistry Process Design
 The standard first estimate for kLa. It has two forms, because coalescence sets the bubble size
 and therefore the interfacial area: `0.026 (P/V)^0.4 us^0.5` for coalescing media and
 `0.002 (P/V)^0.7 us^0.2` for non-coalescing media. Miracle-Gro at 0.2 g/L is dilute enough to count
-as coalescing, which gives 0.0081 1/s at the rated 320 rpm. That is just below the 0.01-0.06 1/s
+as coalescing, which gives 0.0055 1/s at the run's 190 rpm and 0.0081 1/s at the rated 265 rpm, both
+at 0.8 vvm. That is below the 0.01-0.06 1/s
 that Scargiali reports Cabaret measured for sparged unbaffled tanks, the only independent check
 available here.
 It is cited second-hand and used outside its range. The correlation was fitted over

@@ -265,7 +265,7 @@ bearing_blank_seat = 0.2;
 /* [Motor & Gearbox Selection] */
 
 // The registered motor; the gearbox is taken from its row
-head_motor = motor_36pg_555pm_14_en;
+head_motor = motor_36pg_3429_19_en;
 // undef selects this file's row; an explicit undef argument does not trigger a default argument
 function head_motor_selected(motor) = is_undef(motor) ? head_motor : motor;
 
@@ -1062,10 +1062,15 @@ sparge_humidifier_fill = 250;
 // the gas leaves it freely, and little enough that nearly all the water stands over it.
 // Gap between the end of the humidifier's dip tube and the bottle floor, in mm
 sparge_humidifier_tube_clearance = 10;
-// A choice: 1 vvm, the rate set for the 14-day run on jar_10L. The holes, the line and the pump are
-// reported against it.
+// A choice: 0.8 vvm, the rate the 14-day run on jar_10L held. It was set at 1 vvm and turned down
+// because bubbles filled the turbidity sampler. The holes, the line and the pump are reported
+// against it.
 // Aeration rate the holes are reported against, in volumes of gas per volume of liquid per minute
-sparge_design_vvm = 1;
+sparge_design_vvm = 0.8;
+// A choice: 190 rpm, the speed the 14-day run on jar_10L held in closed loop, under a 200 rpm
+// ceiling. Faster was visibly too fast in the vessel.
+// Impeller speed the run point is reported at, in rpm
+head_run_rpm = 190;
 // A choice: from the design rate down to an eighth of it, the round fraction nearest the bottom of
 // the meter's scale on jar_10L (2 SCFH is 0.116 vvm there).
 // Range the gas metering has to cover, in vvm
@@ -3118,7 +3123,7 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
 
     // P is the larger impeller alone, a lower bound for the pair; the torque is the sum of both, an
     // upper bound. The peak is the larger of the two impeller peaks.
-    for (s = _drive_speeds)
+    for (s = concat(_drive_speeds, [["run", head_run_rpm]]))
       let (_rpm = s[1], _power = _pair_power_low(_rpm))
         echo(str(
           "drive ", s[0], " ", _rpm, " rpm: Re ", stirred_tank_reynolds(impeller_diameter, _rpm),
@@ -3130,6 +3135,15 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
           is_undef(_rated_torque) ? "" : str(
             ", pair under ", stirred_tank_torque(_pair_power_high(_rpm), _rpm), " Nm of ", _rated_torque, " Nm rated"
           )
+        ));
+
+    // The pair torque is an upper bound, so this flags a speed the drive may not reach.
+    for (s = concat(_drive_speeds, [["run", head_run_rpm]]))
+      if (!is_undef(_rated_torque) && stirred_tank_torque(_pair_power_high(s[1]), s[1]) > _rated_torque)
+        echo(str(
+          "WARNING drive: at ", s[0], " ", s[1], " rpm the pair may need up to ",
+          stirred_tank_torque(_pair_power_high(s[1]), s[1]), " Nm, over the ", dc_motor_name(_motor),
+          "'s ", _rated_torque, " Nm rating, so the shaft may settle below that speed"
         ));
   }
 
@@ -3205,7 +3219,7 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
     // ----- transfer -----
     // Blend time and kLa, from the specific power above; see utils/stirred_tank.scad for the
     // reliability of each correlation.
-    for (s = _drive_speeds)
+    for (s = concat(_drive_speeds, [["run", head_run_rpm]]))
       let (
         _rpm = s[1],
         _power = _pair_power_low(_rpm),
@@ -4259,6 +4273,12 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
         [for (j = [0:len(_drive_speeds) - 1]) str(_gas_ceilings[j][i] * 60000 / _culture_volume, " vvm at ", _drive_speeds[j][1], " rpm")],
         "; it holds ", sparge_design_vvm, " vvm down to ", _gas_hold_rpm[i], " rpm"
       ));
+      if (_gas_hold_rpm[i] > head_run_rpm)
+        echo(str(
+          "gas at the run point: at ", head_run_rpm, " rpm the ", i == 0 ? "lower" : "upper",
+          " impeller is below the ", _gas_hold_rpm[i], " rpm it needs to hold ", sparge_design_vvm,
+          " vvm, so the gas and the turbines share the mixing"
+        ));
       if (_gas_hold_rpm[i] > min([for (s = _drive_speeds) s[1]]))
         echo(str(
           "WARNING gas: below ", _gas_hold_rpm[i], " rpm the ", i == 0 ? "lower" : "upper", " impeller's flow pattern gives way to ",

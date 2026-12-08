@@ -53,19 +53,20 @@ Computed for the 70 mm Rushton turbine in the 10 L jar, with a **measured Np = 4
 (Kaiser 2016) and x = 12. Mean dissipation is taken over the **8.17 L** that this build derives from
 `culture_fill_fraction`, not over the full jar, which holds 9.45 L filled to the brim. It is the
 power of one impeller, which is the lower bound for the pair (see below). `head()` reports the two
-registered-drive rows. The other rows are computed from the same relations at the speeds the
-Chlorella band calls for.
+registered-drive rows and the run point. The other rows are computed from the same relations at
+the speeds the Chlorella band calls for.
 
 | shaft speed                         | tip speed | Re     | mean epsilon (W/m^3) | epsilon_max (W/kg) |
 | ----------------------------------- | --------- | ------ | -------------------- | ------------------ |
-| 320 rpm - registered drive, rated   | 1.17 m/s  | 26,000 | 130                  | 27.1               |
+| 190 rpm - the 14-day run            | 0.70 m/s  | 15,500 | 27.2                 | 5.67               |
+| 265 rpm - registered drive, rated   | 0.97 m/s  | 21,600 | 73.8                 | 15.4               |
 | 344 rpm - Chlorella optimum         | 1.26 m/s  | 28,000 | 162                  | 33.6               |
-| 420 rpm - registered drive, no-load | 1.54 m/s  | 34,200 | 294                  | 61.2               |
+| 385 rpm - registered drive, no-load | 1.41 m/s  | 31,300 | 226                  | 47.1               |
 | 554 rpm - break-even                | 2.03 m/s  | 45,100 | 675                  | 141                |
 
 **The pair draws more power than the table shows.** McCabe, Smith & Harriott (1993 p. 253) give the
 power of two turbines at least one impeller diameter apart as about 1.9 times that of one. These are
-exactly one diameter apart, so the mean for the pair at rated speed is nearer 250 W/m^3 than 130.
+exactly one diameter apart, so the mean for the pair at rated speed is nearer 140 W/m^3 than 74.
 `head()` reports the power of one impeller as the lower bound and the sum of both as the upper bound
 for torque, and does not choose a factor between them.
 
@@ -73,15 +74,16 @@ for torque, and does not choose a factor between them.
 5.75 for the standard disc turbine, from tanks with four baffles at T/10. Kaiser measured 4.17 at
 laboratory scale. This vessel matches neither exactly: it has four baffles at T/12 rather than T/10.
 The model uses the measured figure. The difference is 38 % on every power and torque figure. At 5.75
-the rated speed draws 1.46 W (179 W/m^3), and the pair stays under about 0.087 N-m of the 0.490
+the rated speed draws 0.83 W (102 W/m^3), and the pair stays under about 0.060 N-m of the 0.235
 rating, so the choice of drive does not depend on which value is correct. A bench measurement of the
 printed part will settle it (#133).
 
-**Flow is fully turbulent throughout the band.** Every speed above exceeds both the textbook
-threshold of Re > 10^4 and Nienow's stricter 2x10^4.
+**Flow is turbulent throughout the band.** Every speed above exceeds the textbook threshold of
+Re > 10^4. The run's 190 rpm, at 15,500, falls under Nienow's stricter 2x10^4; the drive's own
+speeds clear it.
 
-**The margin against damage is large.** At the rated 320 rpm, peak dissipation at the impeller is
-~2.7x10^4 W/m^3. Bubble rupture is at 10^7-10^9 W/m^3 and the lethal range for CHO cells is
+**The margin against damage is large.** At the rated 265 rpm, peak dissipation at the impeller is
+~1.5x10^4 W/m^3. Bubble rupture is at 10^7-10^9 W/m^3 and the lethal range for CHO cells is
 10^6-10^8 W/m^3, so the margin is two to five orders of magnitude. Agitation is not the threat to
 this culture.
 
@@ -97,26 +99,30 @@ With the 70 mm impeller, the target band is wider than the speed range of the dr
 | Chlorella growth optimum                 | 1.26 m/s  | **344 rpm** |
 | break-even, where stirring stops helping | 2.03 m/s  | **554 rpm** |
 
-**The registered drive is the 36PG-555PM-14-EN**: 14:1, rated at 320 rpm, 420 rpm at no load, giving
-1.17 to 1.54 m/s. It was selected for the alternative 94.5 mm pitched pair, where that range was 1.58
-to 2.08 m/s. It was the only motor examined that reached the break-even end of the band. With the
-standard turbine it brackets the optimum but does not reach break-even. Comparing the optimum with
-break-even therefore needs either a faster motor or a return to the larger impeller
+**The registered drive is the 36PG-3429-19-EN**, the motor on the v2 build: 19:1, rated at
+265 rpm and 385 rpm at no load by E-S's table, giving 0.97 to 1.41 m/s. It brackets the optimum
+but does not reach break-even. On the bench, full drive in the filled vessel gave 326 rpm forward
+and 337 reverse. Comparing the optimum with break-even needs a faster motor
 ([Baseline](baseline.md)).
 
-It was chosen over a 19:1 variant whose whole range from rated to no-load speed, 265-385 rpm, lay
-inside the band for the pitched pair. Keeping the whole range inside the band was a workaround for
-the lack of speed feedback. When nothing measures the shaft speed, the load decides where it settles
-between rated and no-load, so both ends have to be safe. **This motor has a magnetic encoder
-instead**: 2 channels and 12 PPR at the motor shaft. Through the 14:1 gearbox this gives 672
-quadrature counts per output revolution and resolves about 0.9 rpm over a 100 ms window, against a
-band 210 rpm wide. Commanding a speed and measuring it is better than choosing a motor that cannot
-miss the band.
+**The 14-day run held 190 rpm**, a tip speed of 0.70 m/s, in closed loop under a 200 rpm ceiling.
+344 rpm was visibly too fast in the vessel. So the run sits below the Leupold optimum this section
+derives, and below the drive's rated speed. At the run's 0.8 vvm the turbines hold their flow
+pattern only above 283 rpm (section 6), so at 190 rpm the gas and the turbines share the mixing.
 
-Torque does not limit the choice. The impeller pair draws under 0.063 N-m at rated speed and under
-0.109 N-m at no load, against a 0.490 N-m rating (**13 to 22 % of it**), so the shaft runs nearer
-its no-load speed than its rated speed. This is why the registry stores rated torque and `head()`
-reports the comparison at each speed: the comparison shows where an unmeasured shaft settles.
+**The motor has a magnetic encoder**: 2 channels and 12 PPR at the motor shaft. Through the 19:1
+gearbox that is 912 quadrature counts per output revolution by arithmetic, and the Slice_DCMT
+controller measured 848 on this motor (2026-11-02). The controller holds 30-200 rpm to within
+0.1 rpm, and its feedforward caps closed-loop speed near 250 rpm. With the speed measured, the load
+no longer decides where the shaft settles between rated and no-load.
+
+Torque does not limit the choice. The impeller pair draws under 0.043 N-m at rated speed and under
+0.092 N-m at no load, against a 0.235 N-m rating (**18 to 39 % of it**), and 0.022 N-m at the
+run's 190 rpm. This is why the registry stores rated torque and `head()` reports the comparison at
+each speed.
+
+An earlier selection, the 36PG-555PM-14-EN (14:1, 320-420 rpm), was registered for the build when
+the impeller was a 94.5 mm pitched pair. It was never fitted.
 
 The registries store output speed, reduction ratio and rated torque, so `head()` computes Re, tip
 speed, power, torque and both dissipation figures at render time instead of leaving them to hand
@@ -330,11 +336,11 @@ centred does not arise, because neither can carry a shaft. Four points lead to t
   configuration.
 - **On `jar_1p5L` the gas already overwhelms the impeller at the design aeration rate.** A Rushton
   needs only 3x the power of the gas stream to hold its flow pattern, against Oldshue's 8x for an
-  axial blade. Even so, it holds 1 vvm there only above 503 rpm. The drive is rated at 320 rpm,
-  where the limit is **0.258 vvm**, a quarter of the design rate. Under the intended conditions it
-  is a bubble column with a spinning obstruction in it. At 1 vvm `jar_1gal_155` floods at rated
-  speed too: its limit there is 0.624 vvm, and it holds 1 vvm only above 374 rpm. The others hold
-  1 vvm down to 286-305 rpm.
+  axial blade. Even so, it holds 0.8 vvm there only above 467 rpm. The drive is rated at 265 rpm,
+  where the limit is **0.146 vvm**, under a fifth of the design rate. Under the intended conditions
+  it is a bubble column with a spinning obstruction in it. At 0.8 vvm `jar_1gal_155` floods at
+  rated speed too: its limit there is 0.354 vvm, and it holds 0.8 vvm only above 348 rpm. The
+  others hold 0.8 vvm down to 266-283 rpm, above the drive's rated speed.
 - **Measured on this organism at this scale.** Uyar 2024 ran _C. sorokiniana_ in 2 L
   side-illuminated columns. Raising the stirrer speed from 100 to 200 rpm changed kLa by **15 %**
   and mixing time by **18 %**, while the sparger changed kLa **five-fold**. Productivity ranked
@@ -463,10 +469,11 @@ transcript holds that build. The loop's figures are from the reference build,
 `tests/echo/build__jar_10L_220x305.txt`.
 
 **The hole and bore figures below are at 0.5 vvm**, the design rate when the holes were chosen.
-`head()` now reports them at 1 vvm, the rate of the 14-day run, where every hole and bore velocity
-doubles and each pressure drop across a hole is four times as large. On the reference build the
-loop's holes run at 10.9 m/s, twice Barbosa's highest tested velocity, with 200 Pa across each
-(`sparge loop holes:`, `sparge holes:`). The hole size and count have not been reworked for 1 vvm.
+`head()` now reports them at 0.8 vvm, the rate of the 14-day run, where every hole and bore
+velocity is 1.6 times as large and each pressure drop across a hole 2.56 times. On the reference
+build the loop's holes run at 8.76 m/s, 1.6 times Barbosa's highest tested velocity, with 128 Pa
+across each (`sparge loop holes:`, `sparge holes:`). The hole size and count have not been reworked
+for 0.8 vvm.
 
 #### The arm
 
@@ -579,20 +586,22 @@ loop's holes run at 10.9 m/s, twice Barbosa's highest tested velocity, with 200 
   5.0, 45 deg pitched blade 0.80 and 1.5) this puts the pitched blade about 1.8x ahead, and his
   Fig. 3 agrees at about 2x the fluid pumped per joule. With McCabe's values for the Rushton, 1.3 and
   5.75, the two come out nearly even, so the gap is as uncertain as the flow number.
-- **Gas does not limit this jar.** A radial impeller holds its flow pattern against a gas stream
-  with 3x the power of the stream (Oldshue), so the pair holds 1 vvm, the rate of the 14-day run,
-  down to 305 rpm, below the rated 320 rpm of the drive and the 344 rpm the run uses. At 320 rpm the limit is 1.16 vvm, and at 420 rpm it is 2.61. Gas does
-  limit `jar_1p5L` (section 5).
-- **Effect of the drive on the culture** at the rated 320 rpm: Re 26,000, tip speed 1.17 m/s, 1.06 W
-  into 8.17 L = 130 W/m^3 mean and 27.1 W/kg peak for one impeller, the pair under 0.063 N-m of a
-  0.49 N-m rating; blend time to 95 % 5.9 s; kLa 0.0081 s^-1 (coalescing). Both transfer
+- **Gas shares the mixing at the run point.** A radial impeller holds its flow pattern against a
+  gas stream with 3x the power of the stream (Oldshue), so the pair holds 0.8 vvm, the rate of the
+  14-day run, only down to 283 rpm. That is above the run's 190 rpm and the drive's rated 265 rpm,
+  so at the run point the gas and the turbines share the mixing, and `head()` says so. At 265 rpm
+  the limit is 0.66 vvm, and at 385 rpm it is 2.01. Gas limits `jar_1p5L` further (section 5).
+- **Effect of the drive on the culture** at the run's 190 rpm: Re 15,500, tip speed 0.70 m/s,
+  0.22 W into 8.17 L = 27.2 W/m^3 mean and 5.67 W/kg peak for one impeller, the pair under
+  0.022 N-m of a 0.235 N-m rating; blend time to 95 % 10.0 s; kLa 0.0055 s^-1 (coalescing) at
+  0.8 vvm. Both transfer
   correlations are extrapolated (van't Riet is fitted over 500-10,000 W/m^3 and Ruszkowski over
   0.01-10 m^3), and `head()` says so.
 - **No energy dissipation rate limit exists for any microalga.** The parameter that governs damage,
   according to the physics, has no citable value for these organisms.
-- **Speed feedback is specified but not wired.** The drive's encoder resolves 0.89 rpm over 100 ms
-  (672 counts per output revolution), but nothing reads it yet. Tip speed and Re are computed from
-  the commanded speed.
+- **Speed is measured.** The Slice_DCMT controller reads the drive's encoder, 848 counts per output
+  revolution as measured, and held the 14-day run at 190 rpm in closed loop. Tip speed and Re are
+  computed from that speed.
 
 ### Baffles
 
@@ -624,10 +633,10 @@ with `baffle_name = "lid"`, which no registered build uses and no transcript hol
   lid, so the move is only a re-plug.
 - **The top hoop sits 1 mm above the culture**, out of the flow. It carries an arm that engages the
   air inlet riser (the tube the sparger hangs from), which stops the cage turning. At the no-load
-  420 rpm, each blade carries 0.29 N and the riser 1.93 N at r 56.5, by the same `T / (n * r)` used
+  385 rpm, each blade carries 0.25 N and the riser 1.62 N at r 56.5, by the same `T / (n * r)` used
   for the plates (reasoned, not cited). Friction is not enough. The three prints contain 109 cm^3 of
   PETG, which weighs about 29 g in water and gives about 5 N-mm at mu 0.25 (assumed) at r 67 on the
-  bottom hoop, against 63 N-mm on the riser at the rated 320 rpm.
+  bottom hoop, against 43 N-mm on the riser at the rated 265 rpm.
 - **Left to the bench, not modelled:** the slide fit, the force needed to push through a detent, and
   whether a detent holds a blade out under flow.
 
@@ -649,10 +658,12 @@ with `baffle_name = "lid"`, which no registered build uses and no transcript hol
 - **The plate was sized by dynamics, not by strength or collision.** Root stress is about 1 % of
   yield. The plate bends tangentially while the impeller sweeps a circle, so deflection never closes
   the radial gap. The limit is the first bending mode, which falls as 1/L^2, against the
-  blade-passing frequency, which a six-blade turbine sweeps from 0 to 42 Hz on the way to 420 rpm.
-  Stiffness scales as t^3 and the mode frequency as t^1.5, so a thicker plate raises the crossing
-  toward the 320-420 rpm band. The plate is **10 mm**. On the 17.09 mm plate the mode is 17.9 Hz.
-  Blade passing crosses it at 179 rpm and the shaft at 1072, which clears the band by 44 %. The tip
+  blade-passing frequency, which a six-blade turbine sweeps from 0 to 38.5 Hz on the way to
+  385 rpm. Stiffness scales as t^3 and the mode frequency as t^1.5, so a thicker plate raises the
+  crossing toward the 265-385 rpm band. The plate is **10 mm**. On the 17.09 mm plate the mode is
+  17.9 Hz. Blade passing crosses it at 179 rpm and the shaft at 1072, which clears the band by
+  32 %. The run's 190 rpm is 6 % above that crossing; the reference build carries the cage, not
+  these plates. The tip
   deflects 0.92 mm under 0.64 N, within the tenth-of-width limit that `head()` warns on. The
   10.35 mm plate of the ring build deflects 1.52 mm and triggers that warning.
 - **The load is estimated two ways, and neither is cited.** Each plate reacts its share of the

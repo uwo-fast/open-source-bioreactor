@@ -37,7 +37,7 @@ their own repositories.
   shaft is the intended assembly method, not a workaround for a wrong fit. Radial clearance is
   0.002-0.013 mm (MC3), and a press fit expands the inner ring and reduces that clearance. At the
   tightest end of the tolerance stack (an 8.000 mm shaft in a 7.993 mm bore), roughly 0.006 mm of
-  the clearance is lost, which leaves the bearing very slightly preloaded. At 320-420 rpm, against
+  the clearance is lost, which leaves the bearing very slightly preloaded. At 265-385 rpm, against
   a 34,000 rpm rating and 590 lb dynamic capacity, this adds a little friction but does not affect
   bearing life. It is also why the joint feels tight on assembly.
 - **Materials caution: 440C is not bleach-resistant.** McMaster's note says these bearings "will
@@ -121,7 +121,8 @@ bench reading of the pump on the full line.
 
   The volumes are integrated over the wetted profile of each jar. The head over the sparger and the
   pump delivery depend on the whole line, which is computed only for the vessel being built.
-  `head()` echoes both at render. 1 vvm is the rate set for the 14-day run on `jar_10L`.
+  `head()` echoes both at render. 1 vvm is the top of the metering band; the 14-day run on `jar_10L`
+  held 0.8 vvm.
 
 - **The sterile filter's slope is an upper bound from the bench.** Cole-Parmer publish no pressure
   drop for the `1594522`. One ReSun on the full line, with the meter's valve wide open, one filter,
@@ -285,38 +286,33 @@ bench reading of the pump on the full line.
 
 ### Drive motor
 
-- **E-S Motor 36D gearmotor with encoder, RobotShop SKU RM-ESMO-071, mfr 36PG-555PM-14-EN 12V**,
-  <https://ca.robotshop.com/products/e-s-motor-36d-dc-planetary-gearmotor-w-encoder-12v-420rpm>
-- 12 V DC, gear ratio 1/14, **no-load 420 rpm, rated 320 rpm** at 5 kg-cm (0.490 N-m), rated
-  current < 2 A, no-load current 400 mA, stall > 15 kg-cm / < 10 A, 30 W maximum
-- motor 36 x 57 mm, gearbox 36 x 34.5 mm, shaft 8 x 20 mm D-shaped with 15 mm of flat at 7 mm
-- faceplate 4-M4 tapped 5 mm deep on a 28 mm bolt circle, 22 mm pilot register standing 2 mm proud
-- The encoder is magnetic, 2 channels, 12 PPR at the motor shaft. Through the 14:1 gearbox that is
-  672 quadrature counts per output revolution, which resolves about 0.9 rpm over a 100 ms window,
-  against an operating band 155 rpm wide.
-- Six flying leads (motor M1/M2, Hall GND, Hall A, Hall B, Hall Vcc) and no connector, unlike the
-  3429 SKUs, which ship with an SM2P-2.54 connector on 90 mm cables.
-- Chosen because its 320-420 rpm range covered the whole speed band of the 94.5 mm pitched pair.
-  It was the only candidate that reached the 410 rpm break-even of that band, and its encoder gives
-  speed feedback for the drive. With the 70 mm turbine it brackets the 344 rpm optimum but cannot
-  reach the 554 rpm break-even ([Agitation](agitation.md#the-operating-point)).
-- **Two figures here are inferred, not published.** The encoder version's datasheet gives no
-  gearbox length, so 34.5 mm is the figure from the 36PG-3429 datasheet at 14:1. Its drawing gives
-  57 mm for the whole motor block without dimensioning the encoder separately, and 57 mm is also
-  the length of the plain 555 motor without an encoder. Both figures affect the reactor envelope and
-  therefore the cart, where each millimetre counts twice across two tiers. Confirm them with the
-  vendor before ordering.
+- **E-S Motor 36D gearmotor with encoder, RobotShop SKU RM-ESMO-09N, mfr 36PG-3429-19-EN 12V**,
+  C$35.88, <https://ca.robotshop.com/products/e-s-motor-dc-planetary-geared-motor-w-encoder-diameter-36mm-12v-490rpm>.
+  It is the drive on the v2 build and the 14-day run.
+- 12 V DC, gear ratio 1/19. **No-load 385 rpm, rated 265 rpm** at 2.4 kg-cm (0.235 N-m), from the
+  E-S 36PG-3429 table at 19:1. RobotShop lists 490 rpm "at peak efficiency", which that table does
+  not support. On the bench, full drive in the filled vessel gave 326 rpm forward and 337 reverse,
+  between the table's two figures.
+- gearbox 36 x 34.5 mm, the length the outline drawing gives the 14, 19 and 27 ratios; shaft
+  8 x 20 mm D-shaped; faceplate 4-M3 on a 28 mm bolt circle, 22 mm pilot register standing 2 mm
+  proud
+- The encoder is magnetic, 2 channels, 12 PPR at the motor shaft. Through 19:1 that is 912
+  quadrature counts per output turn by arithmetic. The Slice_DCMT controller measured **848** on
+  this motor (2026-11-02).
+- The controller holds 30-200 rpm to within 0.1 rpm in closed loop, and its feedforward caps the
+  closed-loop speed near 250 rpm. The 14-day run held 190 rpm
+  ([Agitation](agitation.md#the-operating-point)).
+- An earlier selection, the **36PG-555PM-14-EN** (RM-ESMO-071, 14:1, 320-420 rpm, M4 faceplate),
+  was registered for the build when the impeller was a 94.5 mm pitched pair. It was never fitted,
+  and its row is gone.
 - Rejected **RM-ESMO-16Q** (36PG-3429-5.2): its rated 950 rpm gives 3.48 m/s at the tip of the
   70 mm turbine, 1.7 times the break-even. It is the right family with the wrong ratio. It is still
   registered as a product.
-- Not chosen: **RM-ESMO-16N** (36PG-3429-19, 42.15 CAD), no-load 385 / rated 265 rpm at
-  2.4 kg-cm. Both speeds are inside the band of the pitched pair, and it is 27.6 mm shorter in the
-  stack. However, it cannot reach the 554 rpm break-even and has no encoder. It is the fallback if
-  stack height turns out to be a constraint.
+- **RM-ESMO-16N** (36PG-3429-19, 42.15 CAD) is the same motor and gearbox without the encoder.
 - Not chosen: **RM-ESMO-0MX** (36PG-555K-1260-19, 34.50 CAD), no-load 315 / rated 240 rpm at
   7 kg-cm. Its rated speed is below the growth optimum, and its main advantage, torque, is of no use
   here: the impeller pair needs under 5 % of it. Bare copper tabs, no connector.
-- The motor on the bench is a discontinued **36GP-3530** (12 V, "1154 RPM"). The listing does not
+- A motor used on the bench before v2, not on the 14-day run, is a discontinued **36GP-3530** (12 V, "1154 RPM"). The listing does not
   say what the 1154 refers to, so it is registered as a no-load speed. No rated speed is published
   for it.
   <https://electric-b2c.com/products/36gp-3530-planetary-gear-dc-motor-torque-50kg-12v-24v-reduce-speed-8pm-to-1154rpm-pwm-reverse-forward-electric-12-volt-motor?variant=47572164116673>
@@ -325,7 +321,7 @@ bench reading of the pump on the full line.
 
 - The whole range shares one faceplate: 4 screws on a **28 mm bolt circle**, a 22 mm pilot register
   standing **2 mm** proud, and an 8 x 20 mm D-cut output shaft. The 3429 and 555K are tapped M3,
-  and the 555PM-EN M4. This lets one printed mount fit the whole range.
+  and the 555PM-EN M4.
 - Rated speed is 0.68-0.71 of no-load speed across all ten ratios. A catalogue speed with no
   qualifier is therefore a no-load speed, and the operating speed is roughly 0.7 of it. This is why
   the registry keeps the two separate. The ratio tables are in `scad/purchased/gearboxes.scad`.
