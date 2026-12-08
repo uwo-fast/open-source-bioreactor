@@ -113,6 +113,11 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- `purchased-parts.csv` matches the v2 build. The RMB-51-SSV rotameter is priced at C$169.85 from
+  Dwyer Omega Canada, which replaces US$102.47 from Global Test Supply. The Slice_RLHT relays
+  switch the heating pads, not the air pump and lights. The hose clamp note counts the three pump
+  lines, not media, acid and base dosing, since the build doses no acid or base. Two of the three
+  Kamoer pumps run, the medium feed and the reference sample, and the third is a spare.
 - `LICENSING.md` lists every included library: bayonet-port-scad (`GPL-3.0-or-later`),
   iso4796-bottle-scad (`MIT`) and turbidity-sensor's sampler case (`GPL-3.0-or-later`) were
   missing, and the table now says which come in through another library. The scope table covers
