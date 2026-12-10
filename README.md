@@ -95,5 +95,5 @@ folder with the name shown, at the pinned revision, and add that folder to `OPEN
 | `threads-scad`        | [rcolyer/threads-scad](https://github.com/rcolyer/threads-scad)                               | `4ae9aeb`  | this repository, and bayonet-port-scad at the same commit |
 | `din168-thread-scad`  | [CameronBrooks11/din168-thread-scad](https://github.com/CameronBrooks11/din168-thread-scad)   | `v0.1.0`   | this repository                                           |
 | `iso4796-bottle-scad` | [CameronBrooks11/iso4796-bottle-scad](https://github.com/CameronBrooks11/iso4796-bottle-scad) | `v0.1.0`   | this repository                                           |
-| `turbidity-sensor`    | [uwo-fast/turbidity-sensor](https://github.com/uwo-fast/turbidity-sensor)                     | `v0.6.0`   | this repository                                           |
-| `syringe-actuator`    | [uwo-fast/syringe-actuator](https://github.com/uwo-fast/syringe-actuator)                     | `v0.1.2`   | turbidity-sensor                                          |
+| `turbidity-sensor`    | [uwo-fast/turbidity-sensor](https://github.com/uwo-fast/turbidity-sensor)                     | `v0.7.0`   | this repository                                           |
+| `syringe-actuator`    | [uwo-fast/syringe-actuator](https://github.com/uwo-fast/syringe-actuator)                     | `v0.1.4`   | turbidity-sensor                                          |

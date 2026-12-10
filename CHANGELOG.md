@@ -60,6 +60,10 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- turbidity-sensor is pinned to v0.7.0, which carries syringe-actuator v0.1.4. syringe-actuator now
+  computes its layout inside `draw()`, not at file scope, so a call into its `main.scad` no longer
+  re-runs it. `head.scad` evaluates in about 12 s instead of 49, and `bioreactor.scad` likewise. The
+  sampler case and every echo transcript are unchanged.
 - The gas line is reported at 1 vvm, the rate set for the 14-day run on `jar_10L`
   (`sparge_design_vvm`, which was 0.5). That is 8.17 L/min on `jar_10L`. The metering band is
   0.125-1 vvm (`sparge_vvm_band`, which was 0.1-0.5), and 0.125 is the round fraction nearest the
