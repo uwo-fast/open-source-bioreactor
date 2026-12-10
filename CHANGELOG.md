@@ -60,6 +60,10 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- turbidity-sensor is pinned to v0.7.0, which carries syringe-actuator v0.1.4. syringe-actuator now
+  computes its layout inside `draw()`, not at file scope, so a call into its `main.scad` no longer
+  re-runs it. `head.scad` evaluates in about 12 s instead of 49, and `bioreactor.scad` likewise. The
+  sampler case and every echo transcript are unchanged.
 - The build motor is the E-S Motor 36PG-3429-19-EN (RobotShop RM-ESMO-09N), the drive on the v2
   build, in place of the 36PG-555PM-14-EN, which was registered but never fitted. Its speeds are the
   E-S table at 19:1, 385 rpm no-load and 265 rpm rated at 0.235 N-m; RobotShop's 490 rpm does not

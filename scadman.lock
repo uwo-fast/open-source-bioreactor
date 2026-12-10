@@ -5,18 +5,21 @@ name = "FunctionalOpenSCAD"
 source = "https://github.com/thehans/FunctionalOpenSCAD"
 rev = "51588ffe13d3124b5ea5c04e521cd8e25ab5d0a9"
 hash = "eceb7721cf71190a831d3d83c9e776b892c8daf3a9864a848b196cf824f6f496"
+requested = ["rev:51588ffe13d3124b5ea5c04e521cd8e25ab5d0a9"]
 
 [[package]]
 name = "NopSCADlib"
 source = "https://github.com/nophead/NopSCADlib"
 rev = "e4f6227e9acb7b76a560d1d92a90b3cb91113083"
 hash = "6409345aa88d905f838837c7942cbde82250b5fe54ea5cd1a62bb8e62d91093e"
+requested = ["tag:v21.41.1"]
 
 [[package]]
 name = "bayonet-lock-scad"
 source = "https://github.com/CameronBrooks11/bayonet-lock-scad"
 rev = "d5bd0077183b0c884f616ea544827a25c7c6aec4"
 hash = "b53dfb90167596d70e0d391d3c67aba37e3372e0d20e3b74914f9f72fae80139"
+requested = ["tag:v0.12.0"]
 
 [[package]]
 name = "bayonet-port-scad"
@@ -27,12 +30,14 @@ dependencies = [
     "bayonet-lock-scad",
     "threads-scad",
 ]
+requested = ["tag:v0.1.0"]
 
 [[package]]
 name = "din168-thread-scad"
 source = "https://github.com/CameronBrooks11/din168-thread-scad"
 rev = "8d8bb8f81b48aeca447e8caa71adb7aa1ce69892"
 hash = "85b2c49bb0425df3aaf3fefdcc8a31da54a53800a1cbfd92a7df1a7ff5ff36c2"
+requested = ["tag:v0.1.0"]
 
 [[package]]
 name = "iso4796-bottle-scad"
@@ -40,26 +45,30 @@ source = "https://github.com/CameronBrooks11/iso4796-bottle-scad"
 rev = "be2437e2e4fdd53252b4a8aa66b99a5f2db1cd94"
 hash = "688794288a0ec78a5936e7d06584744972f0b1da2e0c872428275ed9b30bdc05"
 dependencies = ["din168-thread-scad"]
+requested = ["tag:v0.1.0"]
 
 [[package]]
 name = "syringe-actuator"
 source = "https://github.com/uwo-fast/syringe-actuator"
-rev = "24871aa78642dbe002906b30e19d0d5b859a52c8"
-hash = "99e132e3c4d3fb87d469f2a89220460cc3d1b49f6c1d82c1505d052e0cd5d2d6"
+rev = "7e046ac354372103fd3064ef8e3a27527bdf2fe0"
+hash = "e8d63890f67a8b1f51dcc818c31ed4364cf0b209c909294344cfcda74eb2411e"
+requested = ["tag:v0.1.4"]
 
 [[package]]
 name = "threads-scad"
 source = "https://github.com/rcolyer/threads-scad"
 rev = "4ae9aeb3b136f9858200f77a304b909a000ce3b4"
 hash = "6daa2b750256b60fd64d1e35fefb653ddfba72ccefe3d0d2d8558168c1b3a937"
+requested = ["rev:4ae9aeb3b136f9858200f77a304b909a000ce3b4"]
 
 [[package]]
 name = "turbidity-sensor"
 source = "https://github.com/uwo-fast/turbidity-sensor"
-rev = "6e9e011ebbf8feb9a7b363445d875311786c8441"
-hash = "4cb9c292d5693a4212dc1806cb1b7bb8950982ecc742d8eafed2ee335214c1a0"
+rev = "322a962595a70b35b977b6aba4450e294e5086c9"
+hash = "41b1fbd729d9eca16833f1fc035941a69e46763e66f484d1a04c794e03277417"
 dependencies = [
     "NopSCADlib",
     "bayonet-port-scad",
     "syringe-actuator",
 ]
+requested = ["tag:v0.7.0"]
