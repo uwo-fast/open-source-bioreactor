@@ -7,6 +7,8 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-11
+
 ### Changed
 
 - Run 1 is its own build, `jar_10L_run1` in `scad/bioreactor.json`, which sets only what it changed:
