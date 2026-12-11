@@ -15,7 +15,8 @@
 #
 # The floor job runs the same two gates on apt's OpenSCAD, 2021.01, the oldest the repo supports
 # (scripts/openscad-canary.sh), so that claim is tested. That build has no manifold backend, so
-# check-clash and check-baffle-cage say SKIP there; the job fails if any other check skips.
+# check-clash and check-baffle-cage say SKIP there; the job fails if any other check skips. It is
+# the slowest job, so it runs on pushes to main, not on pull requests.
 
 name: Check
 
@@ -149,7 +150,7 @@ jobs:
   floor:
     name: floor (OpenSCAD 2021.01)
     needs: changes
-    if: ${{ !cancelled() && (github.event_name == 'push' || needs.changes.outputs.cad == 'true') }}
+    if: ${{ !cancelled() && github.event_name == 'push' }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7

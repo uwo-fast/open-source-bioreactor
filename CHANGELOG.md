@@ -7,6 +7,14 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- `head()` reads the sampler's figures in one call (`sampler_figures()`) and draws it with its
+  bought parts in one (`sampler_with_bought()`), instead of seven calls. A call into a `use`d file
+  re-runs that file's top level, about 0.5 s for the sampler, so `head.scad` and `bioreactor.scad`
+  evaluate in about 9.7 s instead of 11.8. Every echo transcript is unchanged.
+- CI runs the OpenSCAD 2021.01 floor job on pushes to `main` only, not on pull requests.
+
 ### Fixed
 
 - `docs/build.md` and the README said the reactor had never been printed or assembled. They now

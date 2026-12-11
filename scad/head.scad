@@ -2581,7 +2581,9 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
   _sampler_at = [for (i = [0:_n - 1]) if (head_port_type(_ports[i]) == "sampler") i];
   _sampler_i = len(_sampler_at) == 0 ? undef : _sampler_at[0];
   _sampler = !is_undef(_sampler_i);
-  _sampler_riser_cut = !_sampler ? 0 : sampler_riser_top_z() - (_liquid_surface_z - _liquid_height / 2);
+  // [panel, face_z, riser_top_z, clear_tube_cut], read once; see sampler_figures().
+  _sampler_fig = _sampler ? sampler_figures() : undef;
+  _sampler_riser_cut = !_sampler ? 0 : _sampler_fig[2] - (_liquid_surface_z - _liquid_height / 2);
 
   // Bought as stock and cut to length, so the purchase list needs the stock length and cut list.
   _humidifier_cut = sparge_humidifier ? head_humidifier_dip_length() + head_humidifier_outlet_length() : 0;
@@ -4201,14 +4203,14 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
 
   if (_sampler) {
     assert(
-      lid_thickness == sampler_panel(),
-      str("The sampler's pin is cut for a ", sampler_panel(), " mm panel and this lid is ", lid_thickness, " mm.")
+      lid_thickness == _sampler_fig[0],
+      str("The sampler's pin is cut for a ", _sampler_fig[0], " mm panel and this lid is ", lid_thickness, " mm.")
     );
     echo(str(
-      "sampler: on port ", _sampler_i, " at ", _sampler_i * 360 / _n, " deg, its face ", sampler_face_z(),
+      "sampler: on port ", _sampler_i, " at ", _sampler_i * 360 / _n, " deg, its face ", _sampler_fig[1],
       " mm over the lid; its dip tube is the port's riser, cut ", _sampler_riser_cut, " mm to end open at the culture's mid-depth, ",
       _liquid_height / 2, " mm under its surface; the clear tube is cut ",
-      sampler_clear_tube_cut(), " mm"
+      _sampler_fig[3], " mm"
     ));
   }
 
@@ -4732,13 +4734,11 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
   if (_sampler && (render_sampler || render_all)) {
     if (render_all)
       _exploded(2) head_port_at(_sampler_i, vessel_opening_diameter) rotate([0, 0, _sampler_turn]) {
-        sampler_top_placed();
-        sampler_bought();
+        sampler_with_bought(top_only=true);
       }
     else if (sampler_part_to_render == "assembly")
       _exploded(1) head_port_at(_sampler_i, vessel_opening_diameter) rotate([0, 0, _sampler_turn]) {
-        sampler_placed();
-        sampler_bought();
+        sampler_with_bought();
       }
     else
       sampler_print(sampler_part_to_render);
