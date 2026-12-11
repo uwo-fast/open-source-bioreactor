@@ -7,6 +7,15 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- Run 1 is its own build, `jar_10L_run1` in `scad/bioreactor.json`, which sets only what it changed:
+  `impeller_bore_ratio` 0.45, `design_vvm` 0.8 and `run_rpm` 190. `jar_10L_220x305` is the
+  standard reactor again, with 70 mm impellers and the 1 vvm design rate, and the model reports no
+  run point unless a build sets one. `docs/builds/run1.md` describes the build and the run; the
+  baseline, agitation, commissioning, build and references docs describe the general design, with
+  the v2 motor's figures.
+
 ## [0.3.0] - 2026-12-11
 
 ### Added

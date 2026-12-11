@@ -43,6 +43,7 @@ list. Then follow [`docs/build.md`](docs/build.md).
 - [`docs/commissioning.md`](docs/commissioning.md) - the first run and what to record from it
 - [`docs/design-conventions.md`](docs/design-conventions.md) - the design conventions the model follows
 - [`docs/baseline.md`](docs/baseline.md) - the standard settings the reference build uses, and the parameters later work will vary
+- [`docs/builds/run1.md`](docs/builds/run1.md) - run 1, the first tested build: how it departs from the baseline, and the run
 - [`docs/agitation.md`](docs/agitation.md) - agitation, and how the impeller was sized
 - [`docs/ports-layout.md`](docs/ports-layout.md) - what goes in each lid port, and why
 - [`docs/procurement.md`](docs/procurement.md) - how the purchased parts were selected
