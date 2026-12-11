@@ -68,7 +68,10 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   build, in place of the 36PG-555PM-14-EN, which was registered but never fitted. Its speeds are the
   E-S table at 19:1, 385 rpm no-load and 265 rpm rated at 0.235 N-m; RobotShop's 490 rpm does not
   fit that table, and the bench gave 326-337 rpm at full drive. The faceplate is M3, not M4, and the
-  encoder gives 912 counts per output turn by arithmetic, 848 measured.
+  encoder gives 912 counts per output turn by arithmetic, 848 measured. The motor can is 34 x
+  29.75 mm and the encoder on its back 32 x 12.8 mm, measured on a spare; the encoder field is now
+  `[ppr, channels, dia, len]`, `dc_motor()` draws the encoder, and the stack height counts it. The
+  reference build stands 566.8 mm tall.
 - The model reports the 14-day run's point: 0.8 vvm (`sparge_design_vvm`, was 1) and 190 rpm (new
   `head_run_rpm`). `head()` echoes the drive and transfer figures at the run speed, and says whether
   the turbines hold their flow pattern against the gas there.

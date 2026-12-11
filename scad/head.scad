@@ -1744,7 +1744,7 @@ function head_motor_mount_height(lid_flange_height, vessel_internal_height, shaf
 function head_stack_height(lid_flange_height, vessel_internal_height, shaft, motor, drive = "shaft") =
   drive != "shaft" ? 0
   : head_motor_mount_height(lid_flange_height, vessel_internal_height, shaft, motor)
-    + dc_motor_length(head_motor_selected(motor)) + gearbox_length(dc_motor_gearbox(head_motor_selected(motor)));
+    + dc_motor_body_length(head_motor_selected(motor)) + gearbox_length(dc_motor_gearbox(head_motor_selected(motor)));
 // The groove diameter for a given ring in a given mouth, and the ring stretch it causes.
 function head_plug_groove_diameter(vessel_opening_diameter, ring) =
   vessel_opening_diameter - 2 * oring_gland_depth(oring_cross_section(ring), lid_plug_oring_squeeze);
