@@ -60,6 +60,8 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- `docs/procurement.md` names the Dwyer `VFA-24-BV` (1-10 L/min air, own brass valve) as an
+  alternative to the reference `RMB-51-SSV`. It is documented only, not in the parts list.
 - The hardware is licensed under `CERN-OHL-S-2.0`, as in syringe-actuator and turbidity-sensor: the
   `.scad` source under `GPL-3.0-or-later` and `CERN-OHL-S-2.0`, and the geometry, drawings and bills
   of materials generated from it under `CERN-OHL-S-2.0`. The 25 `.scad` files that include a

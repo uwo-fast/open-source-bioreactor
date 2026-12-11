@@ -181,8 +181,15 @@ bench reading of the pump on the full line.
   the meter's inlet, ahead of the float, which is where the throttle has to be. Dwyer's listing
   gives no Cv for it, but the bench reading was taken through it wide open, so its open drop is
   already inside the fitted filter slope. Whether it sets 1.02 L/min as finely as it sets 8.17 is a
-  bench question. The Clippard `MNV-3KP` needle valve, its two fittings and the 0-5 L/min Dwyer
-  `VFA-23` were the parts for the 0.5 vvm design; the VFA-23 cannot reach 8.17 L/min.
+  bench question. The 0.5 vvm design used a 0-5 L/min Dwyer `VFA-23` with a separate Clippard
+  `MNV-3KP` needle valve; the VFA-23 cannot reach 8.17 L/min.
+- **Alternative meter: Dwyer `VFA-24-BV`**, 1-10 L/min air with its own brass valve, C$111.94 from
+  [Dwyer Omega Canada](https://www.dwyeromega.com/en-ca/acrylic-flowmeters-for-gas-liquid-2-4-scales-nist-options/Series-VF/p/VFA-24-BV)
+  on 2026-12-07. It is not part of the reference build, so it is not in the parts list or the cost.
+  It reads L/min, and 1 vvm on `jar_10L` is 82 % of its scale. The listing gives ±5 % accuracy.
+  Its 1/8 in connections are on the back, so it needs a 1/8 NPT male to 3/8 in barb adapter at
+  each port to take the same tubing as the RMB-51-SSV. The fitted filter slope was read through the
+  RMB-51-SSV's valve, so with this meter that figure is not measured.
 - **Rejected candidates, and why.**
   - _Check valve, 13 candidates._ The deciding factor was the **pressure drop while flowing at
     4.087 L/min**, the 0.5 vvm design point they were compared at, which no spec sheet gives; every
