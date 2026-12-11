@@ -57,6 +57,15 @@ module sampler_foot() {
 // Interface for head.scad, in the port frame: the panel thickness the pin is cut for, the base as
 // the port pin, both prints in place, and a single print in its orientation on the print bed.
 function sampler_panel() = panel;
+// Every figure head.scad reads, in one call: [panel, face_z, riser_top_z, clear_tube_cut]. A file
+// that `use`s this one re-runs its top level on each call, about 0.5 s, so it reads them once.
+function sampler_figures() = [panel, sampler_face_z(), sampler_riser_top_z(), sampler_clear_tube_cut()];
+// The drawings head.scad places, each with the bought parts, for the same reason.
+module sampler_with_bought(top_only = false) {
+  if (top_only) sampler_top_placed();
+  else sampler_placed();
+  sampler_bought();
+}
 module sampler_pin() sampler_base_placed() sampler_foot();
 module sampler_placed() {
   $fn = 64;
