@@ -589,8 +589,8 @@ With the hoops also at 0.15, some bottom bars sat loose and pushed in at their l
 both hoops hold the blades, and the cage ran for 10 min at 320 rpm without any blade creeping inward.
 A hand can reach the bottom bars, 240 mm down, for step 4. If a bar binds, sand its flange. If a
 detent will not pass through, sand it; if it does not click, it needs to be taller. The model reports
-the blade load at 420 rpm (`baffle cage load:`) but not whether a detent holds against it. The bench
-run was at 320 rpm.
+the blade load at the drive's no-load 385 rpm (`baffle cage load:`) but not whether a detent holds
+against it. The bench run was at 320 rpm, and the 14-day run held 190 rpm.
 
 ## The airlift's draft tube
 
