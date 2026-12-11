@@ -60,6 +60,12 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The hardware is licensed under `CERN-OHL-S-2.0`, as in syringe-actuator and turbidity-sensor: the
+  `.scad` source under `GPL-3.0-or-later` and `CERN-OHL-S-2.0`, and the geometry, drawings and bills
+  of materials generated from it under `CERN-OHL-S-2.0`. The 25 `.scad` files that include a
+  GPL-only library (NopSCADlib, bayonet-port-scad or turbidity-sensor's sampler case), listed in
+  `LICENSING.md`, stay `GPL-3.0-or-later` only, with their geometry. Software stays `GPL-3.0-or-later` and the
+  measurement data `CC-BY-4.0`. `LICENSES/CERN-OHL-S-2.0.txt` is added.
 - turbidity-sensor is pinned to v0.7.0, which carries syringe-actuator v0.1.4. syringe-actuator now
   computes its layout inside `draw()`, not at file scope, so a call into its `main.scad` no longer
   re-runs it. `head.scad` evaluates in about 12 s instead of 49, and `bioreactor.scad` likewise. The
