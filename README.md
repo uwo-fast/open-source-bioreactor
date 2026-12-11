@@ -20,7 +20,8 @@ the same port library.
 
 ## Status
 
-> Under development, not yet ready for use.
+> Under development. The `jar_10L` build has been printed, assembled and run for 14 days
+> ([Run 1](docs/builds/run1.md)); the other builds are modelled but not yet built.
 
 - `scad/` - the OpenSCAD source. Purchased parts are defined by registered parameter sets, and printed parts by composable modules.
 
