@@ -14,6 +14,11 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   re-runs that file's top level, about 0.5 s for the sampler, so `head.scad` and `bioreactor.scad`
   evaluate in about 9.5 s instead of 11.8. Every echo transcript is unchanged.
 - CI runs the OpenSCAD 2021.01 floor job on pushes to `main` only, not on pull requests.
+### Fixed
+
+- `docs/build.md` and the README said the reactor had never been printed or assembled. They now
+  say that the `jar_10L` build was built and run for 14 days, and link [Run 1](docs/builds/run1.md)
+  (#62).
 
 ## [0.3.1] - 2026-12-11
 
