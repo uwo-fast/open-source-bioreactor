@@ -19,8 +19,8 @@ keywords:
 authors:
   - family-names: "Brooks"
     given-names: "Cameron K."
-version: "0.2.0"
-date-released: "2026-11-28"
+version: "0.3.0"
+date-released: "2026-12-11"
 # The concept DOI, which resolves to the newest archived release. Each release also gets its own
 # version DOI on Zenodo.
 doi: "10.5281/zenodo.24642395"
