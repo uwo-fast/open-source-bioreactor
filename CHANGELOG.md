@@ -7,6 +7,8 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-11
+
 ### Added
 
 - The Zenodo concept DOI, 10.5281/zenodo.24642395, in `CITATION.cff` and as a README badge.
