@@ -128,12 +128,16 @@ condenser_name = "auto"; // [auto, none, coil]
 stir_bar_name = "auto"; // [auto, 25x8, 38x8, 50x8]
 // The two magnets on the fan hub; auto uses the frame default
 stir_magnet_name = "auto"; // [auto, MAG5x8, MAGRE6x2p5, MAG8x4x4p2, MAG484]
+// 0 takes the lower impeller's standard, D/T 1/3 for the Rushton. The clearance and spacing stay
+// where the standard puts them in the tank.
+// Impeller diameter as a fraction of the vessel bore (D/T); 0 takes the impeller's standard
+impeller_bore_ratio = 0; // [0:0.01:0.5]
 // The impeller shaft; auto selects the shortest row long enough for this vessel
 shaft_name = "auto"; // [auto, 8x200_316, 8x400_316, 8x600_316, 8x800_316]
 // The o-ring centring the lid plug; auto selects one that stretches onto this mouth
 plug_oring_name = "auto"; // [auto, 4x1.5 EPDM, 11x1.5 EPDM, 12x1.5 EPDM, 13x1.5 EPDM, 14x1.5 EPDM, 15x1.5 EPDM, 16x1.5 EPDM, 17x1.5 EPDM, 18x1.5 EPDM, 20x1.5 EPDM, 22x1.5 EPDM, 23x1.5 EPDM, 24x1.5 EPDM, 25x1.5 EPDM, 28x1.5 EPDM, 30x1.5 EPDM, AS568-150, AS568-151, AS568-152, AS568-153, AS568-154, AS568-155, AS568-156, AS568-157, AS568-158, AS568-159, AS568-160, AS568-161, AS568-162, AS568-163, AS568-164, AS568-165, AS568-166, AS568-167, AS568-168, AS568-169, AS568-170, AS568-171]
 // The drive motor; auto uses the head default
-motor_name = "auto"; // [auto, 36GP-3530-5.18, 36PG-3429-5.2, 36PG-555PM-14-EN, 12v_5w]
+motor_name = "auto"; // [auto, 36GP-3530-5.18, 36PG-3429-5.2, 36PG-3429-19-EN, 12v_5w]
 // The lid rim gasket stock; auto uses the head default sheet
 gasket_sheet_name = "auto"; // [auto, EPDM 1/16 60A]
 // Either port accepts any registered Atlas row, including EC and ORP. The fit checks run on the
@@ -222,6 +226,9 @@ assert(
   str("No registered heating pad is named \"", heat_pad_name, "\", or it is registered twice. See scad/purchased/heat_pads.scad.")
 );
 
+// Every function in head.scad that sizes the impeller reads this; see head_impeller_bore_ratio().
+$impeller_bore_ratio = impeller_bore_ratio == 0 ? undef : impeller_bore_ratio;
+
 // Key-value pairs, not a positional row: each entry is optional, and an explicit undef ("derive
 // it") must stay distinguishable from an omitted entry. head_build() reads them.
 reactor_build = [
@@ -268,7 +275,7 @@ _designated = [
     ["gasket sheet", gasket_sheet_name], ["DO probe", do_probe_name], ["pH probe", ph_probe_name],
     ["light", strip_light_name], ["stir bar", stir_bar_name], ["magnets", stir_magnet_name],
     ["sparger", sparger_name], ["lid centre", lid_center_name], ["baffles", baffle_name],
-    ["condenser", condenser_name],
+    ["condenser", condenser_name], ["D/T", impeller_bore_ratio == 0 ? "auto" : impeller_bore_ratio],
   ]) if (d[1] != "auto") str(d[0], " ", d[1])
 ];
 function _joined(v, i = 0) = i >= len(v) ? "" : str(i == 0 ? "" : ", ", v[i], _joined(v, i + 1));
