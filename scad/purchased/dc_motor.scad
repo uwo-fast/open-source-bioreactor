@@ -28,7 +28,11 @@ function dc_motor_rated_output_rpm(type) = is_undef(type[6]) ? undef : type[6][1
 // Torque at which the rated speed is quoted, in N m. The datasheets for this family give kg.cm.
 function dc_motor_rated_output_torque(type) = type[7];
 
-function dc_motor_encoder(type) = type[8]; // [ppr, channels] of a fitted encoder, optional
+function dc_motor_encoder(type) = type[8]; // [ppr, channels, dia, len] of a fitted encoder, optional
+// The encoder's body on the back of the motor, [dia, len]; [0, 0] without one.
+function dc_motor_encoder_body(type) = let (e = dc_motor_encoder(type)) is_undef(e) ? [0, 0] : [e[2], e[3]];
+// Back of the encoder to the gearbox face.
+function dc_motor_body_length(type) = dc_motor_length(type) + dc_motor_encoder_body(type)[1];
 
 // Encoder counts per output shaft revolution: every edge on every channel, times the gear ratio.
 function dc_motor_encoder_counts_per_output_rev(type) =
@@ -49,6 +53,11 @@ module dc_motor(type) {
   union() {
     color(light_grey)
       cylinder(d=diameter, h=length);
+
+    if (dc_motor_encoder_body(type)[1] > 0)
+      color(medium_grey)
+        translate([0, 0, -dc_motor_encoder_body(type)[1]])
+          cylinder(d=dc_motor_encoder_body(type)[0], h=dc_motor_encoder_body(type)[1]);
 
     if (!is_undef(boss))
       color(light_grey)

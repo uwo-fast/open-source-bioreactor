@@ -7,7 +7,8 @@
             "lights_per_quadrant": "4",
             "heat_pad_name": "20W 150x50",
             "baffle_name": "wall",
-            "sparger_name": "loop"
+            "sparger_name": "loop",
+            "impeller_bore_ratio": "0.45"
         },
         "jar_10L_magnetic": {
             "reactor_vessel_name": "jar_10L_220x305",
