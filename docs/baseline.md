@@ -69,21 +69,52 @@ the drive's 385 rpm no-load speed, and the model echoes a warning for this.
 
 ## The 14-day run on jar_10L
 
-The conditions the run is held at. They are settings, not results.
+The conditions of the 14-day batch, inoculated on 2026-12-04, and the build it ran on. They are
+settings, not results. The build is the `jar_10L_220x305` parameter set in `scad/bioreactor.json`,
+and `tests/echo/build__jar_10L_220x305.txt` holds what the model reports for it.
 
-| parameter           | setting                                                                                       | source                                                                                                                               | kind                               |
-| ------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------- |
-| aeration            | 0.8 vvm: 6.54 L/min on 8.17 L, 13.85 SCFH on the meter                                        | set at 1 vvm by the project supervisor, turned down because bubbles filled the turbidity sampler; `sparge_design_vvm` in `head.scad` | chosen for the run                 |
-| culture temperature | 23 C at the culture thermocouple, held by the heating pads in a closed loop, heating only     | the run's setpoint                                                                                                                   | chosen for the run                 |
-| impeller speed      | 190 rpm in closed loop under a 200 rpm ceiling, a tip speed of 0.70 m/s on the 70 mm Rushtons | 344 rpm, the _Chlorella_ optimum from Leupold et al. 2012, was visibly too fast in the vessel; `head_run_rpm` in `head.scad`         | chosen for the run                 |
-| culture volume      | held at 8.17 L: the feed pump tops up what the reference samples take and what evaporates     | the run's procedure                                                                                                                  | chosen for the run                 |
-| gas line            | one ReSun 35W, the RMB-51-SSV meter, one `1594522` filter and the 500 mL humidifier           | [Building it](build.md#the-gas-line); the pump delivered at least 9.44 L/min on this line on the bench                               | measured, as a lower bound on flow |
+| parameter           | setting                                                                                            | source                                                                                                                               | kind                               |
+| ------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------- |
+| impellers           | two Rushtons at D/T 0.45, 94.5 mm, at the standard T/3 positions: 70 mm off the floor, 70 mm apart | asked for by the project supervisor, because the 70 mm pair looked too small; `impeller_bore_ratio` in the build                     | chosen for the run                 |
+| aeration            | 0.8 vvm: 6.54 L/min on 8.17 L, 13.85 SCFH on the meter                                             | set at 1 vvm by the project supervisor, turned down because bubbles filled the turbidity sampler; `sparge_design_vvm` in `head.scad` | chosen for the run                 |
+| culture temperature | 23 C at the culture thermocouple, held by the heating pads in a closed loop, heating only          | the run's setpoint                                                                                                                   | chosen for the run                 |
+| impeller speed      | 190 rpm in closed loop under a 200 rpm ceiling, a tip speed of 0.94 m/s                            | 344 rpm was visibly too fast in the vessel; `head_run_rpm` in `head.scad`                                                            | chosen for the run                 |
+| culture volume      | held at 8.17 L: the feed pump tops up what the reference samples take and what evaporates          | the run's procedure                                                                                                                  | chosen for the run                 |
+| gas line            | one ReSun 35W, the RMB-51-SSV meter, one `1594522` filter and the 500 mL humidifier                | [Building it](build.md#the-gas-line); the pump delivered at least 9.44 L/min on this line on the bench                               | measured, as a lower bound on flow |
 
-At 0.8 vvm and 190 rpm the Rushtons do not keep their flow pattern on their own: `head()` puts the
-floor at 283 rpm, so the gas and the turbines share the mixing (`gas at the run point:`).
-Against the line, the pump settles at 9.47 L/min, so at the 1 vvm top of the metering band the
-meter's valve has 3.26 kPa to drop, and more at the run's 0.8 vvm
+**The departure from the baseline.** The run's impellers are D/T 0.45, not the standard 1/3, at the
+standard positions. That puts the pair 0.74 D apart, under the 1-2 D band, and the sparge loop at
+0.81 D, under its 1-2 D band; `head()` warns on both.
+
+**At the run point**, 190 rpm and 0.8 vvm, `head()` gives Re 28,200, 1.00 W into 8.17 L = 122 W/m^3
+mean and 10.3 W/kg peak for one impeller, the pair under 0.10 N-m of the motor's 0.235 N-m rating,
+and kLa 0.0100 1/s coalescing (`drive run`, `transfer run`). The Rushtons keep their flow pattern
+against 0.8 vvm down to 172 rpm, so at 190 rpm the turbines, not the gas, set it (`gas at the run
+point:`). With the standard 70 mm pair the floor would be 283 rpm.
+
+**The drive cannot reach its no-load speed in this vessel.** At 385 rpm the pair may need up to
+0.41 N-m, over the rating (`WARNING drive:`), and on the bench full drive gave 326 rpm forward and
+337 reverse.
+
+Against the line, the pump settles at 9.46 L/min, so at the 1 vvm top of the metering band the
+meter's valve has 3.23 kPa to drop, and more at the run's 0.8 vvm
 ([Procurement](procurement.md#gas-metering)).
+
+### How the run was set up
+
+- **Cleaning.** The vessel took 0.5 % NaOCl for 30 min, then three rinses in deionised water. The
+  bearing and the aluminium condenser coil were left out of the bleach.
+- **Probes.** The pH probe was calibrated on 2026-11-02 and the DO probe on 2026-11-09.
+- **Pumps.** Two of the three Kamoer pumps ran: the medium feed and the reference sample. The third
+  is a spare, to become the harvest line (#192).
+- **Controller channels**, from Slice_DCMT `docs/bench/2026-12-01-rig-bring-up.md`:
+
+  | board | motor 1                              | motor 2               |
+  | ----- | ------------------------------------ | --------------------- |
+  | dcmt0 | impeller, closed-loop speed, encoder | medium feed pump      |
+  | dcmt1 | sampler crank                        | reference-sample pump |
+
+  The turbidity head is on port 1, terminal B.
 
 ---
 

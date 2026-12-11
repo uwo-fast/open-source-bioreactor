@@ -377,9 +377,13 @@ impeller_clearance_factor = undef;
 // The values the build uses: a parameter where one is set, otherwise the standard layout of the
 // lower impeller. The layout is stored relative to T, so setting only D/T leaves the clearance and
 // spacing where the standard puts them in the tank.
+// A build sets $impeller_bore_ratio (bioreactor.scad's impeller_bore_ratio), which wins over the
+// parameter here. It is a special variable so that it reaches every function that sizes the
+// impeller, inside head() and out, without an argument on each.
 function head_layout_type() = head_impeller_lower_type;
+function head_raw_bore_ratio() = is_undef($impeller_bore_ratio) ? impeller_bore_ratio : $impeller_bore_ratio;
 function head_impeller_bore_ratio() =
-  is_undef(impeller_bore_ratio) ? impeller_tank_bore_ratio(head_layout_type()) : impeller_bore_ratio;
+  is_undef(head_raw_bore_ratio()) ? impeller_tank_bore_ratio(head_layout_type()) : head_raw_bore_ratio();
 function head_impeller_clearance_factor() =
   is_undef(impeller_clearance_factor)
     ? impeller_tank_clearance_ratio(head_layout_type()) / head_impeller_bore_ratio()
@@ -390,7 +394,7 @@ function head_impeller_spacing_factor() =
     : impeller_spacing_factor;
 assert(
   impeller_has_tank(head_layout_type())
-  || !(is_undef(impeller_bore_ratio) || is_undef(impeller_clearance_factor) || is_undef(impeller_spacing_factor)),
+  || !(is_undef(head_raw_bore_ratio()) || is_undef(impeller_clearance_factor) || is_undef(impeller_spacing_factor)),
   str(impeller_name(head_layout_type()), " has no standard layout; set impeller_bore_ratio, impeller_clearance_factor and impeller_spacing_factor")
 );
 
@@ -2901,7 +2905,7 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
       ));
       for (
         k = [
-          ["D/T", impeller_bore_ratio, 0, ""],
+          ["D/T", head_raw_bore_ratio(), 0, ""],
           ["the lower impeller's clearance", is_undef(impeller_clearance_factor) ? undef : impeller_clearance_factor * head_impeller_bore_ratio(), 1, " T"],
           ["the pair's spacing", is_undef(impeller_spacing_factor) ? undef : impeller_spacing_factor * head_impeller_bore_ratio(), 2, " T"],
         ]
@@ -4273,12 +4277,12 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
         [for (j = [0:len(_drive_speeds) - 1]) str(_gas_ceilings[j][i] * 60000 / _culture_volume, " vvm at ", _drive_speeds[j][1], " rpm")],
         "; it holds ", sparge_design_vvm, " vvm down to ", _gas_hold_rpm[i], " rpm"
       ));
-      if (_gas_hold_rpm[i] > head_run_rpm)
-        echo(str(
-          "gas at the run point: at ", head_run_rpm, " rpm the ", i == 0 ? "lower" : "upper",
-          " impeller is below the ", _gas_hold_rpm[i], " rpm it needs to hold ", sparge_design_vvm,
-          " vvm, so the gas and the turbines share the mixing"
-        ));
+      echo(str(
+        "gas at the run point: at ", head_run_rpm, " rpm the ", i == 0 ? "lower" : "upper",
+        _gas_hold_rpm[i] > head_run_rpm
+          ? str(" impeller is below the ", _gas_hold_rpm[i], " rpm it needs to hold ", sparge_design_vvm, " vvm, so the gas and the turbines share the mixing")
+          : str(" impeller holds its flow pattern against ", sparge_design_vvm, " vvm, which it does down to ", _gas_hold_rpm[i], " rpm")
+      ));
       if (_gas_hold_rpm[i] > min([for (s = _drive_speeds) s[1]]))
         echo(str(
           "WARNING gas: below ", _gas_hold_rpm[i], " rpm the ", i == 0 ? "lower" : "upper", " impeller's flow pattern gives way to ",

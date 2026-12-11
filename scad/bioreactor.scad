@@ -128,6 +128,10 @@ condenser_name = "auto"; // [auto, none, coil]
 stir_bar_name = "auto"; // [auto, 25x8, 38x8, 50x8]
 // The two magnets on the fan hub; auto uses the frame default
 stir_magnet_name = "auto"; // [auto, MAG5x8, MAGRE6x2p5, MAG8x4x4p2, MAG484]
+// 0 takes the lower impeller's standard, D/T 1/3 for the Rushton. The clearance and spacing stay
+// where the standard puts them in the tank.
+// Impeller diameter as a fraction of the vessel bore (D/T); 0 takes the impeller's standard
+impeller_bore_ratio = 0; // [0:0.01:0.5]
 // The impeller shaft; auto selects the shortest row long enough for this vessel
 shaft_name = "auto"; // [auto, 8x200_316, 8x400_316, 8x600_316, 8x800_316]
 // The o-ring centring the lid plug; auto selects one that stretches onto this mouth
@@ -222,6 +226,9 @@ assert(
   str("No registered heating pad is named \"", heat_pad_name, "\", or it is registered twice. See scad/purchased/heat_pads.scad.")
 );
 
+// Every function in head.scad that sizes the impeller reads this; see head_impeller_bore_ratio().
+$impeller_bore_ratio = impeller_bore_ratio == 0 ? undef : impeller_bore_ratio;
+
 // Key-value pairs, not a positional row: each entry is optional, and an explicit undef ("derive
 // it") must stay distinguishable from an omitted entry. head_build() reads them.
 reactor_build = [
@@ -268,7 +275,7 @@ _designated = [
     ["gasket sheet", gasket_sheet_name], ["DO probe", do_probe_name], ["pH probe", ph_probe_name],
     ["light", strip_light_name], ["stir bar", stir_bar_name], ["magnets", stir_magnet_name],
     ["sparger", sparger_name], ["lid centre", lid_center_name], ["baffles", baffle_name],
-    ["condenser", condenser_name],
+    ["condenser", condenser_name], ["D/T", impeller_bore_ratio == 0 ? "auto" : impeller_bore_ratio],
   ]) if (d[1] != "auto") str(d[0], " ", d[1])
 ];
 function _joined(v, i = 0) = i >= len(v) ? "" : str(i == 0 ? "" : ", ", v[i], _joined(v, i + 1));
