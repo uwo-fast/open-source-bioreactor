@@ -7,6 +7,12 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- `docs/build.md` and the README said the reactor had never been printed or assembled. They now
+  say that the `jar_10L` build was built and run for 14 days, and link [Run 1](docs/builds/run1.md)
+  (#62).
+
 ## [0.3.1] - 2026-12-11
 
 ### Changed

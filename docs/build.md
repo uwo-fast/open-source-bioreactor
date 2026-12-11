@@ -11,11 +11,12 @@ output.
 
 ---
 
-## Nothing here has been built yet
+## What has been built
 
-This reactor has not been printed or assembled. Every number below is derived from the model, and
-no physical part has yet been checked against the model. Expect the first build to correct this
-document.
+One build has been printed, assembled and run: `jar_10L` for a 14-day batch from 2026-12-04, with
+D/T 0.45 impellers, 0.8 vvm and 190 rpm ([Run 1](builds/run1.md)). The other builds are modelled
+but not built. Every number below is still derived from the model; the parts have not been
+measured against it one by one.
 
 Two figures in particular are ranges rather than measurements, and both need a bench test (see
 [What to record](commissioning.md#what-to-record)):
