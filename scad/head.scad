@@ -1066,15 +1066,14 @@ sparge_humidifier_fill = 250;
 // the gas leaves it freely, and little enough that nearly all the water stands over it.
 // Gap between the end of the humidifier's dip tube and the bottle floor, in mm
 sparge_humidifier_tube_clearance = 10;
-// A choice: 0.8 vvm, the rate the 14-day run on jar_10L held. It was set at 1 vvm and turned down
-// because bubbles filled the turbidity sampler. The holes, the line and the pump are reported
-// against it.
+// A choice: 1 vvm, the top of the metering band. The holes, the line and the pump are reported
+// against it. A build that ran at another rate sets it (bioreactor.scad's design_vvm).
 // Aeration rate the holes are reported against, in volumes of gas per volume of liquid per minute
-sparge_design_vvm = 0.8;
-// A choice: 190 rpm, the speed the 14-day run on jar_10L held in closed loop, under a 200 rpm
-// ceiling. Faster was visibly too fast in the vessel.
-// Impeller speed the run point is reported at, in rpm
-head_run_rpm = 190;
+sparge_design_vvm = 1;
+// undef reports no run point. A build that ran sets it (bioreactor.scad's run_rpm), and head()
+// then reports the drive, transfer and gas figures at that speed.
+// Impeller speed a run held, in rpm
+head_run_rpm = undef;
 // A choice: from the design rate down to an eighth of it, the round fraction nearest the bottom of
 // the meter's scale on jar_10L (2 SCFH is 0.116 vvm there).
 // Range the gas metering has to cover, in vvm
@@ -1968,6 +1967,8 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
   _build_do_tilt_max = head_build(build, "do_probe_port_tilt_max", do_probe_port_tilt_max);
   _gasket_sheet = head_gasket_sheet(head_build(build, "lid_gasket_sheet", lid_gasket_sheet));
   _motor = head_motor_selected(head_build(build, "head_motor", head_motor));
+  _design_vvm = head_build(build, "sparge_design_vvm", sparge_design_vvm);
+  _run_rpm = head_build(build, "run_rpm", head_run_rpm);
   _build_do_probe = head_build(build, "do_probe", undef);
   _build_ph_probe = head_build(build, "ph_probe", undef);
   _drive = head_build(build, "drive", head_drive);
@@ -2203,6 +2204,8 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
       ["rated", dc_motor_rated_output_rpm(_motor)],
     ]) if (!is_undef(s[1])) s
   ];
+  // The drive's speeds and, for a build that ran, the run speed: what the drive and transfer lines report.
+  _report_speeds = concat(_drive_speeds, is_undef(_run_rpm) ? [] : [["run", _run_rpm]]);
 
   // ----- probes -----
   // The thermocouple tip must be in the culture and above the floor. Asserted, because a probe
@@ -2402,7 +2405,7 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
   _sparge_mouth_gap = head_ring_mouth_gap(vessel_opening_diameter, impeller_diameter, _ring_cap);
   _sparge_radii = head_sparge_radii(vessel_opening_diameter, _ring_cap);
   _sparge_holes = head_sparge_holes(vessel_opening_diameter, _ring_cap);
-  _sparge_flow = stirred_tank_gas_flow(sparge_design_vvm, _culture_volume);
+  _sparge_flow = stirred_tank_gas_flow(_design_vvm, _culture_volume);
   _sparge_velocity = stirred_tank_orifice_velocity(_sparge_flow, sparge_hole_count, sparge_hole_diameter);
 
   // The arm: from the inlet riser in toward the shaft, holes facing down under the lower impeller.
@@ -2821,7 +2824,7 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
     // Chisti's circulation model is not used: it was fitted on loops 1.36 m tall or more.
     echo(str(
       "draft tube gas: ", _sparge_flow / (_ar * 1e-6) * 1000, " mm/s superficial in the riser at ",
-      sparge_design_vvm, " vvm"
+      _design_vvm, " vvm"
     ));
   }
 
@@ -3127,7 +3130,7 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
 
     // P is the larger impeller alone, a lower bound for the pair; the torque is the sum of both, an
     // upper bound. The peak is the larger of the two impeller peaks.
-    for (s = concat(_drive_speeds, [["run", head_run_rpm]]))
+    for (s = _report_speeds)
       let (_rpm = s[1], _power = _pair_power_low(_rpm))
         echo(str(
           "drive ", s[0], " ", _rpm, " rpm: Re ", stirred_tank_reynolds(impeller_diameter, _rpm),
@@ -3142,7 +3145,7 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
         ));
 
     // The pair torque is an upper bound, so this flags a speed the drive may not reach.
-    for (s = concat(_drive_speeds, [["run", head_run_rpm]]))
+    for (s = _report_speeds)
       if (!is_undef(_rated_torque) && stirred_tank_torque(_pair_power_high(s[1]), s[1]) > _rated_torque)
         echo(str(
           "WARNING drive: at ", s[0], " ", s[1], " rpm the pair may need up to ",
@@ -3223,7 +3226,7 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
     // ----- transfer -----
     // Blend time and kLa, from the specific power above; see utils/stirred_tank.scad for the
     // reliability of each correlation.
-    for (s = concat(_drive_speeds, [["run", head_run_rpm]]))
+    for (s = _report_speeds)
       let (
         _rpm = s[1],
         _power = _pair_power_low(_rpm),
@@ -3716,7 +3719,7 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
 
     echo(str(
       "sparge holes: ", sparge_hole_count, " x ", sparge_hole_diameter, " mm at ",
-      PI * _sparge_ring_diameter / sparge_hole_count, " mm spacing; at ", sparge_design_vvm,
+      PI * _sparge_ring_diameter / sparge_hole_count, " mm spacing; at ", _design_vvm,
       " vvm that is ", _sparge_flow * 60000, " L/min through them at ", _sparge_velocity, " m/s"
     ));
 
@@ -3851,7 +3854,7 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
       "sparge arm: from the air inlet's riser at r ", port_circle_radius, " in to r ", port_circle_radius - _cap_reach,
       ", ", _cap_z, " mm off the floor, ", sparge_cap_drop, " mm under the lower impeller's blades",
       _shaft_drive ? str(", ", sparge_cap_shaft_clearance, " mm short of the shaft") : "",
-      "; at ", sparge_design_vvm, " vvm that is ", _sparge_flow * 60000, " L/min"
+      "; at ", _design_vvm, " vvm that is ", _sparge_flow * 60000, " L/min"
     ));
 
     sparge_arm_report(
@@ -4275,18 +4278,18 @@ module head(vessel, lid_flange_height, joint_outer_diameter, post_pts, post_hole
         impeller_pumping(_impeller_types[i]), ", needs ", stirred_tank_gas_power_ratio(impeller_pumping(_impeller_types[i])),
         "x the gas stream's power to hold its flow pattern, which caps aeration at ",
         [for (j = [0:len(_drive_speeds) - 1]) str(_gas_ceilings[j][i] * 60000 / _culture_volume, " vvm at ", _drive_speeds[j][1], " rpm")],
-        "; it holds ", sparge_design_vvm, " vvm down to ", _gas_hold_rpm[i], " rpm"
+        "; it holds ", _design_vvm, " vvm down to ", _gas_hold_rpm[i], " rpm"
       ));
-      echo(str(
-        "gas at the run point: at ", head_run_rpm, " rpm the ", i == 0 ? "lower" : "upper",
-        _gas_hold_rpm[i] > head_run_rpm
-          ? str(" impeller is below the ", _gas_hold_rpm[i], " rpm it needs to hold ", sparge_design_vvm, " vvm, so the gas and the turbines share the mixing")
-          : str(" impeller holds its flow pattern against ", sparge_design_vvm, " vvm, which it does down to ", _gas_hold_rpm[i], " rpm")
+      if (!is_undef(_run_rpm)) echo(str(
+        "gas at the run point: at ", _run_rpm, " rpm the ", i == 0 ? "lower" : "upper",
+        _gas_hold_rpm[i] > _run_rpm
+          ? str(" impeller is below the ", _gas_hold_rpm[i], " rpm it needs to hold ", _design_vvm, " vvm, so the gas and the turbines share the mixing")
+          : str(" impeller holds its flow pattern against ", _design_vvm, " vvm, which it does down to ", _gas_hold_rpm[i], " rpm")
       ));
       if (_gas_hold_rpm[i] > min([for (s = _drive_speeds) s[1]]))
         echo(str(
           "WARNING gas: below ", _gas_hold_rpm[i], " rpm the ", i == 0 ? "lower" : "upper", " impeller's flow pattern gives way to ",
-          sparge_design_vvm, " vvm of gas, and the drive's rated speed is ", min([for (s = _drive_speeds) s[1]]), " rpm"
+          _design_vvm, " vvm of gas, and the drive's rated speed is ", min([for (s = _drive_speeds) s[1]]), " rpm"
         ));
     }
 

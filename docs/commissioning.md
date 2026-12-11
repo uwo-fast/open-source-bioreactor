@@ -3,9 +3,9 @@
 This document covers the first run after the reactor is assembled as described in
 [Building it](build.md), and the measurements from that run worth reporting back.
 
-**Set the gas rate before anything else.** The 14-day run on `jar_10L` is at 0.8 vvm, 6.54 L/min
-on 8.17 L, which is **13.85 SCFH** on the Dwyer RMB-51-SSV. It was set at 1 vvm, 17.3 SCFH, and
-turned down because bubbles filled the turbidity sampler. The metering band, 0.125-1 vvm, is
+**Set the gas rate before anything else.** The design rate on `jar_10L` is 1 vvm, 8.17 L/min on
+8.17 L, which is **17.3 SCFH** on the Dwyer RMB-51-SSV. A build that runs at another rate sets
+`design_vvm`; run 1 ran at 0.8 vvm, 13.85 SCFH ([Run 1](builds/run1.md)). The metering band, 0.125-1 vvm, is
 2.16-17.3 SCFH, and both ends are on the meter's 2-20 SCFH scale (`gas metering:`). Set the rate
 with the meter's own valve, at its inlet. The meter reads at line pressure, where a rotameter reads
 under the standard flow ([Procurement](procurement.md#gas-metering)), so the culture gets somewhat
