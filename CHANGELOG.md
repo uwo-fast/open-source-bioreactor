@@ -66,6 +66,33 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   GPL-only library (NopSCADlib, bayonet-port-scad or turbidity-sensor's sampler case), listed in
   `LICENSING.md`, stay `GPL-3.0-or-later` only, with their geometry. Software stays `GPL-3.0-or-later` and the
   measurement data `CC-BY-4.0`. `LICENSES/CERN-OHL-S-2.0.txt` is added.
+- turbidity-sensor is pinned to v0.7.0, which carries syringe-actuator v0.1.4. syringe-actuator now
+  computes its layout inside `draw()`, not at file scope, so a call into its `main.scad` no longer
+  re-runs it. `head.scad` evaluates in about 12 s instead of 49, and `bioreactor.scad` likewise. The
+  sampler case and every echo transcript are unchanged.
+- The build motor is the E-S Motor 36PG-3429-19-EN (RobotShop RM-ESMO-09N), the drive on the v2
+  build, in place of the 36PG-555PM-14-EN, which was registered but never fitted. Its speeds are the
+  E-S table at 19:1, 385 rpm no-load and 265 rpm rated at 0.235 N-m; RobotShop's 490 rpm does not
+  fit that table, and the bench gave 326-337 rpm at full drive. The faceplate is M3, not M4, and the
+  encoder gives 912 counts per output turn by arithmetic, 848 measured. The motor can is 34 x
+  29.75 mm and the encoder on its back 32 x 12.8 mm, measured on a spare; the encoder field is now
+  `[ppr, channels, dia, len]`, `dc_motor()` draws the encoder, and the stack height counts it. The
+  reference build stands 566.8 mm tall.
+- The model reports the 14-day run's point: 0.8 vvm (`sparge_design_vvm`, was 1) and 190 rpm (new
+  `head_run_rpm`). `head()` echoes the drive and transfer figures at the run speed, and says whether
+  the turbines hold their flow pattern against the gas there.
+- The reference build, `jar_10L_220x305`, carries the run's impellers: Rushtons at D/T 0.45
+  (94.5 mm) at the standard T/3 positions, set by a new `impeller_bore_ratio` in `bioreactor.scad`.
+  `head.scad` reads it through `$impeller_bore_ratio`, so every function that sizes the impeller
+  sees it; the other builds keep the standard 1/3. At 190 rpm and 0.8 vvm it gives 0.94 m/s,
+  122 W/m^3 mean and 10.3 W/kg peak, and the turbines hold their pattern down to 172 rpm. The pair
+  is 0.74 D apart and the sparge loop 0.81 D across, and `head()` warns on both.
+- `docs/baseline.md` records the run: inoculated 2026-12-04, the impellers, 190 rpm and 0.8 vvm,
+  the bleach step, the probe calibration dates, the pumps and the controller channels. The
+  agitation, procurement, commissioning and references docs follow the run point.
+- `head()` warns when the impeller pair may need more than the motor's rated torque at a reported
+  speed. On the reference build it may need up to 0.41 N-m at the no-load 385 rpm, which agrees
+  with the bench reaching only 326-337 rpm at full drive; on `jar_6p5gal`, up to 0.39 N-m.
 - The gas line is reported at 1 vvm, the rate set for the 14-day run on `jar_10L`
   (`sparge_design_vvm`, which was 0.5). That is 8.17 L/min on `jar_10L`. The metering band is
   0.125-1 vvm (`sparge_vvm_band`, which was 0.1-0.5), and 0.125 is the round fraction nearest the

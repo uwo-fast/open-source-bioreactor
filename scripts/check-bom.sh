@@ -5,7 +5,7 @@
 # Only registries that carry a part number are enrolled, and only the entries the reference build
 # selects. Not enrolled:
 # - the gasket sheet (not yet selected per build);
-# - the drive motor (its CSV part_number is the compound "RM-ESMO-071 (36PG-555PM-14-EN)",
+# - the drive motor (its CSV part_number is the compound "RM-ESMO-09N (36PG-3429-19-EN)",
 #   which grep -qxF cannot match);
 # - the shaft coupling (uxcell publish no number, so its registry returns undef by design);
 # - the fan, magnets and stir bar of the magnetic drive (NopSCADlib rows and generic sizes, with
