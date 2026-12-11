@@ -62,6 +62,12 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - `docs/procurement.md` names the Dwyer `VFA-24-BV` (1-10 L/min air, own brass valve) as an
   alternative to the reference `RMB-51-SSV`. It is documented only, not in the parts list.
+- The hardware is licensed under `CERN-OHL-S-2.0`, as in syringe-actuator and turbidity-sensor: the
+  `.scad` source under `GPL-3.0-or-later` and `CERN-OHL-S-2.0`, and the geometry, drawings and bills
+  of materials generated from it under `CERN-OHL-S-2.0`. The 25 `.scad` files that include a
+  GPL-only library (NopSCADlib, bayonet-port-scad or turbidity-sensor's sampler case), listed in
+  `LICENSING.md`, stay `GPL-3.0-or-later` only, with their geometry. Software stays `GPL-3.0-or-later` and the
+  measurement data `CC-BY-4.0`. `LICENSES/CERN-OHL-S-2.0.txt` is added.
 - turbidity-sensor is pinned to v0.7.0, which carries syringe-actuator v0.1.4. syringe-actuator now
   computes its layout inside `draw()`, not at file scope, so a call into its `main.scad` no longer
   re-runs it. `head.scad` evaluates in about 12 s instead of 49, and `bioreactor.scad` likewise. The
@@ -142,6 +148,11 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- `purchased-parts.csv` matches the v2 build. The RMB-51-SSV rotameter is priced at C$169.85 from
+  Dwyer Omega Canada, which replaces US$102.47 from Global Test Supply. The Slice_RLHT relays
+  switch the heating pads, not the air pump and lights. The hose clamp note counts the three pump
+  lines, not media, acid and base dosing, since the build doses no acid or base. Two of the three
+  Kamoer pumps run, the medium feed and the reference sample, and the third is a spare.
 - `LICENSING.md` lists every included library: bayonet-port-scad (`GPL-3.0-or-later`),
   iso4796-bottle-scad (`MIT`) and turbidity-sensor's sampler case (`GPL-3.0-or-later`) were
   missing, and the table now says which come in through another library. The scope table covers
