@@ -6,11 +6,11 @@ three settings changed. Everything else is the baseline ([Baseline](../baseline.
 
 ## How it departs from the baseline
 
-| setting             | baseline                      | run 1                                                     | why                                                                    |
-| ------------------- | ----------------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------- |
-| impeller D/T        | 1/3, 70 mm                    | 0.45, 94.5 mm, at the standard T/3 positions (70 mm off the floor, 70 mm apart) | the project supervisor asked for it, because the 70 mm pair looked too small |
-| aeration            | 1 vvm, 8.17 L/min, 17.3 SCFH  | 0.8 vvm, 6.54 L/min, 13.85 SCFH                           | at 1 vvm, bubbles filled the turbidity sampler                         |
-| impeller speed      | none set                      | 190 rpm in closed loop, under a 200 rpm ceiling           | 344 rpm, the Leupold optimum on 70 mm, was visibly too fast            |
+| setting        | baseline                     | run 1                                                                           | why                                                                          |
+| -------------- | ---------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| impeller D/T   | 1/3, 70 mm                   | 0.45, 94.5 mm, at the standard T/3 positions (70 mm off the floor, 70 mm apart) | the project supervisor asked for it, because the 70 mm pair looked too small |
+| aeration       | 1 vvm, 8.17 L/min, 17.3 SCFH | 0.8 vvm, 6.54 L/min, 13.85 SCFH                                                 | at 1 vvm, bubbles filled the turbidity sampler                               |
+| impeller speed | none set                     | 190 rpm in closed loop, under a 200 rpm ceiling                                 | 344 rpm, the Leupold optimum on 70 mm, was visibly too fast                  |
 
 ## Where the settings live
 
