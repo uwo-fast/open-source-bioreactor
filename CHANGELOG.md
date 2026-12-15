@@ -7,6 +7,13 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- `docs/builds/run1.md` records run 1's aeration as run: every rotameter set point with its reason,
+  the drift between manual resets, and the model's flooding floor across the band, 171.6 rpm at
+  0.80 vvm to 183.8 at 0.98. It also records the humidifier's consumption and the move of the air
+  pump to its own 12 V supply after the shared rail tripped the impeller's controller.
+
 ### Changed
 
 - `head()` reads the sampler's figures in one call (`sampler_figures()`) and draws it with its
